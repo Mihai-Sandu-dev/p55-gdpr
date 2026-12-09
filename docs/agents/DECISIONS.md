@@ -7,31 +7,32 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-- D-001 · Stack: Spring Boot, Thymeleaf, PostgreSQL; deploy on AWS Lightsail with Docker Compose and Caddy · _proposed_
-- D-002 · Screenshots with Playwright, light and dark · _proposed_
+- D-001 · Stack: Spring Boot, Thymeleaf, PostgreSQL; deploy on AWS Lightsail with Docker Compose and Caddy
+- D-002 · Screenshots with Playwright, light and dark
 - D-003 · Remote and release: public GitHub repo, deploy on merge to main
 - D-004 · Every change after the initial commit goes through a branch and a PR
 - D-005 · Personal data: security is priority 1
+- D-006 · Build and test with the Maven wrapper (Java 21) · _proposed_
 
 ---
 
 ## D-001 · Stack: Spring Boot, Thymeleaf, PostgreSQL; deploy on AWS Lightsail with Docker Compose and Caddy
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-09
 - **Rule:** the app uses Spring Boot with Thymeleaf views and PostgreSQL, and runs on AWS Lightsail via Docker Compose behind Caddy.
-- **Why:** the user's choice for Q-002; written as a PROPOSAL at the user's request.
+- **Why:** the user's choice for Q-002; approved by the user on 2026-12-09.
 - **Rejected:** none recorded.
 - **Evidence:** user, chat 2026-12-09 (no code yet)
-- **Source:** user · confidence medium
+- **Source:** user · confidence high
 
 ## D-002 · Screenshots with Playwright, light and dark
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-09
 - **Rule:** UI screenshots are taken with Playwright, in light and dark, saved as `docs/design/screens/<DS-id>.<light|dark>.png`.
-- **Why:** the user's choice for Q-004; written as a PROPOSAL at the user's request.
+- **Why:** the user's choice for Q-004; approved by the user on 2026-12-09.
 - **Rejected:** none recorded.
 - **Evidence:** user, chat 2026-12-09 (no code yet)
-- **Source:** user · confidence medium
+- **Source:** user · confidence high
 
 ## D-003 · Remote and release: public GitHub repo, deploy on merge to main
 - **Status:** approved
@@ -59,3 +60,12 @@
 - **Rejected:** none recorded.
 - **Evidence:** user, chat 2026-12-09; `docs/brief.md` (not in the repo yet)
 - **Source:** user · confidence high
+
+## D-006 · Build and test with the Maven wrapper (Java 21)
+- **Status:** proposed
+- **Date:** 2026-12-09
+- **Rule:** the app builds with the Maven wrapper on Java 21. Commands: build `./mvnw -B package`; test `./mvnw -B test`; full check `./mvnw -B verify`; run locally `docker compose up -d db` then `./mvnw spring-boot:run`. Integration tests use Testcontainers for PostgreSQL.
+- **Why:** Maven wrapper is the Spring Initializr default and needs no global install; Java 21 is the current LTS that Spring Boot 3 supports; Testcontainers tests against real PostgreSQL (D-001).
+- **Rejected:** Gradle (works too; no reason today to prefer it); an H2 in-memory database for tests (differs from PostgreSQL).
+- **Evidence:** proposal for Q-003, chat 2026-12-09 (no code yet)
+- **Source:** user · confidence medium

@@ -82,15 +82,11 @@ Purpose, users and where it runs are not decided yet: see Q-001.
 Do not infer requirements from the repo name; ask instead.
 
 ## 2. Stack and commands
-Stack: not decided yet (Q-002).
+Stack: Spring Boot + Thymeleaf + PostgreSQL; Docker Compose and Caddy on AWS Lightsail (D-001).
 
 ```bash
-# install:     not set (Q-003)
-# build:       not set (Q-003)
-# run:         not set (Q-003)
-# test:        not set (Q-003)
-# lint/types:  not set (Q-003)
-# screenshot:  not set (Q-004)
+# build, run, test, verify: proposed in D-006, not approved yet (Q-003)
+# screenshot:  Playwright, light and dark (D-002); command comes with the first UI code
 ```
 
 ## 3. Layout

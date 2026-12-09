@@ -10,9 +10,9 @@
 
 ## Index
 - Q-001 · What is the app for, who uses it, and where does it run?
-- Q-002 · Which stack does the app use (language, framework, UI toolkit, storage)? · _investigating_
-- Q-003 · What are the install, build, run, test and lint commands?
-- Q-004 · How do we screenshot this app, light and dark? · _investigating_
+- Q-002 · Which stack does the app use (language, framework, UI toolkit, storage)? · _answered_
+- Q-003 · What are the install, build, run, test and lint commands? · _investigating_
+- Q-004 · How do we screenshot this app, light and dark? · _answered_
 - Q-005 · Where is the remote, which branches do we use, and how is the app released? · _answered_
 - Q-006 · What are the design tokens, supported sizes and themes, and is there a design board?
 - Q-007 · Does the app process personal data, and which rules apply to it? · _answered_
@@ -26,22 +26,24 @@
 - **Partial answer (user, 2026-12-09):** project P55 from the course catalog. The full sheet goes in `docs/brief.md`, the day plan in `TODO.md`. Neither file is in the repo yet. Add nothing that is not in the sheet.
 
 ## Q-002 · Which stack does the app use (language, framework, UI toolkit, storage)?
-- **Status:** investigating
+- **Status:** answered 2026-12-09
 - **Blocks:** all code, the layout, the design token source, the commands (Q-003)
 - **Who answers:** the project owner
-- **Proposed answer:** see D-001 (proposed, not approved).
+- **Answer:** Spring Boot + Thymeleaf + PostgreSQL; deploy on AWS Lightsail with Docker Compose and Caddy.
+- **Recorded as:** D-001
 
 ## Q-003 · What are the install, build, run, test and lint commands?
-- **Status:** open
+- **Status:** investigating
 - **Blocks:** the definition of done (AGENTS.md section 6), tests-first in /build
-- **Who answers:** the project owner, once D-001 is approved
-- **Note:** the user asked for the commands as a PROPOSAL after the stack is chosen.
+- **Who answers:** the project owner
+- **Proposed answer:** see D-006 (proposed, not approved).
 
 ## Q-004 · How do we screenshot this app, light and dark?
-- **Status:** investigating
+- **Status:** answered 2026-12-09
 - **Blocks:** the UI step of /build, `docs/design/screens/`
 - **Who answers:** the project owner
-- **Proposed answer:** see D-002 (proposed, not approved).
+- **Answer:** Playwright, light and dark. The exact command comes with the first UI code.
+- **Recorded as:** D-002
 
 ## Q-005 · Where is the remote, which branches do we use, and how is the app released?
 - **Status:** answered 2026-12-09
