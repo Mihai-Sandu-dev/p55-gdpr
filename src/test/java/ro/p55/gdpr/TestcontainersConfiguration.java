@@ -4,7 +4,6 @@ import java.util.UUID;
 
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.context.DynamicPropertyRegistrar;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
@@ -19,7 +18,6 @@ class TestcontainersConfiguration {
 
 	static final String ADMIN_EMAIL = "admin@test.invalid";
 	static final String ADMIN_PASSWORD = UUID.randomUUID().toString();
-	static final String ADMIN_PASSWORD_HASH = new BCryptPasswordEncoder().encode(ADMIN_PASSWORD);
 
 	@Bean
 	PostgreSQLContainer postgresContainer() {
@@ -33,7 +31,7 @@ class TestcontainersConfiguration {
 			registry.add("db.username", db::getUsername);
 			registry.add("db.password", db::getPassword);
 			registry.add("admin.email", () -> ADMIN_EMAIL);
-			registry.add("admin.password-hash", () -> ADMIN_PASSWORD_HASH);
+			registry.add("admin.password", () -> ADMIN_PASSWORD);
 		};
 	}
 

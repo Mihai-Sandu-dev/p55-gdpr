@@ -16,7 +16,7 @@ form login, a `users` table, `/health`. Hosted on Render, database on Neon (D-00
 | Production check | `src/main/java/ro/p55/gdpr/config/ProductionProfileCheck.java` | on Render (`RENDER=true`) refuses to start without the `prod` profile | environment |
 | DataSource | `src/main/java/ro/p55/gdpr/config/DataSourceConfig.java` | Hikari pool built from the validated DB_* values | PostgreSQL |
 | Security | `src/main/java/ro/p55/gdpr/security/SecurityConfig.java` | form login (`/login`), bcrypt, users from the `users` table; `/health/**` public | `users` |
-| Admin bootstrap | `src/main/java/ro/p55/gdpr/security/AdminBootstrap.java` | creates the first admin from ADMIN_* when `users` is empty | `users` |
+| Admin bootstrap | `src/main/java/ro/p55/gdpr/security/AdminBootstrap.java` | creates the first admin from ADMIN_EMAIL + ADMIN_PASSWORD (bcrypt, login encoder) when `users` is empty | `users` |
 | Web | `src/main/java/ro/p55/gdpr/web/HomeController.java`, `templates/` | login page, home page | — |
 | Health | Actuator, `application.yml` | `/health` (with DB), `/health/liveness` (no DB); nothing else exposed | PostgreSQL |
 | Keep-alive | `ops/keepalive/` | Cloudflare Worker cron, every 10 min, GET `/health/liveness` | the Render service |
@@ -34,7 +34,7 @@ Browser → Render (HTTPS) → app (`X-Forwarded-*`) → Neon Postgres.
 | Name | Where set | Used by | Notes |
 |---|---|---|---|
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Render env; shell locally | DataSource, Flyway | JDBC URL to Neon (direct, not pooler) |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | Render env; shell locally | AdminBootstrap | bcrypt hash, never the password |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Render env; shell locally | AdminBootstrap | password ≥ 12 chars; hashed with the login encoder; applied only while `users` is empty |
 | `PORT` | Render | server | default 8080 |
 | `SPRING_PROFILES_ACTIVE` | `render.yaml` | ProductionProfileCheck | must be `prod` on Render |
 | `RENDER` | Render (always `true`) | ProductionProfileCheck | detects production |
