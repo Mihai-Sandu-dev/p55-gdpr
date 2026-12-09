@@ -23,7 +23,7 @@
 - **Status:** answered 2026-12-09
 - **Blocks:** every feature, CONTEXT.md terms, ARCHITECTURE.md, AGENTS.md section 1
 - **Who answers:** the project owner
-- **Answer:** P55 from the course catalog: a portal where a real organization receives and resolves data subjects' requests (access, rectification, erasure, portability, objection), with identity verification, data from at least two systems, an export package, erasure with legal exceptions, 30-day deadlines with extension, and an append-only audit log. Source: `docs/brief.md`; day plan: `TODO.md`.
+- **Answer:** P55 from the course catalog: a portal where a real organization receives and resolves data subjects' requests (access, rectification, erasure, portability, objection), with identity verification, data from at least two systems, an export package, erasure with legal exceptions, 30-day deadlines with extension, and an append-only audit log. Source: `docs/brief.md`.
 - **Recorded as:** AGENTS.md section 1
 
 ## Q-002 · Which stack does the app use (language, framework, UI toolkit, storage)?
