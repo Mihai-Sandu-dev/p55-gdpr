@@ -12,7 +12,7 @@
 - D-003 · Remote and release: public GitHub repo, deploy on merge to main
 - D-004 · Every change after the initial commit goes through a branch and a PR
 - D-005 · Personal data: security is priority 1
-- D-006 · Build and test with the Maven wrapper (Java 21) · _proposed_
+- D-006 · Build and test with the Maven wrapper (Java 21)
 
 ---
 
@@ -62,10 +62,10 @@
 - **Source:** user · confidence high
 
 ## D-006 · Build and test with the Maven wrapper (Java 21)
-- **Status:** proposed
+- **Status:** approved
 - **Date:** 2026-12-09
 - **Rule:** the app builds with the Maven wrapper on Java 21. Commands: build `./mvnw -B package`; test `./mvnw -B test`; full check `./mvnw -B verify`; run locally `docker compose up -d db` then `./mvnw spring-boot:run`. Integration tests use Testcontainers for PostgreSQL.
-- **Why:** Maven wrapper is the Spring Initializr default and needs no global install; Java 21 is the current LTS that Spring Boot 3 supports; Testcontainers tests against real PostgreSQL (D-001).
+- **Why:** Maven wrapper is the Spring Initializr default and needs no global install; Java 21 is the current LTS that Spring Boot 3 supports; Testcontainers tests against real PostgreSQL (D-001); approved by the user on 2026-12-09.
 - **Rejected:** Gradle (works too; no reason today to prefer it); an H2 in-memory database for tests (differs from PostgreSQL).
-- **Evidence:** proposal for Q-003, chat 2026-12-09 (no code yet)
+- **Evidence:** proposal for Q-003, approved by the user in chat 2026-12-09 (no code yet)
 - **Source:** user · confidence medium

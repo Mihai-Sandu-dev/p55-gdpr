@@ -87,7 +87,11 @@ exceptions, tracks 30-day deadlines, and keeps an append-only audit log. Runs li
 Stack: Spring Boot + Thymeleaf + PostgreSQL; Docker Compose and Caddy on AWS Lightsail (D-001).
 
 ```bash
-# build, run, test, verify: proposed in D-006, not approved yet (Q-003)
+# build, run, test, verify (D-006)
+./mvnw -B package                                  # build
+./mvnw -B test                                     # test
+./mvnw -B verify                                   # full check
+docker compose up -d db && ./mvnw spring-boot:run  # run locally
 # screenshot:  Playwright, light and dark (D-002); command comes with the first UI code
 ```
 
@@ -105,7 +109,7 @@ Remote: public GitHub repo `Mihai-Sandu-dev/p55-gdpr` (D-003). A merge to `main`
 Nothing is pushed, tagged, merged or deployed without the user's go.
 
 ## 6. Definition of done
-- The test command passes (not set yet: Q-003).
-- The build / type-check command passes (not set yet: Q-003).
+- The test command passes: `./mvnw -B test` (D-006).
+- The build command passes: `./mvnw -B verify` (D-006).
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md` (command: Q-004).
 - New practices recorded as candidate patterns; open points recorded as Q- entries.
