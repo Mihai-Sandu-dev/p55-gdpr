@@ -77,20 +77,22 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## 1. What this repo is
-p55-gdpr: a new project with a visual interface. The repo is empty (no code yet).
-Purpose, users and where it runs are not decided yet: see Q-001.
-Do not infer requirements from the repo name; ask instead.
+P55 · GDPR request portal (access / erasure) with deadlines and audit. Full sheet: `docs/brief.md`.
+A real organization receives and resolves data subjects' requests: access, rectification, erasure,
+portability, objection. Roles: requester (link, no account), operator, responsible (approval), admin.
+It verifies identity, collects data from at least two systems, exports a package, erases with legal
+exceptions, tracks 30-day deadlines, and keeps an append-only audit log. Runs live.
 
 ## 2. Stack and commands
-Stack: not decided yet (Q-002).
+Stack: Spring Boot + Thymeleaf + PostgreSQL; Docker Compose and Caddy on AWS Lightsail (D-001).
 
 ```bash
-# install:     not set (Q-003)
-# build:       not set (Q-003)
-# run:         not set (Q-003)
-# test:        not set (Q-003)
-# lint/types:  not set (Q-003)
-# screenshot:  not set (Q-004)
+# build, run, test, verify (D-006)
+./mvnw -B package                                  # build
+./mvnw -B test                                     # test
+./mvnw -B verify                                   # full check
+docker compose up -d db && ./mvnw spring-boot:run  # run locally
+# screenshot:  Playwright, light and dark (D-002); command comes with the first UI code
 ```
 
 ## 3. Layout
@@ -100,12 +102,14 @@ Stack: not decided yet (Q-002).
 
 ## 4. Rules for this repo
 - No source code exists yet. The first `/plan` sets the stack and layout; record them here.
+- Never commit to `main`; use a branch and a PR (D-004).
 
 ## 5. Release
-Not decided yet (Q-005). No remote is configured. Nothing is pushed, tagged or deployed without the user's go.
+Remote: public GitHub repo `Mihai-Sandu-dev/p55-gdpr` (D-003). A merge to `main` deploys automatically.
+Nothing is pushed, tagged, merged or deployed without the user's go.
 
 ## 6. Definition of done
-- The test command passes (not set yet: Q-003).
-- The build / type-check command passes (not set yet: Q-003).
+- The test command passes: `./mvnw -B test` (D-006).
+- The build command passes: `./mvnw -B verify` (D-006).
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md` (command: Q-004).
 - New practices recorded as candidate patterns; open points recorded as Q- entries.

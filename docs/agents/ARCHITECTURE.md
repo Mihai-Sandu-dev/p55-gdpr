@@ -25,7 +25,7 @@ None yet.
 <!-- names only, never values -->
 
 ## Build, deploy, runtime
-Not decided (Q-003, Q-005). See AGENTS.md sections 2 and 5.
+Maven wrapper on Java 21 (D-006); release on merge to `main` (D-003). See AGENTS.md sections 2 and 5.
 
 ## Boundaries
 Not decided. Personal data handling is open (Q-007).
