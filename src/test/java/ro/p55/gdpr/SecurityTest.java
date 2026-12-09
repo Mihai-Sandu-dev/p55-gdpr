@@ -73,4 +73,17 @@ class SecurityTest {
 			.andExpect(status().is(not(oneOf(302, 401, 403))));
 	}
 
+
+	@Test
+	void aLogoutWithAStaleCsrfTokenGoesBackToLogin() throws Exception {
+		mvc.perform(post("/logout").with(csrf().useInvalidToken()))
+			.andExpect(redirectedUrl("/login?logout"));
+	}
+
+	@Test
+	void aLogoutWithoutACsrfTokenGoesBackToLogin() throws Exception {
+		mvc.perform(post("/logout"))
+			.andExpect(redirectedUrl("/login?logout"));
+	}
+
 }

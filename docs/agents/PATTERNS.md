@@ -12,5 +12,5 @@
 
 ## PATTERN-001 · Required secrets are validated at startup and named in the error
 - **Status:** candidate
-- **How:** every secret is bound from an environment variable into a `@Validated` `@ConfigurationProperties` record with no default; each constraint's message names the environment variable. Anything that uses a secret (e.g. the DataSource) is built from the validated record, so a missing value is reported by name before anything connects. The record's `toString()` masks the secret.
-- **Example:** `src/main/java/ro/p55/gdpr/config/RequiredSecrets.java`, `config/DataSourceConfig.java`; test `RequiredSecretsTest`
+- **How:** every secret is bound from an environment variable into a `@ConfigurationProperties` record with no default. The record's compact constructor checks it in plain code and throws an `IllegalStateException` that names the environment variable and never its value: no Bean Validation on secrets, because its errors print the rejected value. Anything that uses a secret (e.g. the DataSource) is built from the checked record, so a bad value is reported before anything connects. The record's `toString()` masks every field.
+- **Example:** `src/main/java/ro/p55/gdpr/config/RequiredSecrets.java`, `config/DataSourceConfig.java`; tests `RequiredSecretsTest`, `SecretValuesNotLoggedTest`

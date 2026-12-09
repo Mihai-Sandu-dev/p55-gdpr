@@ -24,23 +24,28 @@ public class SecurityConfig {
 				.anyRequest().authenticated())
 			.formLogin(form -> form.loginPage("/login").permitAll())
 			.logout(logout -> logout.permitAll())
-			.exceptionHandling(errors -> errors.accessDeniedHandler(staleLoginFormGoesBackToLogin()))
+			.exceptionHandling(errors -> errors.accessDeniedHandler(staleFormGoesBackToLogin()))
 			.build();
 	}
 
 	/**
-	 * A login form opened before a restart or after the session expired carries a CSRF
-	 * token the server no longer knows. Send the user back to a fresh login form instead
-	 * of a 403 page; every other denial keeps the default 403.
+	 * A login or logout form opened before a restart or after the session expired
+	 * carries a CSRF token the server no longer knows. Send the user back to the login
+	 * page instead of a 403 page; every other denial keeps the default 403.
 	 */
-	private static AccessDeniedHandler staleLoginFormGoesBackToLogin() {
+	private static AccessDeniedHandler staleFormGoesBackToLogin() {
 		AccessDeniedHandler forbidden = new AccessDeniedHandlerImpl();
 		return (request, response, denied) -> {
-			if (denied instanceof CsrfException
-					&& "POST".equals(request.getMethod())
-					&& (request.getContextPath() + "/login").equals(request.getRequestURI())) {
-				response.sendRedirect(request.getContextPath() + "/login?expired");
-				return;
+			if (denied instanceof CsrfException && "POST".equals(request.getMethod())) {
+				String path = request.getRequestURI().substring(request.getContextPath().length());
+				if (path.equals("/login")) {
+					response.sendRedirect(request.getContextPath() + "/login?expired");
+					return;
+				}
+				if (path.equals("/logout")) {
+					response.sendRedirect(request.getContextPath() + "/login?logout");
+					return;
+				}
 			}
 			forbidden.handle(request, response, denied);
 		};
