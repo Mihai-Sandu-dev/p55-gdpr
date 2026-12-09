@@ -8,6 +8,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
+import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.access.AccessDeniedHandlerImpl;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration(proxyBeanMethods = false)
@@ -21,7 +24,26 @@ public class SecurityConfig {
 				.anyRequest().authenticated())
 			.formLogin(form -> form.loginPage("/login").permitAll())
 			.logout(logout -> logout.permitAll())
+			.exceptionHandling(errors -> errors.accessDeniedHandler(staleLoginFormGoesBackToLogin()))
 			.build();
+	}
+
+	/**
+	 * A login form opened before a restart or after the session expired carries a CSRF
+	 * token the server no longer knows. Send the user back to a fresh login form instead
+	 * of a 403 page; every other denial keeps the default 403.
+	 */
+	private static AccessDeniedHandler staleLoginFormGoesBackToLogin() {
+		AccessDeniedHandler forbidden = new AccessDeniedHandlerImpl();
+		return (request, response, denied) -> {
+			if (denied instanceof CsrfException
+					&& "POST".equals(request.getMethod())
+					&& (request.getContextPath() + "/login").equals(request.getRequestURI())) {
+				response.sendRedirect(request.getContextPath() + "/login?expired");
+				return;
+			}
+			forbidden.handle(request, response, denied);
+		};
 	}
 
 	@Bean

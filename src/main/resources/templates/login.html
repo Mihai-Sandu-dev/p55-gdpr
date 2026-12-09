@@ -9,6 +9,7 @@
 <main>
   <h1>Autentificare</h1>
   <p th:if="${param.error}" id="login-error" role="alert">Emailul sau parola nu sunt corecte. Verifică-le și încearcă din nou.</p>
+  <p th:if="${param.expired}" role="alert">Pagina de autentificare a expirat. Introdu din nou emailul și parola.</p>
   <p th:if="${param.logout}" role="status">Te-ai deconectat.</p>
   <form th:action="@{/login}" method="post">
     <p>
