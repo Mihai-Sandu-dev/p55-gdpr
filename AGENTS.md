@@ -100,9 +100,11 @@ Stack: not decided yet (Q-002).
 
 ## 4. Rules for this repo
 - No source code exists yet. The first `/plan` sets the stack and layout; record them here.
+- Never commit to `main`; use a branch and a PR (D-004).
 
 ## 5. Release
-Not decided yet (Q-005). No remote is configured. Nothing is pushed, tagged or deployed without the user's go.
+Remote: public GitHub repo `Mihai-Sandu-dev/p55-gdpr` (D-003). A merge to `main` deploys automatically.
+Nothing is pushed, tagged, merged or deployed without the user's go.
 
 ## 6. Definition of done
 - The test command passes (not set yet: Q-003).
