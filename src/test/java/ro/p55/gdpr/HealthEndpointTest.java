@@ -2,6 +2,7 @@ package ro.p55.gdpr;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.Test;
@@ -24,9 +25,12 @@ class HealthEndpointTest {
 
 	@Test
 	void healthIsUpWithTheDatabaseAndShowsNoDetails() throws Exception {
+		// Actuator always lists the probe group names; they reveal nothing about the DB.
 		mvc.perform(get("/health"))
 			.andExpect(status().isOk())
-			.andExpect(content().json("{\"status\":\"UP\"}", org.springframework.test.json.JsonCompareMode.STRICT));
+			.andExpect(jsonPath("$.status").value("UP"))
+			.andExpect(jsonPath("$.components").doesNotExist())
+			.andExpect(jsonPath("$.details").doesNotExist());
 	}
 
 	@Test

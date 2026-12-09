@@ -1,0 +1,16 @@
+# Local development database only. Trust auth needs no password and is safe only
+# because the port is bound to 127.0.0.1. Production uses Neon (D-007).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: p55
+      POSTGRES_USER: p55
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

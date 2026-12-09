@@ -1,0 +1,112 @@
+# DEPLOY · P55
+
+Hosting: Render (web service gratuit, Docker) + Neon Postgres (D-007).
+Fiecare merge pe `main` face deploy automat (D-003). Nimic nu se publică fără acordul tău.
+
+## Cum arată
+- `Dockerfile` construiește jar-ul (Java 21) și îl rulează ca utilizator non-root.
+  Testele nu rulează în build-ul Docker, pentru că au nevoie de Docker (Testcontainers).
+  Rulează local și în CI.
+- `render.yaml` (Blueprint) descrie serviciul: `plan: free`, `region: frankfurt`,
+  `healthCheckPath: /health`, deploy automat la fiecare commit pe `main`.
+- HTTPS-ul îl termină Render. Aplicația citește `X-Forwarded-*`, iar cookie-ul de
+  sesiune e `Secure`, `HttpOnly`, `SameSite=Lax`.
+- Migrările (Flyway, `src/main/resources/db/migration/`) rulează la pornirea aplicației,
+  la fiecare deploy. Planul gratuit Render nu are comandă de pre-deploy.
+- Discul Render e efemer: nimic din ce trebuie păstrat nu se scrie pe disc. Unde merg
+  documentele și pachetele e încă deschis (D-008 propus, Q-008, decis pe 15 dec).
+
+## Variabilele de mediu pe Render
+Le pui doar în dashboard-ul Render (Environment). Nu se scriu în niciun fișier.
+Dacă lipsește una, aplicația refuză să pornească și numește variabila în log.
+
+| Nume | Ce conține |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://<host-neon>/<baza>?sslmode=require` |
+| `DB_USERNAME` | userul Neon |
+| `DB_PASSWORD` | parola Neon |
+| `ADMIN_EMAIL` | emailul primului admin |
+| `ADMIN_PASSWORD_HASH` | hash bcrypt al parolei de admin, **nu parola** |
+
+`JAVA_TOOL_OPTIONS` (memorie pentru 512 MB) e deja în `render.yaml`. `PORT` îl pune Render.
+
+### DB_URL din Neon
+Neon îți dă un connection string de forma `postgresql://user:parola@host/baza?sslmode=require`.
+1. Ia varianta **directă**, fără `-pooler` în host: Flyway are nevoie de o conexiune normală.
+2. Scoate `user:parola@` și pune `jdbc:` în față: `jdbc:postgresql://host/baza?sslmode=require`.
+3. Userul merge în `DB_USERNAME`, parola în `DB_PASSWORD`.
+
+Alege pentru proiectul Neon o regiune din UE, aproape de Frankfurt (regiunea serviciului Render).
+
+### Parola de admin și ADMIN_PASSWORD_HASH
+Rate limit-ul la login vine abia pe 12 dec, așa că parola de admin trebuie să fie
+**lungă și generată aleator**, nu aleasă de mână.
+
+1. Generează parola și pune-o direct în managerul de parole:
+   ```bash
+   openssl rand -base64 32
+   ```
+2. Calculează hash-ul. Comanda îți cere parola interactiv, deci parola nu ajunge în istoricul shell-ului:
+   ```bash
+   docker run --rm -it httpd:2.4-alpine htpasswd -nBC 12 "" | tr -d ':\r\n'; echo
+   ```
+3. Rezultatul (`$2y$12$…`) merge în `ADMIN_PASSWORD_HASH`. Dacă pui parola în loc de
+   hash, aplicația refuză să pornească.
+
+Adminul se creează din `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH` **doar când tabelul `users`
+e gol**, adică la prima pornire. Variabilele rămân obligatorii la fiecare pornire.
+
+## Primul deploy (o singură dată)
+1. Pe Render: **New → Blueprint**, alegi repo-ul `Mihai-Sandu-dev/p55-gdpr`, branch `main`.
+   Render citește `render.yaml` și îți cere valorile celor 5 variabile cu `sync: false`.
+2. Pune valorile de mai sus și pornește deploy-ul.
+3. Verifică:
+   - `https://<serviciu>.onrender.com/health` răspunde `200` cu `"status":"UP"`
+     (aplicația și baza de date merg).
+   - `https://<serviciu>.onrender.com/login` afișează formularul. Te loghezi cu adminul.
+4. Notează URL-ul serviciului. Îți trebuie pentru Worker-ul de keep-alive.
+
+## Deploy automat
+Fiecare commit pe `main` (adică fiecare merge de PR) pornește un deploy nou
+(`autoDeployTrigger: commit`). **Imediat ce există CI** (`.github/workflows/ci.yml`),
+`render.yaml` trece pe `autoDeployTrigger: checksPass`: deploy-ul pornește doar dacă
+testele trec.
+
+## Keep-alive: Cloudflare Worker
+Serviciul gratuit adoarme după 15 minute fără trafic. Worker-ul din `ops/keepalive/`
+îl ține treaz, ca job-urile programate (alertele de termen) să ruleze.
+
+- Cron la fiecare 10 minute (`*/10 * * * *`), care face GET pe **`/health/liveness`**.
+- `/health/liveness` **nu atinge baza de date**, deci Neon poate adormi și nu consumă
+  ore de compute. `/health` rămâne verificarea completă, cu DB: o folosesc Render și oamenii.
+- `wrangler.toml` conține doar URL-ul public, fără niciun secret.
+- ~744 h/lună, sub limita de 750 h a planului gratuit Render.
+
+> **Atenție: oprește întâi Worker-ul de keep-alive al P07.** Orele gratuite Render
+> (750 h/lună) sunt pe workspace. Două servicii ținute treze 24/7 pe același workspace
+> depășesc limita.
+
+Publicarea (o faci tu):
+```bash
+cd ops/keepalive
+# dacă URL-ul serviciului diferă de cel din wrangler.toml, schimbă HEALTH_URL
+npx wrangler login
+npx wrangler deploy
+```
+Verifică în dashboard-ul Cloudflare (Workers → p55-keepalive → Logs) că rulările cron reușesc.
+
+## Local
+```bash
+docker compose up -d db          # Postgres 17 pe 127.0.0.1:5432 (trust auth, doar local)
+export DB_URL=jdbc:postgresql://localhost:5432/p55 DB_USERNAME=p55
+export DB_PASSWORD=<orice-text>  # trust auth îl ignoră, dar variabila e obligatorie
+export ADMIN_EMAIL=<email> ADMIN_PASSWORD_HASH='<hash bcrypt, ca mai sus>'
+./mvnw spring-boot:run           # http://localhost:8080
+```
+Testele (`./mvnw -B test`) au nevoie doar de Docker pornit: își iau singure un Postgres
+(Testcontainers) și generează un admin de test la fiecare rulare.
+
+## Rollback
+Pe Render: serviciu → **Events** → un deploy anterior reușit → **Rollback**. Atenție:
+migrările Flyway deja aplicate nu se anulează. O migrare greșită se repară cu o migrare
+nouă, nu prin editarea celei vechi.

@@ -1,4 +1,10 @@
 # docs/design/registry.yaml — every screen and shared component, by DS- ID.
 # Plans, commits, mocks and board files use the ID (tickets don't). kind: foundation | component | screen
 # status: draft (mock drawn) | approved (confirmed on the board) | implemented | deprecated (never delete an entry)
-designs: []
+designs:
+  - id: DS-001
+    name: Login
+    kind: screen
+    status: draft
+    source: src/main/resources/templates/login.html
+    notes: unstyled form built before the mock (user's call, 2026-12-09); labels, keyboard, visible error. Mock on 2026-12-12; tokens wait for Q-006.

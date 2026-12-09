@@ -1,0 +1,31 @@
+# Secrets come only from environment variables (names in docs/DEPLOY.md);
+# none has a default, so a missing one stops the app at startup.
+spring:
+  application:
+    name: p55-gdpr
+
+server:
+  port: ${PORT:8080}
+  # Render terminates HTTPS and forwards X-Forwarded-* headers.
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health
+      path-mapping:
+        health: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      probes:
+        enabled: true

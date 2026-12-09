@@ -6,26 +6,44 @@
 <!-- graffino-agentic:end -->
 
 ## Overview
-No code yet. The app will have a visual interface; its parts depend on Q-001 and Q-002.
+Spring Boot 4 web app (Thymeleaf views) on PostgreSQL. Today: the deploy skeleton:
+form login, a `users` table, `/health`. Hosted on Render, database on Neon (D-007).
 
 ## Parts
 | Part | Path | Responsibility | Talks to |
 |---|---|---|---|
+| Required secrets | `src/main/java/ro/p55/gdpr/config/RequiredSecrets.java` | binds and validates DB_* and ADMIN_*; a missing one stops startup | environment |
+| DataSource | `src/main/java/ro/p55/gdpr/config/DataSourceConfig.java` | Hikari pool built from the validated DB_* values | PostgreSQL |
+| Security | `src/main/java/ro/p55/gdpr/security/SecurityConfig.java` | form login (`/login`), bcrypt, users from the `users` table; `/health/**` public | `users` |
+| Admin bootstrap | `src/main/java/ro/p55/gdpr/security/AdminBootstrap.java` | creates the first admin from ADMIN_* when `users` is empty | `users` |
+| Web | `src/main/java/ro/p55/gdpr/web/HomeController.java`, `templates/` | login page, home page | — |
+| Health | Actuator, `application.yml` | `/health` (with DB), `/health/liveness` (no DB); nothing else exposed | PostgreSQL |
+| Keep-alive | `ops/keepalive/` | Cloudflare Worker cron, every 10 min, GET `/health/liveness` | the Render service |
 
 ## Data flow
-None yet.
+Browser → Render (HTTPS) → app (`X-Forwarded-*`) → Neon Postgres.
 
 ## State and storage
 | What | Where | Owner | Notes |
 |---|---|---|---|
+| Users (email, bcrypt hash, role) | `users` table, migration `V1__users.sql` | Security | revisited in the schema plan |
+| Files that must persist | not decided | — | never the container disk (Render disk is ephemeral); D-008 proposed, Q-008 |
 
 ## Configuration
 | Name | Where set | Used by | Notes |
 |---|---|---|---|
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Render env; shell locally | DataSource, Flyway | JDBC URL to Neon (direct, not pooler) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | Render env; shell locally | AdminBootstrap | bcrypt hash, never the password |
+| `PORT` | Render | server | default 8080 |
+| `JAVA_TOOL_OPTIONS` | `render.yaml` | JVM | memory for 512 MB |
+| `HEALTH_URL` | `ops/keepalive/wrangler.toml` | Worker | public URL only |
 <!-- names only, never values -->
 
 ## Build, deploy, runtime
-Maven wrapper on Java 21 (D-006); release on merge to `main` (D-003). See AGENTS.md sections 2 and 5.
+Maven wrapper on Java 21 (D-006). `Dockerfile` builds the jar without tests (they need
+Docker) and runs it as a non-root user. Render deploys every commit on `main` (D-003,
+`render.yaml`); Flyway migrates at startup. Steps: `docs/DEPLOY.md`.
 
 ## Boundaries
-Not decided. Personal data handling is open (Q-007).
+Personal data: security first (D-005). Secrets live only in environment variables.
+Actuator exposes only `health`, without details.

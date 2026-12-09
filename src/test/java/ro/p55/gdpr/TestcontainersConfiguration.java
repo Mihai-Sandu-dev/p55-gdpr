@@ -27,7 +27,7 @@ class TestcontainersConfiguration {
 	}
 
 	@Bean
-	DynamicPropertyRegistrar requiredSecrets(PostgreSQLContainer db) {
+	DynamicPropertyRegistrar testSecrets(PostgreSQLContainer db) {
 		return registry -> {
 			registry.add("db.url", db::getJdbcUrl);
 			registry.add("db.username", db::getUsername);
