@@ -39,4 +39,13 @@ class LoginPageTest {
 			.andExpect(content().string(containsString("role=\"alert\"")));
 	}
 
+
+	@Test
+	void anExpiredFormExplainsWhatToDo() throws Exception {
+		mvc.perform(get("/login").param("expired", ""))
+			.andExpect(status().isOk())
+			.andExpect(content().string(containsString("role=\"alert\"")))
+			.andExpect(content().string(containsString("Pagina de autentificare a expirat")));
+	}
+
 }
