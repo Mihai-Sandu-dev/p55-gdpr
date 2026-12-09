@@ -1,0 +1,11 @@
+# Cloudflare Worker cron (D-007). Public URL only; no secrets here.
+name = "p55-keepalive"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+# Change it if Render gives the service a different URL.
+HEALTH_URL = "https://p55-gdpr.onrender.com/health/liveness"

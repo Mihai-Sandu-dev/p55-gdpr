@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autentificare · Portal GDPR</title>
+</head>
+<body>
+<main>
+  <h1>Autentificare</h1>
+  <p th:if="${param.error}" id="login-error" role="alert">Emailul sau parola nu sunt corecte. Verifică-le și încearcă din nou.</p>
+  <p th:if="${param.logout}" role="status">Te-ai deconectat.</p>
+  <form th:action="@{/login}" method="post">
+    <p>
+      <label for="username">Email</label><br>
+      <input id="username" name="username" type="email" autocomplete="username" required autofocus>
+    </p>
+    <p>
+      <label for="password">Parolă</label><br>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </p>
+    <button type="submit">Intră în cont</button>
+  </form>
+</main>
+</body>
+</html>

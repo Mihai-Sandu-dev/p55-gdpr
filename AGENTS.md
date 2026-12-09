@@ -84,24 +84,30 @@ It verifies identity, collects data from at least two systems, exports a package
 exceptions, tracks 30-day deadlines, and keeps an append-only audit log. Runs live.
 
 ## 2. Stack and commands
-Stack: Spring Boot + Thymeleaf + PostgreSQL; Docker Compose and Caddy on AWS Lightsail (D-001).
+Stack: Spring Boot 4 + Thymeleaf + PostgreSQL (Flyway); Render (Docker) + Neon Postgres (D-007).
 
 ```bash
 # build, run, test, verify (D-006)
 ./mvnw -B package                                  # build
 ./mvnw -B test                                     # test
 ./mvnw -B verify                                   # full check
-docker compose up -d db && ./mvnw spring-boot:run  # run locally
+docker compose up -d db && ./mvnw spring-boot:run  # run locally (needs the DB_* and ADMIN_* env vars: docs/DEPLOY.md)
 # screenshot:  Playwright, light and dark (D-002); command comes with the first UI code
 ```
 
 ## 3. Layout
+- `src/main/java/ro/p55/gdpr/` — the app: `config/` (required secrets, DataSource), `security/`, `web/`.
+- `src/main/resources/` — `application.yml`, `templates/` (Thymeleaf), `db/migration/` (Flyway).
+- `src/test/java/ro/p55/gdpr/` — tests; integration tests use Testcontainers (D-006).
+- `Dockerfile`, `render.yaml` — production image and Render Blueprint; `docker-compose.yml` — local DB only.
+- `ops/keepalive/` — Cloudflare Worker cron that keeps the Render service awake.
+- `docs/DEPLOY.md` — deploy steps and the environment variable names.
 - `docs/agents/` — the knowledge ledger (decisions, patterns, contracts, questions, architecture).
 - `docs/design/` — design guardrails, tokens, registry, mocks and screenshots.
 - `.claude/` — the `/plan` and `/build` skills and the planner and builder agents.
 
 ## 4. Rules for this repo
-- No source code exists yet. The first `/plan` sets the stack and layout; record them here.
+- Secrets come only from environment variables (names in `docs/DEPLOY.md`); none has a default, and a missing one stops the app at startup.
 - Never commit to `main`; use a branch and a PR (D-004).
 
 ## 5. Release

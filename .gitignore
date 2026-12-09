@@ -1,2 +1,9 @@
-.claude/settings.local.json
-.claude/worktrees/
+target/
+.mvn/wrapper/maven-wrapper.jar
+.env
+.env.*
+.idea/
+*.iml
+.vscode/
+.wrangler/
+node_modules/

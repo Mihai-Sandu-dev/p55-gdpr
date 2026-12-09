@@ -1,0 +1,26 @@
+# Render Blueprint (D-007). Secrets are declared by name only (sync: false):
+# their values are typed in the Render dashboard, never in this file.
+services:
+  - type: web
+    name: p55-gdpr
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    # Switch to checksPass as soon as CI (.github/workflows/ci.yml) exists.
+    autoDeployTrigger: commit
+    envVars:
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=75
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
