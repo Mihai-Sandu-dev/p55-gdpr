@@ -1,9 +1,13 @@
 package ro.p55.gdpr;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.oneOf;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +45,32 @@ class SecurityTest {
 				.user(TestcontainersConfiguration.ADMIN_EMAIL)
 				.password("wrong-" + TestcontainersConfiguration.ADMIN_PASSWORD))
 			.andExpect(redirectedUrl("/login?error"));
+	}
+
+
+	// Bug on live: a login form opened before a restart (redeploy, sleep, expired
+	// session) carries a stale CSRF token and ended on a Whitelabel 403 page.
+	@Test
+	void aLoginFormWithAStaleCsrfTokenGoesBackToLogin() throws Exception {
+		mvc.perform(post("/login")
+				.param("username", TestcontainersConfiguration.ADMIN_EMAIL)
+				.param("password", TestcontainersConfiguration.ADMIN_PASSWORD)
+				.with(csrf().useInvalidToken()))
+			.andExpect(redirectedUrl("/login?expired"));
+	}
+
+	@Test
+	void aLoginFormWithoutACsrfTokenGoesBackToLogin() throws Exception {
+		mvc.perform(post("/login")
+				.param("username", TestcontainersConfiguration.ADMIN_EMAIL)
+				.param("password", TestcontainersConfiguration.ADMIN_PASSWORD))
+			.andExpect(redirectedUrl("/login?expired"));
+	}
+
+	@Test
+	void theErrorPageIsReachableWithoutLogin() throws Exception {
+		mvc.perform(get("/error"))
+			.andExpect(status().is(not(oneOf(302, 401, 403))));
 	}
 
 }
