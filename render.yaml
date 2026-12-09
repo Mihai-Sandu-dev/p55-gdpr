@@ -12,6 +12,8 @@ services:
     # Switch to checksPass as soon as CI (.github/workflows/ci.yml) exists.
     autoDeployTrigger: commit
     envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
       - key: JAVA_TOOL_OPTIONS
         value: -XX:MaxRAMPercentage=75
       - key: DB_URL

@@ -28,7 +28,13 @@ Dacă lipsește una, aplicația refuză să pornească și numește variabila î
 | `ADMIN_EMAIL` | emailul primului admin |
 | `ADMIN_PASSWORD_HASH` | hash bcrypt al parolei de admin, **nu parola** |
 
-`JAVA_TOOL_OPTIONS` (memorie pentru 512 MB) e deja în `render.yaml`. `PORT` îl pune Render.
+`SPRING_PROFILES_ACTIVE=prod` și `JAVA_TOOL_OPTIONS` (memorie pentru 512 MB) sunt deja în
+`render.yaml`. `PORT` și `RENDER=true` le pune Render. Pe Render, aplicația refuză să pornească
+fără profilul `prod` și scrie în log ce variabilă lipsește.
+
+> `render.yaml` se aplică doar unui serviciu creat ca **Blueprint**, la următorul sync
+> (automat la push pe `main`, dacă Auto Sync e pornit). Dacă serviciul a fost creat manual,
+> pune `SPRING_PROFILES_ACTIVE=prod` și în Environment, din dashboard.
 
 ### DB_URL din Neon
 Neon îți dă un connection string de forma `postgresql://user:parola@host/baza?sslmode=require`.

@@ -12,7 +12,8 @@ form login, a `users` table, `/health`. Hosted on Render, database on Neon (D-00
 ## Parts
 | Part | Path | Responsibility | Talks to |
 |---|---|---|---|
-| Required secrets | `src/main/java/ro/p55/gdpr/config/RequiredSecrets.java` | binds and validates DB_* and ADMIN_*; a missing one stops startup | environment |
+| Required secrets | `src/main/java/ro/p55/gdpr/config/RequiredSecrets.java` | binds and checks DB_* and ADMIN_*; a missing or invalid one stops startup, named without its value | environment |
+| Production check | `src/main/java/ro/p55/gdpr/config/ProductionProfileCheck.java` | on Render (`RENDER=true`) refuses to start without the `prod` profile | environment |
 | DataSource | `src/main/java/ro/p55/gdpr/config/DataSourceConfig.java` | Hikari pool built from the validated DB_* values | PostgreSQL |
 | Security | `src/main/java/ro/p55/gdpr/security/SecurityConfig.java` | form login (`/login`), bcrypt, users from the `users` table; `/health/**` public | `users` |
 | Admin bootstrap | `src/main/java/ro/p55/gdpr/security/AdminBootstrap.java` | creates the first admin from ADMIN_* when `users` is empty | `users` |
@@ -35,6 +36,8 @@ Browser → Render (HTTPS) → app (`X-Forwarded-*`) → Neon Postgres.
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Render env; shell locally | DataSource, Flyway | JDBC URL to Neon (direct, not pooler) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | Render env; shell locally | AdminBootstrap | bcrypt hash, never the password |
 | `PORT` | Render | server | default 8080 |
+| `SPRING_PROFILES_ACTIVE` | `render.yaml` | ProductionProfileCheck | must be `prod` on Render |
+| `RENDER` | Render (always `true`) | ProductionProfileCheck | detects production |
 | `JAVA_TOOL_OPTIONS` | `render.yaml` | JVM | memory for 512 MB |
 | `HEALTH_URL` | `ops/keepalive/wrangler.toml` | Worker | public URL only |
 <!-- names only, never values -->
