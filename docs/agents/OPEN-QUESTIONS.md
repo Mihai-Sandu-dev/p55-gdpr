@@ -16,6 +16,7 @@
 - Q-005 · Where is the remote, which branches do we use, and how is the app released? · _answered_
 - Q-006 · What are the design tokens, supported sizes and themes, and is there a design board?
 - Q-007 · Does the app process personal data, and which rules apply to it? · _answered_
+- Q-008 · Where do identity documents and export packages persist: Cloudflare R2 or bytea in Neon?
 
 ---
 
@@ -58,6 +59,7 @@
 - **Status:** open
 - **Blocks:** `docs/design/DESIGN.md` tokens, every screen mock
 - **Who answers:** the project owner, at the style interview
+- **Confirmed:** 2026-12-09
 
 ## Q-007 · Does the app process personal data, and which rules apply to it?
 - **Status:** answered 2026-12-09
@@ -65,3 +67,12 @@
 - **Who answers:** the project owner
 - **Answer:** yes. The app processes personal data of applicants and of the organization's clients (details in `docs/brief.md`). Data security is priority 1.
 - **Recorded as:** D-005
+- **Confirmed:** 2026-12-09
+
+
+## Q-008 · Where do identity documents and export packages persist: Cloudflare R2 or bytea in Neon?
+- **Status:** open
+- **Blocks:** D-008; M-02 (identity documents, 15 Dec) and M-04 (export packages, 18 Dec)
+- **Who answers:** the project owner, on 2026-12-15
+- **Context:** retention is short: the identity document is deleted after verification, a package when its link expires. Compare R2 with bytea in Neon on that basis.
+- **Found so far (2026-12-09):** the R2 docs say an R2 subscription is needed ("Complete the checkout flow to add an R2 subscription to your account"; https://developers.cloudflare.com/r2/get-started/). They do not say whether a card is required for the free tier; check the checkout screen in the Cloudflare dashboard. R2 free tier: 10 GB-month storage, 1M Class A and 10M Class B operations a month, free egress (https://developers.cloudflare.com/r2/pricing/).
