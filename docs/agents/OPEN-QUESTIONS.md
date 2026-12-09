@@ -9,7 +9,7 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-- Q-001 · What is the app for, who uses it, and where does it run?
+- Q-001 · What is the app for, who uses it, and where does it run? · _answered_
 - Q-002 · Which stack does the app use (language, framework, UI toolkit, storage)? · _answered_
 - Q-003 · What are the install, build, run, test and lint commands? · _investigating_
 - Q-004 · How do we screenshot this app, light and dark? · _answered_
@@ -20,10 +20,11 @@
 ---
 
 ## Q-001 · What is the app for, who uses it, and where does it run?
-- **Status:** open
+- **Status:** answered 2026-12-09
 - **Blocks:** every feature, CONTEXT.md terms, ARCHITECTURE.md, AGENTS.md section 1
 - **Who answers:** the project owner
-- **Partial answer (user, 2026-12-09):** project P55 from the course catalog. The full sheet goes in `docs/brief.md`, the day plan in `TODO.md`. Neither file is in the repo yet. Add nothing that is not in the sheet.
+- **Answer:** P55 from the course catalog: a portal where a real organization receives and resolves data subjects' requests (access, rectification, erasure, portability, objection), with identity verification, data from at least two systems, an export package, erasure with legal exceptions, 30-day deadlines with extension, and an append-only audit log. Source: `docs/brief.md`; day plan: `TODO.md`.
+- **Recorded as:** AGENTS.md section 1
 
 ## Q-002 · Which stack does the app use (language, framework, UI toolkit, storage)?
 - **Status:** answered 2026-12-09
@@ -61,5 +62,5 @@
 - **Status:** answered 2026-12-09
 - **Blocks:** storage, logging, data retention and consent features
 - **Who answers:** the project owner
-- **Answer:** yes. The app processes personal data of applicants and of the organization's clients (details in `docs/brief.md`, not in the repo yet). Data security is priority 1.
+- **Answer:** yes. The app processes personal data of applicants and of the organization's clients (details in `docs/brief.md`). Data security is priority 1.
 - **Recorded as:** D-005

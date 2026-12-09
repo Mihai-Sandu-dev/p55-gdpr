@@ -58,7 +58,7 @@
 - **Rule:** the app processes personal data of applicants and of the organization's clients. Data security comes first when it conflicts with any other goal.
 - **Why:** the user's answer to Q-007.
 - **Rejected:** none recorded.
-- **Evidence:** user, chat 2026-12-09; `docs/brief.md` (not in the repo yet)
+- **Evidence:** user, chat 2026-12-09; `docs/brief.md`
 - **Source:** user · confidence high
 
 ## D-006 · Build and test with the Maven wrapper (Java 21)

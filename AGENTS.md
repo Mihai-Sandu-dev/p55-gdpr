@@ -77,9 +77,11 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## 1. What this repo is
-p55-gdpr: a new project with a visual interface. The repo is empty (no code yet).
-Purpose, users and where it runs are not decided yet: see Q-001.
-Do not infer requirements from the repo name; ask instead.
+P55 · GDPR request portal (access / erasure) with deadlines and audit. Full sheet: `docs/brief.md`.
+A real organization receives and resolves data subjects' requests: access, rectification, erasure,
+portability, objection. Roles: requester (link, no account), operator, responsible (approval), admin.
+It verifies identity, collects data from at least two systems, exports a package, erases with legal
+exceptions, tracks 30-day deadlines, and keeps an append-only audit log. Runs live.
 
 ## 2. Stack and commands
 Stack: Spring Boot + Thymeleaf + PostgreSQL; Docker Compose and Caddy on AWS Lightsail (D-001).
