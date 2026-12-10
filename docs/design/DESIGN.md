@@ -210,11 +210,20 @@ used for UI text.
 | `radius-full` | 9999 px | pills, avatars |
 | `shadow-none` | none | default: surfaces are separated by `color-border` |
 | `shadow-overlay` | `0 8px 24px rgb(11 31 58 / 0.16)` light, `0 8px 24px rgb(0 0 0 / 0.5)` dark | menus, dialogs only |
+| `shadow-raised` | light: `0 12px 28px rgb(11 31 58 / 0.12), 0 2px 6px rgb(11 31 58 / 0.08)`; dark: `0 10px 32px color-mix(in srgb, var(--color-accent) 28%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent)` (a glow in the accent blue) | lift: raised cards and the theme toggle |
 | `duration-fast` | 120 ms | hover, focus, color changes |
 | `duration-base` | 200 ms | open and close of menus, dialogs |
 | `easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | every transition |
+| `motion-lift` | 3 px | how far a raised element moves up |
 
-With `prefers-reduced-motion: reduce`, every duration is 0 ms.
+With `prefers-reduced-motion: reduce`, every duration is 0 ms and `motion-lift` is 0 px.
+
+**Lift.** Only the login card, the public request form card and the theme toggle
+rise: by `motion-lift`, with `shadow-raised`, on hover (pointer devices only,
+`@media (hover: hover)`) and while focus is inside (`:focus-within`; the toggle on
+`:focus-visible`). Cards use `duration-base`, the toggle `duration-fast`. On the navy
+header the toggle only rises (a shadow is not visible there). Every other surface
+stays flat (`shadow-none`).
 
 ### Breakpoints / window sizes
 Smallest supported width: 360 px. Requesters use every public page on phone and

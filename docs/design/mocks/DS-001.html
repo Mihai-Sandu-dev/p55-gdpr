@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autentificare · GDPoRtal</title>
 <!--
-  Mock DS-001 · Login (status: draft). Tokens: ../tokens.css (D-013); components: components.css.
-  States: ?state=default | error | expired | logout; theme: ?theme=light | dark (else the device).
+  Mock DS-001 · Login (status: approved 2026-12-10). Tokens: ../tokens.css (D-013); components: components.css.
+  States: ?state=default | error | expired | logout | lift; theme: ?theme=light | dark (else the device).
   Texts are the ones in src/main/resources/templates/login.html.
 -->
 <link rel="icon" href="../logo/gdportal-mark.svg" type="image/svg+xml">
@@ -22,6 +22,10 @@
   @media (max-width: 767px) { .card { padding: var(--space-5) var(--space-4); } .login { gap: var(--space-5); } }
   .card form { display: grid; gap: var(--space-5); }
   .card .banner[hidden] { display: none; }
+  /* Lift (D-013): the card rises while the pointer is over it or focus is inside it. */
+  .card { transition: transform var(--duration-base) var(--easing-standard), box-shadow var(--duration-base) var(--easing-standard); }
+  @media (hover: hover) { .card:hover { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); } }
+  .card:focus-within, .card.is-lifted { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); }
 </style>
 </head>
 <body>
@@ -122,6 +126,7 @@
   var state = new URLSearchParams(location.search).get("state");
   document.querySelectorAll("[data-state]").forEach(function (el) { el.hidden = el.dataset.state !== state; });
   if (state === "focus") document.getElementById("username").classList.add("is-focus");
+  if (state === "lift") { document.querySelector(".card").classList.add("is-lifted"); document.querySelector(".theme-toggle").classList.add("is-lifted"); }
 </script>
 </body>
 </html>

@@ -39,7 +39,13 @@ p { margin: 0; }
 /* Theme toggle: icon-only below 768 px (with an accessible name), icon + text above. */
 .theme-toggle .label { display: none; }
 @media (min-width: 768px) { .theme-toggle .label { display: inline; } }
-.theme-toggle { min-width: var(--size-control); padding: 0 var(--space-3); }
+.theme-toggle { min-width: var(--size-control); padding: 0 var(--space-3);
+  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard); }
+/* Lift (D-013): the theme toggle rises on hover and on keyboard focus. */
+@media (hover: hover) { .theme-toggle:hover { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); } }
+.theme-toggle:focus-visible, .theme-toggle.is-lifted { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); }
+.appbar .theme-toggle { box-shadow: none !important; } /* on the navy bar a shadow is not visible; it only rises */
 .theme-toggle .icon-moon, [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 .theme-toggle .icon-sun, [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
