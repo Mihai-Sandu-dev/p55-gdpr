@@ -16,14 +16,12 @@ import ro.p55.gdpr.config.RequiredSecrets;
 
 class RequiredSecretsTest {
 
-	static final String BCRYPT = "$2a$10$abcdefghijklmnopqrstuuJ0Y1nIuA5bH3Qm0dCq0xS0dJ0kq3yqe";
-
 	static final List<String> ALL = List.of(
 			"db.url=jdbc:postgresql://localhost:5432/p55",
 			"db.username=p55",
 			"db.password=not-a-real-password",
 			"admin.email=admin@test.invalid",
-			"admin.password-hash=" + BCRYPT);
+			"admin.password=a-long-test-password");
 
 	final ApplicationContextRunner runner = new ApplicationContextRunner()
 		.withConfiguration(AutoConfigurations.of(ValidationAutoConfiguration.class))
@@ -41,7 +39,7 @@ class RequiredSecretsTest {
 			"db.username, DB_USERNAME",
 			"db.password, DB_PASSWORD",
 			"admin.email, ADMIN_EMAIL",
-			"admin.password-hash, ADMIN_PASSWORD_HASH" })
+			"admin.password, ADMIN_PASSWORD" })
 	void refusesToStartWhenASecretIsMissing(String property, String envName) {
 		List<String> values = new ArrayList<>(ALL);
 		values.removeIf(v -> v.startsWith(property + "="));
@@ -52,14 +50,22 @@ class RequiredSecretsTest {
 	}
 
 	@Test
-	void refusesAPlainPasswordInsteadOfABcryptHash() {
+	void refusesAnAdminPasswordShorterThan12Characters() {
 		List<String> values = new ArrayList<>(ALL);
-		values.removeIf(v -> v.startsWith("admin.password-hash="));
-		values.add("admin.password-hash=plain-text-password");
+		values.removeIf(v -> v.startsWith("admin.password="));
+		values.add("admin.password=elevenchars");
 		runner.withPropertyValues(values.toArray(String[]::new)).run(context -> {
 			assertThat(context).hasFailed();
-			assertThat(rootMessages(context.getStartupFailure())).contains("ADMIN_PASSWORD_HASH");
+			assertThat(rootMessages(context.getStartupFailure())).contains("ADMIN_PASSWORD").doesNotContain("elevenchars");
 		});
+	}
+
+	@Test
+	void acceptsAnAdminPasswordOfExactly12Characters() {
+		List<String> values = new ArrayList<>(ALL);
+		values.removeIf(v -> v.startsWith("admin.password="));
+		values.add("admin.password=twelve-chars");
+		runner.withPropertyValues(values.toArray(String[]::new)).run(context -> assertThat(context).hasNotFailed());
 	}
 
 	private static String rootMessages(Throwable failure) {

@@ -11,6 +11,7 @@ import org.springframework.boot.DefaultApplicationArguments;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import ro.p55.gdpr.security.AdminBootstrap;
 
@@ -24,6 +25,9 @@ class AdminBootstrapTest {
 	@Autowired
 	AdminBootstrap bootstrap;
 
+	@Autowired
+	PasswordEncoder passwordEncoder;
+
 	@Test
 	void createsTheAdminFromTheEnvironmentOnlyOnce() throws Exception {
 		bootstrap.run(new DefaultApplicationArguments());
@@ -32,8 +36,10 @@ class AdminBootstrapTest {
 		assertThat(users).hasSize(1);
 		assertThat(users.get(0))
 			.containsEntry("email", TestcontainersConfiguration.ADMIN_EMAIL)
-			.containsEntry("password_hash", TestcontainersConfiguration.ADMIN_PASSWORD_HASH)
 			.containsEntry("role", "ADMIN");
+		String hash = (String) users.get(0).get("password_hash");
+		assertThat(hash).isNotEqualTo(TestcontainersConfiguration.ADMIN_PASSWORD);
+		assertThat(passwordEncoder.matches(TestcontainersConfiguration.ADMIN_PASSWORD, hash)).isTrue();
 	}
 
 }

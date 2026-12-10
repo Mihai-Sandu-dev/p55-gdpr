@@ -26,7 +26,7 @@ Dacă lipsește una, aplicația refuză să pornească și numește variabila î
 | `DB_USERNAME` | userul Neon |
 | `DB_PASSWORD` | parola Neon |
 | `ADMIN_EMAIL` | emailul primului admin |
-| `ADMIN_PASSWORD_HASH` | hash bcrypt al parolei de admin, **nu parola** |
+| `ADMIN_PASSWORD` | parola primului admin: cel puțin 12 caractere, cel mult 72 de octeți |
 
 `SPRING_PROFILES_ACTIVE=prod` și `JAVA_TOOL_OPTIONS` (memorie pentru 512 MB) sunt deja în
 `render.yaml`. `PORT` și `RENDER=true` le pune Render. Pe Render, aplicația refuză să pornească
@@ -44,23 +44,25 @@ Neon îți dă un connection string de forma `postgresql://user:parola@host/baza
 
 Alege pentru proiectul Neon o regiune din UE, aproape de Frankfurt (regiunea serviciului Render).
 
-### Parola de admin și ADMIN_PASSWORD_HASH
+### Parola de admin (ADMIN_PASSWORD)
 Rate limit-ul la login vine abia pe 12 dec, așa că parola de admin trebuie să fie
-**lungă și generată aleator**, nu aleasă de mână.
+**lungă și generată aleator**, nu aleasă de mână:
+```bash
+openssl rand -base64 32   # 44 de caractere; o pui în managerul de parole și în ADMIN_PASSWORD
+```
+- Aplicația refuză să pornească dacă `ADMIN_PASSWORD` lipsește sau are sub 12 caractere.
+  Peste 72 de octeți bcrypt nu o acceptă și pornirea pică la fel. Mesajul numește
+  variabila, niciodată valoarea.
+- La crearea adminului, aplicația face hash-ul bcrypt cu același encoder ca la login.
+  În baza de date ajunge doar hash-ul.
 
-1. Generează parola și pune-o direct în managerul de parole:
-   ```bash
-   openssl rand -base64 32
-   ```
-2. Calculează hash-ul. Comanda îți cere parola interactiv, deci parola nu ajunge în istoricul shell-ului:
-   ```bash
-   docker run --rm -it httpd:2.4-alpine htpasswd -nBC 12 "" | tr -d ':\r\n'; echo
-   ```
-3. Rezultatul (`$2y$12$…`) merge în `ADMIN_PASSWORD_HASH`. Dacă pui parola în loc de
-   hash, aplicația refuză să pornească.
-
-Adminul se creează din `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH` **doar când tabelul `users`
-e gol**, adică la prima pornire. Variabilele rămân obligatorii la fiecare pornire.
+**Adminul se creează doar când tabelul `users` e gol**, adică la prima pornire.
+Dacă schimbi `ADMIN_PASSWORD` mai târziu, **parola nouă nu se aplică singură**.
+Ca să resetezi adminul:
+1. În Neon (SQL Editor, baza aplicației): `delete from users where role = 'ADMIN';`
+   (azi adminul e singurul utilizator).
+2. Pe Render: **Manual Deploy → Restart service** (sau un deploy nou). La pornire,
+   adminul se creează din nou din `ADMIN_EMAIL` + `ADMIN_PASSWORD`.
 
 ## Primul deploy (o singură dată)
 1. Pe Render: **New → Blueprint**, alegi repo-ul `Mihai-Sandu-dev/p55-gdpr`, branch `main`.
@@ -115,7 +117,7 @@ URL-ul vechi.
 docker compose up -d db          # Postgres 17 pe 127.0.0.1:5432 (trust auth, doar local)
 export DB_URL=jdbc:postgresql://localhost:5432/p55 DB_USERNAME=p55
 export DB_PASSWORD=<orice-text>  # trust auth îl ignoră, dar variabila e obligatorie
-export ADMIN_EMAIL=<email> ADMIN_PASSWORD_HASH='<hash bcrypt, ca mai sus>'
+export ADMIN_EMAIL=<email> ADMIN_PASSWORD="$(openssl rand -base64 32)"
 ./mvnw spring-boot:run           # http://localhost:8080
 ```
 Testele (`./mvnw -B test`) au nevoie doar de Docker pornit: își iau singure un Postgres

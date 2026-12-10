@@ -16,11 +16,11 @@ import org.springframework.context.annotation.Import;
 
 import ro.p55.gdpr.config.RequiredSecrets;
 
-/** Bug on live: an invalid ADMIN_PASSWORD_HASH was printed in the startup error. */
+/** An invalid secret is named in the startup error, never printed. */
 @ExtendWith(OutputCaptureExtension.class)
 class SecretValuesNotLoggedTest {
 
-	static final String SECRET = "plain-password-that-must-not-be-logged";
+	static final String SECRET = "short-pw"; // under 12 characters, so it is rejected
 
 	@Configuration(proxyBeanMethods = false)
 	@Import(RequiredSecrets.class)
@@ -29,7 +29,7 @@ class SecretValuesNotLoggedTest {
 	}
 
 	@Test
-	void anInvalidPasswordHashIsNamedButNotPrinted(CapturedOutput output) {
+	void aTooShortAdminPasswordIsNamedButNotPrinted(CapturedOutput output) {
 		assertThatThrownBy(() -> new SpringApplicationBuilder(OnlySecrets.class)
 				.web(WebApplicationType.NONE)
 				.properties(
@@ -37,7 +37,7 @@ class SecretValuesNotLoggedTest {
 						"db.username=p55",
 						"db.password=not-a-real-password",
 						"admin.email=admin@test.invalid",
-						"admin.password-hash=" + SECRET)
+						"admin.password=" + SECRET)
 				.run())
 			.satisfies(failure -> {
 				for (Throwable t = failure; t != null; t = t.getCause()) {
@@ -45,7 +45,7 @@ class SecretValuesNotLoggedTest {
 				}
 			});
 
-		assertThat(output).contains("ADMIN_PASSWORD_HASH").doesNotContain(SECRET);
+		assertThat(output).contains("ADMIN_PASSWORD").doesNotContain(SECRET);
 	}
 
 }
