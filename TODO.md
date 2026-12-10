@@ -8,7 +8,7 @@ Deciziile de mai jos marcate [propus] devin D- doar după PROPOSAL aprobat.
 ### Mar 8 dec
 - [ ] Programat interviul (cel târziu sâmbătă 12)
 - [x] Repo + skill Graffino + repo public cu gh + push
-- [ ] Cont AWS + alertă de buget [propus: AWS Lightsail]
+- [x] ~~Cont AWS + alertă de buget [propus: AWS Lightsail]~~ · înlocuit de Render + Neon, D-007
 - [x] docs/REQUIREMENTS.md din docs/brief.md
 - [x] /plan deploy skeleton: login + /health (verifică DB), HTTPS
 ### Mie 9 dec
@@ -17,6 +17,9 @@ Deciziile de mai jos marcate [propus] devin D- doar după PROPOSAL aprobat.
 - [x] scripts/smoke.sh
 - [ ] Întrebările de interviu (agentul propune, fără răspunsuri)
 ### Joi 10 dec · laborator (se verifică live, CI, interviu)
+- [x] Smoke test 5×PASS pe live (rulat de mine, 10.12, după PR #12)
+- [x] Keep-alive: gdportal-keepalive, */10, publicat și verificat de mine în Cloudflare, 10.12; workers.dev oprit
+- [x] Machete DS-001, DS-002, DS-004, DS-005 confirmate (docs/design/registry.yaml: status approved)
 - [ ] Întrebat profesorul unde dau parola de admin
 ### Vin 11 dec
 - [ ] README (scope, stack, variabile), CONTEXT.md
