@@ -113,6 +113,9 @@ from the logo (`imageFiles/GDPoRtal_Logo.png`, `GDPoRtal_Favicon.png`):
 wordmark navy ≈ `#002454`, shield blue ≈ `#00549C`, "365" blue ≈ `#0078CC`,
 swoosh cyan ≈ `#00A8F0` (sampled from the files).
 
+**Tone.** Every page, public and staff, addresses the reader as "dumneavoastră"
+(D-015): "Verificați", "Intrați în cont", "Ieșiți din cont".
+
 **Themes.** Light and dark. The default follows the device
 (`prefers-color-scheme`); a toggle overrides it and is saved in the browser
 (`localStorage`, no cookie, no server call). Tokens are CSS custom properties

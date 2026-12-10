@@ -22,7 +22,8 @@
 - Q-011 · Which Playwright command takes the screenshots on this machine?
 - Q-012 · Where do the deadline alerts at 20 / 25 / 29 days appear: in the app, by email, or both?
 - Q-013 · Does the requester get the erasure proof as a page, an email, or both?
-- Q-014 · Do the retention rules need a screen, or are they data loaded from the interview?
+- Q-014 · Do the retention rules need a screen, or are they data loaded from the interview? · _answered_
+- Q-015 · Which identifiers does the organization keep, and which identity verification method does the portal use?
 
 ---
 
@@ -123,7 +124,15 @@
 - **Context:** M-05 says the proof is "sent to the requester" (what was erased, anonymized, kept and why).
 
 ## Q-014 · Do the retention rules need a screen, or are they data loaded from the interview?
-- **Status:** open
+- **Status:** answered 2026-12-10
 - **Blocks:** whether the registry gets a RetentionRules screen
 - **Who answers:** the project owner
 - **Context:** TW-07 says the retention rules come from the interview and are modelled as data; it does not ask for a screen to edit them. Not listed in `docs/design/registry.yaml` until answered.
+- **Answer (user, 2026-12-10):** the retention rules are data only (seed / migration from the interview), with no screen to edit them; the brief asks only that they be "modelled as data". Revisit if the interview asks for something else.
+- **Recorded as:** D-014
+
+## Q-015 · Which identifiers does the organization keep, and which identity verification method does the portal use?
+- **Status:** open
+- **Blocks:** DS-006 RequesterIdentityCheck; M-02; whether email stays the only required identifier on the public form (D-015)
+- **Who answers:** the project owner, at the interview (the method is one of the brief's variables)
+- **Context:** email is required on the public form provisionally (D-015). The method (confirmation through the email / phone on record, verification questions, a document) depends on what the organization keeps. Asked together with Q-012 (alert channel) and Q-013 (erasure proof) at the interview.

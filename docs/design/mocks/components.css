@@ -88,3 +88,50 @@ p { margin: 0; }
   :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
   :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
 }
+
+/* ---------- Form components (DS-004) ---------- */
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; font-size: 20px; line-height: 28px; font-weight: 600; margin-bottom: var(--space-1); }
+.optional { font-weight: 400; color: var(--color-text-muted); }
+.hint { font-size: 14px; line-height: 20px; color: var(--color-text-muted); }
+.input[aria-invalid="true"] { border-color: var(--color-danger); border-width: 2px; padding: 0 calc(var(--space-3) - 1px); }
+textarea.input { min-height: 160px; padding: var(--space-3); resize: vertical; line-height: 24px; overflow-wrap: anywhere; }
+textarea.input[aria-invalid="true"] { padding: calc(var(--space-3) - 1px); }
+.field-error { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--color-danger);
+  font-size: 14px; line-height: 20px; font-weight: 500; }
+.field-error svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.field-error[hidden], .error-summary[hidden] { display: none; }
+.counter { font-size: 14px; line-height: 20px; color: var(--color-text-muted); }
+.counter.is-over { color: var(--color-danger); font-weight: 500; }
+
+/* Radio options with a plain-language explanation; the whole card is the label. */
+.options { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.option { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-1) var(--space-3); align-items: start;
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+  background: var(--color-surface); cursor: pointer;
+  transition: border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard); }
+.option input { width: 24px; height: 24px; margin: 0; accent-color: var(--color-accent); grid-row: span 2; }
+.option .title { font-weight: 500; }
+.option .desc { grid-column: 2; font-size: 14px; line-height: 20px; color: var(--color-text-muted); }
+@media (hover: hover) { .option:hover { background: var(--color-surface-subtle); } }
+.option:has(input:checked) { border-color: var(--color-accent); border-width: 2px; padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px);
+  background: var(--color-accent-subtle); }
+.option:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+fieldset[aria-invalid="true"] .option { border-color: var(--color-danger); }
+
+/* Error summary: first thing in the card after a failed submit; receives focus. */
+.error-summary { display: grid; gap: var(--space-2); padding: var(--space-4); border: 2px solid var(--color-danger);
+  border-radius: var(--radius-md); background: var(--color-danger-subtle); }
+.error-summary:focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.error-summary h2 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 600; display: flex; gap: var(--space-2); align-items: center; }
+.error-summary h2 svg { width: var(--size-icon); height: var(--size-icon); color: var(--color-danger); flex: none; }
+.error-summary ul { margin: 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
+.error-summary a { color: var(--color-danger); font-weight: 500; text-underline-offset: 3px; }
+.error-summary a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+
+/* Busy button: label + spinner; the spinner stops with reduced motion. */
+.btn[aria-busy="true"] { cursor: progress; }
+.spinner { width: 18px; height: 18px; border-radius: var(--radius-full); border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin calc(var(--duration-base) * 4) linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-right-color: currentColor; opacity: 0.6; } }

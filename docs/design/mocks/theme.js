@@ -14,7 +14,7 @@
   }
   function label(button) {
     var next = current() === "dark" ? "luminoasă" : "întunecată";
-    button.setAttribute("aria-label", "Trece la tema " + next);
+    button.setAttribute("aria-label", "Treceți la tema " + next);
     var text = button.querySelector(".label");
     if (text) text.textContent = "Tema " + next;
   }
