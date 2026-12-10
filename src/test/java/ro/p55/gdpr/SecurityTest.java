@@ -6,6 +6,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.both;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+import static org.hamcrest.Matchers.lessThan;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.oneOf;
 
@@ -70,7 +74,9 @@ class SecurityTest {
 	@Test
 	void theErrorPageIsReachableWithoutLogin() throws Exception {
 		mvc.perform(get("/error"))
-			.andExpect(status().is(not(oneOf(302, 401, 403))));
+			.andExpect(status().is(not(anyOf(
+					both(greaterThanOrEqualTo(300)).and(lessThan(400)), // any redirect, not only 302
+					oneOf(401, 403)))));
 	}
 
 
