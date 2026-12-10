@@ -1,6 +1,7 @@
 # docs/design/registry.yaml — every screen and shared component, by DS- ID.
 # Plans, commits, mocks and board files use the ID (tickets don't). kind: foundation | component | screen
-# status: draft (mock drawn) | approved (confirmed on the board) | implemented | deprecated (never delete an entry)
+# status: listed (needed, no mock yet) | draft (mock drawn) | approved (confirmed on the board, or by the user in chat while there is no board) | implemented | deprecated (never delete an entry)
+# requirements: the docs/REQUIREMENTS.md rows the design serves.
 designs:
   - id: DS-001
     name: Login
@@ -24,3 +25,93 @@ designs:
     status: approved
     source: docs/design/logo/ (build_logo.py)
     notes: shield from imageFiles/gdportal365-logo.svg; text drawn as shapes from Montserrat 700/500 (D-013); four variants (DESIGN.md → Logo); role="img", accessible name "GDPoRtal". Confirmed by the user in chat on 2026-12-10.
+  - id: DS-004
+    name: RequestForm
+    kind: screen
+    status: listed
+    requirements: M-01, TW-06
+    notes: 'Public request form, no account: request type (access, rectification, erasure, portability, objection), identifiers (email, phone, client number), free text. Public page: full logo (DS-003), card lift (D-013).'
+  - id: DS-005
+    name: RequestConfirmation
+    kind: screen
+    status: listed
+    requirements: M-01, TW-06
+    notes: 'After submitting: the request number. Identical whether or not the person is in the records (TW-06).'
+  - id: DS-006
+    name: RequesterIdentityCheck
+    kind: screen
+    status: listed
+    requirements: M-02, TW-06
+    notes: 'The requester proves identity: confirm via the email / phone on record, answer verification questions, or upload a document for uncertain cases. Same wording for every outcome until verified (TW-06). Which methods the organization uses: the user''s choice at M-02.'
+  - id: DS-007
+    name: RequestStatus
+    kind: screen
+    status: listed
+    requirements: M-06, M-09
+    notes: 'Opened from the requester''s link (no account): status of the request, the deadline, an extension and its reason.'
+  - id: DS-008
+    name: PackageDownload
+    kind: screen
+    status: listed
+    requirements: M-04
+    notes: 'Requester downloads the access / portability package (ZIP with JSON + PDF) through a secure link; states: valid, expired.'
+  - id: DS-009
+    name: ErasureProof
+    kind: screen
+    status: listed
+    requirements: M-05, TW-01
+    notes: 'What was erased, anonymized and kept, and why, per system, for the requester. Whether this is a page, an email or both: Q-013.'
+  - id: DS-010
+    name: RequestRegister
+    kind: screen
+    status: listed
+    requirements: M-06, M-08
+    notes: 'Staff list of requests: type, status, received, deadline (alerts at 20 / 25 / 29 days; channel: Q-012).'
+  - id: DS-011
+    name: RequestDetail
+    kind: screen
+    status: listed
+    requirements: M-02, M-03, M-06, M-07, T-02
+    notes: 'Staff case file of one request: identity verification steps and decision, results per system (including systems that did not answer), deadline and extension, actions, audit timeline; export of the case file.'
+  - id: DS-012
+    name: ErasurePlan
+    kind: screen
+    status: listed
+    requirements: M-05, TW-01, TW-02
+    notes: 'Staff: the erasure plan per system with legal exceptions (e.g. invoices kept N years, contracts in progress), approval by the responsible, then the result.'
+  - id: DS-013
+    name: DeadlineExtension
+    kind: screen
+    status: listed
+    requirements: M-06
+    notes: 'Staff: extend a deadline with a reason; the requester is notified.'
+  - id: DS-014
+    name: AuditLog
+    kind: screen
+    status: listed
+    requirements: M-07
+    notes: 'Staff: the append-only audit log, per request and overall; export.'
+  - id: DS-015
+    name: Statistics
+    kind: screen
+    status: listed
+    requirements: M-08
+    notes: 'Staff: request types, average duration, problematic systems.'
+  - id: DS-016
+    name: ComplianceReport
+    kind: screen
+    status: listed
+    requirements: M-06, DoD-06
+    notes: 'Staff: the compliance report. Its content is not specified in the brief; settled at its mock.'
+  - id: DS-017
+    name: SystemsInventory
+    kind: screen
+    status: listed
+    requirements: M-03, T-01, T-02
+    notes: 'Staff / admin: the connected systems (own DB, CRM CSV export, an app''s API, a mailer) and the status of each connector.'
+  - id: DS-018
+    name: UsersAndRoles
+    kind: screen
+    status: listed
+    requirements: M-09
+    notes: 'Admin: users and their roles (operator, responsible, admin).'

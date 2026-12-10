@@ -20,6 +20,9 @@
 - Q-009 · Which transparent or SVG logo files does the app use? · _answered_
 - Q-010 · Is there a design board, and where?
 - Q-011 · Which Playwright command takes the screenshots on this machine?
+- Q-012 · Where do the deadline alerts at 20 / 25 / 29 days appear: in the app, by email, or both?
+- Q-013 · Does the requester get the erasure proof as a page, an email, or both?
+- Q-014 · Do the retention rules need a screen, or are they data loaded from the interview?
 
 ---
 
@@ -106,3 +109,21 @@
 - **Blocks:** the screenshot command in AGENTS.md section 2 (D-002)
 - **Who answers:** the project owner
 - **Context:** in WSL there is no Node (`npx` is the Windows one), no `pip` and no `python3-venv`; installing a tool runner (uv) was blocked by the permission check on 2026-12-10. Playwright's browsers are in `~/.cache/ms-playwright` (chromium_headless_shell-1248). The DS-001 / DS-002 screenshots of 2026-12-10 were taken with that browser directly: `chrome-headless-shell --no-sandbox --hide-scrollbars --allow-file-access-from-files --window-size=<w>,<h> --screenshot=<file> "file://…/mocks/<DS-id>.html?theme=<light|dark>&state=<state>"`. Options: install Node in WSL (then `npx playwright screenshot`), or `python3-venv` / `pip` (then the Python Playwright), or keep the headless shell as the command.
+
+## Q-012 · Where do the deadline alerts at 20 / 25 / 29 days appear: in the app, by email, or both?
+- **Status:** open
+- **Blocks:** the alert part of DS-010 RequestRegister and DS-011 RequestDetail; any alert screen or email
+- **Who answers:** the project owner
+- **Context:** M-06 asks for alerts at 20 / 25 / 29 days but does not say the channel. Listed on 2026-12-10 with the screen list; no alert screen is listed until this is answered.
+
+## Q-013 · Does the requester get the erasure proof as a page, an email, or both?
+- **Status:** open
+- **Blocks:** DS-009 ErasureProof
+- **Who answers:** the project owner
+- **Context:** M-05 says the proof is "sent to the requester" (what was erased, anonymized, kept and why).
+
+## Q-014 · Do the retention rules need a screen, or are they data loaded from the interview?
+- **Status:** open
+- **Blocks:** whether the registry gets a RetentionRules screen
+- **Who answers:** the project owner
+- **Context:** TW-07 says the retention rules come from the interview and are modelled as data; it does not ask for a screen to edit them. Not listed in `docs/design/registry.yaml` until answered.
