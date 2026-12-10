@@ -2,5 +2,5 @@
 #   - id: the CVE or GHSA id
 #     statement: why it is accepted (not reachable, no fix yet, ...)
 #     expired_at: YYYY-MM-DD, after which CI fails on it again
-# and an explanation in docs/agents/DECISIONS.md (under D-010 or its own decision).
+# and an explanation in docs/agents/decisions/delivery.md (under D-010) or in its own decision.
 vulnerabilities: []
