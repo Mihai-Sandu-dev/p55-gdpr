@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cererea REQ-2026-000142 · GDPoRtal</title>
+<!--
+  Mock DS-011 · RequestDetail (status: draft, PROVISIONAL until the interview; low fidelity: main state + long message).
+  One system did not answer: the request goes on and the system is listed in the package (T-02).
+  Identity method is a variant (Q-015). Tokens: ../tokens.css (D-013); components: components.css.
+  States: ?state=default | long
+  Role: ?role=operator | responsible | admin (navigation, staff.js); menu below 768 px: ?menu=open
+  Theme: ?theme=light | dark (else the device).
+-->
+<link rel="icon" href="../logo/gdportal-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="components.css">
+<script src="theme.js"></script>
+<script src="staff.js"></script>
+<style>
+  .back { font-size: 14px; line-height: 20px; }
+  .title-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .cols > div { display: grid; gap: var(--space-5); min-width: 0; }
+  @media (max-width: 1023px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 767px) { .cols, .cols > div { gap: var(--space-4); } }
+  .message { white-space: pre-line; }
+  .variant { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--color-warning); }
+  .next { border-left: 4px solid var(--color-accent); }
+</style>
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="brand" href="DS-010.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 106 885 210" role="img" aria-label="GDPoRtal">
+  <title>GDPoRtal</title>
+  <g transform="translate(0 96.3) scale(0.5)">
+  <defs>
+  <linearGradient id="header-shield" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#087FC4"/>
+  <stop offset="1" stop-color="#09234F"/>
+  </linearGradient>
+  <linearGradient id="header-orbit" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#0788D1"/>
+  <stop offset="1" stop-color="#12B9EA"/>
+  </linearGradient>
+  <linearGradient id="header-cyan" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#0789D3"/>
+  <stop offset="1" stop-color="#13B5E8"/>
+  </linearGradient>
+  </defs>
+  <path d="M190 32 C250 67 310 83 360 94 L360 218 C360 315 295 386 190 430 C85 386 20 315 20 218 L20 94 C70 83 130 67 190 32Z" fill="url(#header-shield)"/>
+  <path d="M190 65 C245 94 292 106 329 115 L329 218 C329 294 280 354 190 394 C100 354 51 294 51 218 L51 115 C88 106 135 94 190 65Z" fill="none" stroke="#2B9BD5" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M130 198 V165 C130 131 157 104 190 104 C223 104 250 131 250 165 V198" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round"/>
+  <rect x="111" y="185" width="158" height="125" rx="24" fill="#FFFFFF"/>
+  <circle cx="190" cy="235" r="17" fill="#0B3768"/>
+  <path d="M183 247 H197 L202 278 H178Z" fill="#0B3768"/>
+  <path d="M14 284 C80 330 198 331 311 266 C350 244 377 215 391 185" fill="none" stroke="url(#header-orbit)" stroke-width="19" stroke-linecap="round"/>
+  <path d="M28 306 C108 348 228 332 323 269" fill="none" stroke="#FFFFFF" stroke-opacity=".92" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path fill="currentColor" d="M283.6 259.6Q272.6 259.6 263.4 256.0Q254.3 252.5 247.5 246.1Q240.7 239.7 236.9 230.9Q233.1 222.2 233.1 211.8Q233.1 201.4 236.9 192.7Q240.7 183.9 247.5 177.5Q254.4 171.1 263.6 167.6Q272.9 164.0 284.0 164.0Q296.1 164.0 306.0 168.1Q315.9 172.2 322.6 180.0L308.9 192.7Q299.0 182.2 285.0 182.2Q276.0 182.2 269.2 185.9Q262.5 189.6 258.6 196.3Q254.8 203.0 254.8 211.8Q254.8 220.4 258.6 227.1Q262.5 233.8 269.2 237.6Q275.9 241.4 284.8 241.4Q289.1 241.4 293.3 240.5Q297.4 239.7 301.4 237.5L301.4 210.3L320.9 210.3L320.9 247.8Q313.3 253.6 303.4 256.6Q293.5 259.6 283.6 259.6ZM337.7 258.0L337.7 165.6L379.7 165.6Q394.8 165.6 406.2 171.3Q417.7 177.1 424.2 187.4Q430.7 197.8 430.7 211.8Q430.7 225.8 424.2 236.2Q417.7 246.5 406.2 252.3Q394.8 258.0 379.7 258.0L337.7 258.0ZM359.1 240.4L378.6 240.4Q387.9 240.4 394.7 236.9Q401.5 233.4 405.2 227.0Q409.0 220.6 409.0 211.8Q409.0 203.0 405.2 196.6Q401.5 190.2 394.7 186.7Q387.9 183.2 378.6 183.2L359.1 183.2L359.1 240.4ZM443.8 258.0L443.8 165.6L483.8 165.6Q496.0 165.6 505.1 169.6Q514.1 173.7 519.0 181.2Q523.9 188.7 523.9 199.1Q523.9 209.4 519.0 216.9Q514.1 224.5 505.1 228.5Q496.0 232.5 483.8 232.5L465.1 232.5L465.1 258.0L443.8 258.0ZM465.1 215.1L482.6 215.1Q492.3 215.1 497.3 210.9Q502.2 206.7 502.2 199.1Q502.2 191.5 497.3 187.2Q492.3 183.0 482.6 183.0L465.1 183.0L465.1 215.1ZM568.3 259.1Q556.9 259.1 548.1 254.4Q539.4 249.7 534.3 241.4Q529.2 233.2 529.2 222.5Q529.2 211.8 534.3 203.6Q539.4 195.3 548.1 190.6Q556.9 185.9 568.3 185.9Q579.5 185.9 588.3 190.6Q597.2 195.3 602.2 203.6Q607.2 211.8 607.2 222.5Q607.2 233.2 602.2 241.4Q597.2 249.7 588.3 254.4Q579.5 259.1 568.3 259.1ZM568.3 242.2Q575.9 242.2 581.1 236.9Q586.4 231.6 586.4 222.5Q586.4 213.3 581.1 208.0Q575.9 202.8 568.3 202.8Q560.5 202.8 555.3 208.0Q550.1 213.3 550.1 222.5Q550.1 231.6 555.3 236.9Q560.5 242.2 568.3 242.2ZM619.4 258.0L619.4 165.6L658.9 165.6Q678.1 165.6 688.8 174.6Q699.5 183.6 699.5 199.1Q699.5 209.4 694.6 216.9Q689.6 224.3 680.6 228.3L701.2 258.0L678.3 258.0L660.4 232.3Q659.9 232.3 659.4 232.3L640.8 232.3L640.8 258.0L619.4 258.0ZM640.8 215.2L658.2 215.2Q668.0 215.2 672.9 210.9Q677.9 206.7 677.9 199.1Q677.9 191.5 672.9 187.2Q668.0 183.0 658.2 183.0L640.8 183.0L640.8 215.2ZM741.7 259.1Q729.1 259.1 722.1 252.7Q715.1 246.3 715.1 233.6L715.1 202.8L704.2 202.8L704.2 187.0L715.1 187.0L715.1 171.3L735.7 171.3L735.7 187.0L753.4 187.0L753.4 202.8L735.7 202.8L735.7 233.3Q735.7 237.8 738.0 240.2Q740.3 242.7 744.6 242.7Q749.4 242.7 752.9 240.0L758.4 254.6Q755.3 256.8 750.8 257.9Q746.4 259.1 741.7 259.1ZM808.2 258.0L808.2 249.3Q802.3 259.1 786.6 259.1Q774.0 259.1 767.0 252.9Q760.0 246.8 760.0 237.5Q760.0 228.2 767.2 222.2Q774.3 216.3 790.5 216.3L806.9 216.3L806.9 216.3Q806.9 209.7 802.9 206.0Q798.9 202.3 790.5 202.3Q784.9 202.3 779.4 204.1Q773.9 205.9 770.1 208.9L762.7 194.5Q768.5 190.4 776.7 188.2Q784.9 185.9 793.3 185.9Q809.5 185.9 818.5 193.6Q827.5 201.4 827.5 217.5L827.5 258.0L808.2 258.0ZM806.9 235.6L806.9 228.3L792.8 228.3Q785.5 228.3 782.8 230.7Q780.1 233.1 780.1 236.6Q780.1 240.6 783.2 242.9Q786.3 245.2 791.7 245.2Q796.9 245.2 801.0 242.8Q805.1 240.3 806.9 235.6ZM843.1 258.0L843.1 160.1L863.7 160.1L863.7 258.0L843.1 258.0Z"/>
+</svg></a>
+      <div class="appbar-actions">
+        <span class="role">Operator</span>
+        <span class="user" id="user" title="ana.ionescu@example.ro">ana.ionescu@example.ro</span>
+        <button type="button" class="btn btn-on-brand btn-compact menu-toggle" aria-expanded="false" aria-controls="appnav">Meniu</button>
+        <button type="button" class="btn btn-on-brand btn-compact theme-toggle" data-theme-toggle aria-label="Treceți la tema întunecată">
+        <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="label">Tema întunecată</span>
+      </button>
+        <form class="logout" method="post" action="#" onsubmit="return false">
+          <button class="btn btn-on-brand btn-compact" type="submit">Ieșiți din cont</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  <nav class="appnav" id="appnav" aria-label="Navigare principală">
+    <ul>
+      <li data-roles="operator responsible admin"><a href="DS-010.html" aria-current="page">Cereri</a></li>
+      <li data-roles="operator responsible admin"><a href="#">Jurnal de audit</a></li>
+      <li data-roles="operator responsible admin"><a href="#">Statistici</a></li>
+      <li data-roles="responsible admin"><a href="#">Raport de conformitate</a></li>
+      <li data-roles="admin"><a href="#">Sisteme</a></li>
+      <li data-roles="admin"><a href="#">Utilizatori</a></li>
+      <li class="nav-logout"><form method="post" action="#" onsubmit="return false"><button class="btn btn-ghost" type="submit">Ieșiți din cont</button></form></li>
+    </ul>
+  </nav>
+  <div class="provisional">
+    <div class="banner banner-warning" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 1.3 17.6h17.4L10 2.2Z" fill="currentColor"/><rect x="9" y="7.5" width="2" height="5" fill="var(--color-surface)"/><rect x="9" y="13.8" width="2" height="2" fill="var(--color-surface)"/></svg>
+      <p><strong>PROVIZORIU – până la interviu.</strong> Machetă cu fidelitate redusă. Metoda de verificare a identității este o variantă (Q-015); stările cererii, acțiunile pe roluri și regula termenului cât timp identitatea nu e verificată se stabilesc la interviu (Q-018, Q-019).</p>
+    </div>
+  </div>
+  <main class="staff">
+    <div class="page-head">
+      <div>
+        <a class="link back" href="DS-010.html">← Înapoi la cereri</a>
+        <h1>Cererea <span style="font-family:var(--font-mono)">REQ-2026-000142</span></h1>
+        <div class="title-row">
+          <span class="badge badge-accent">Acces</span>
+          <span class="badge">Colectarea datelor</span>
+          <span class="badge badge-warning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 1.3 17.6h17.4L10 2.2Z" fill="currentColor"/><rect x="9" y="7.5" width="2" height="5" fill="var(--color-surface)"/><rect x="9" y="13.8" width="2" height="2" fill="var(--color-surface)"/></svg>Ziua 21 din 30</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondary" type="button">Prelungiți termenul</button>
+        <button class="btn btn-secondary" type="button">Exportați dosarul</button>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <section class="panel next" aria-labelledby="next-h">
+          <h2 id="next-h">Pasul următor</h2>
+          <p>Trei din patru sisteme au răspuns. Puteți genera pachetul acum; sistemul care nu a răspuns apare în pachet, în lista sistemelor consultate.</p>
+          <div class="actions"><button class="btn btn-primary" type="button">Generați pachetul de acces</button></div>
+        </section>
+        <section class="panel" aria-labelledby="sys-h">
+          <div class="panel-head"><h2 id="sys-h">Date din sisteme</h2><span class="small muted">4 sisteme interogate</span></div>
+          <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Sistem</th><th scope="col">Răspuns</th><th scope="col">Înregistrări</th><th scope="col">Interogat</th><th scope="col"><span class="visually-hidden">Acțiuni</span></th></tr></thead>
+            <tbody>
+            <tr>
+              <td data-label="Sistem">Baza de date proprie</td>
+              <td data-label="Răspuns"><span class="badge badge-success"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="var(--color-surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A răspuns</span></td>
+              <td data-label="Înregistrări">14</td>
+              <td data-label="Interogat">3 dec. 2026, 10:45</td>
+              <td data-label=""></td>
+            </tr>
+            <tr>
+              <td data-label="Sistem">CRM (export CSV)</td>
+              <td data-label="Răspuns"><span class="badge badge-success"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="var(--color-surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A răspuns</span></td>
+              <td data-label="Înregistrări">3</td>
+              <td data-label="Interogat">3 dec. 2026, 10:45</td>
+              <td data-label=""></td>
+            </tr>
+            <tr>
+              <td data-label="Sistem">Aplicația mobilă (API)</td>
+              <td data-label="Răspuns"><span class="badge badge-danger"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><rect x="9" y="5" width="2" height="7" fill="var(--color-surface)"/><rect x="9" y="13.5" width="2" height="2" fill="var(--color-surface)"/></svg>Nu a răspuns</span></td>
+              <td data-label="Înregistrări">—</td>
+              <td data-label="Interogat">3 dec. 2026, 10:46</td>
+              <td data-label=""><button class="btn btn-secondary btn-compact" type="button">Reîncercați</button></td>
+            </tr>
+            <tr>
+              <td data-label="Sistem">Mailer</td>
+              <td data-label="Răspuns"><span class="badge badge-success"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="var(--color-surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A răspuns</span></td>
+              <td data-label="Înregistrări">2</td>
+              <td data-label="Interogat">3 dec. 2026, 10:45</td>
+              <td data-label=""></td>
+            </tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="who-h">
+          <h2 id="who-h">Solicitantul</h2>
+          <dl class="facts">
+            <dt>Email</dt><dd>ion.popescu@example.ro</dd>
+            <dt>Telefon</dt><dd class="muted">Nu a fost dat</dd>
+            <dt>Număr de client</dt><dd class="mono">C-10452</dd>
+            <dt>Mesaj</dt><dd class="message" id="message">Aș dori o copie a tuturor datelor pe care le aveți despre mine, inclusiv istoricul comenzilor.</dd>
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="id-h">
+          <div class="panel-head"><h2 id="id-h">Verificarea identității</h2><span class="badge badge-success"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="var(--color-surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verificată</span></div>
+          <dl class="facts">
+            <dt>Metoda</dt><dd>Cod trimis la emailul din evidențe <span class="variant">· variantă (Q-015)</span></dd>
+            <dt>Decizia</dt><dd>Verificată de Ana Ionescu, 3 dec. 2026, 10:42</dd>
+          </dl>
+        </section>
+      </div>
+      <div>
+        <section class="panel" aria-labelledby="dl-h">
+          <h2 id="dl-h">Termen</h2>
+          <dl class="facts">
+            <dt>Primită</dt><dd>19 nov. 2026</dd>
+            <dt>Termen</dt><dd>19 dec. 2026</dd>
+            <dt>Au trecut</dt><dd>21 de zile din 30</dd>
+            <dt>Prelungire</dt><dd class="muted">Nu</dd>
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="tl-h">
+          <h2 id="tl-h">Cronologie</h2>
+          <ol class="timeline">
+            <li><div><time datetime="2026-12-03T10:46">3 dec. 2026, 10:46</time>Aplicația mobilă (API) nu a răspuns</div></li>
+            <li><div><time datetime="2026-12-03T10:45">3 dec. 2026, 10:45</time>Sistemele au fost interogate · Ana Ionescu</div></li>
+            <li><div><time datetime="2026-12-03T10:42">3 dec. 2026, 10:42</time>Identitatea a fost verificată · Ana Ionescu</div></li>
+            <li><div><time datetime="2026-11-19T09:05">19 nov. 2026, 09:05</time>Codul de verificare a fost trimis</div></li>
+            <li><div><time datetime="2026-11-19T09:04">19 nov. 2026, 09:04</time>Cererea a fost primită prin formularul public</div></li>
+          </ol>
+          <a class="link small" href="#">Tot jurnalul cererii</a>
+        </section>
+      </div>
+    </div>
+  </main>
+<script>
+  // Mock only: ?state=long shows a long message (wraps, kept as written, escaped on the server; D-015).
+  if (new URLSearchParams(location.search).get("state") === "long") {
+    document.getElementById("message").textContent = "Bună ziua,\n\nAș dori o copie a tuturor datelor pe care le aveți despre mine: datele de cont, istoricul comenzilor din ultimii cinci ani, adresele de livrare, notele interne ale serviciului clienți și jurnalele de acces la aplicația mobilă. Am folosit și adresa veche ion.popescu.vechi@exemplu-foarte-lung-de-domeniu.example.ro până în 2023.\n\nVă mulțumesc.";
+  }
+</script>
+</body>
+</html>

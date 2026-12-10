@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GDPoRtal</title>
 <!--
-  Mock DS-002 · App header (status: approved 2026-12-10), on the current home page (home.html).
+  Mock DS-002 · App header (approved 2026-12-10; the role navigation added 2026-12-10 is draft, PROVISIONAL until the interview).
   States: ?state=default | long (long email) | focus (keyboard focus on the toggle) | lift (every bar button raised);
   theme: ?theme=light | dark.
-  Roles and navigation are not part of this mock (they come with the roles, step 2).
+  Role navigation (staff.js): ?role=operator | responsible | admin; below 768 px "Meniu" opens it (?menu=open).
+  Who sees which page: Q-019. Staff land on DS-010 after login (Q-016).
 -->
 <link rel="icon" href="../logo/gdportal-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="components.css">
 <script src="theme.js"></script>
+<script src="staff.js"></script>
 <style>
   .page { max-width: var(--size-content-max); margin: 0 auto; padding: var(--space-6) var(--space-5); display: grid; gap: var(--space-3); }
   @media (max-width: 767px) { .page { padding: var(--space-5) var(--space-4); } }
@@ -23,7 +25,7 @@
 <body>
   <header class="appbar">
     <div class="appbar-inner">
-      <a class="brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 106 885 210" role="img" aria-label="GDPoRtal">
+      <a class="brand" href="DS-010.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 106 885 210" role="img" aria-label="GDPoRtal">
   <title>GDPoRtal</title>
   <g transform="translate(0 96.3) scale(0.5)">
   <defs>
@@ -52,18 +54,36 @@
   <path fill="currentColor" d="M283.6 259.6Q272.6 259.6 263.4 256.0Q254.3 252.5 247.5 246.1Q240.7 239.7 236.9 230.9Q233.1 222.2 233.1 211.8Q233.1 201.4 236.9 192.7Q240.7 183.9 247.5 177.5Q254.4 171.1 263.6 167.6Q272.9 164.0 284.0 164.0Q296.1 164.0 306.0 168.1Q315.9 172.2 322.6 180.0L308.9 192.7Q299.0 182.2 285.0 182.2Q276.0 182.2 269.2 185.9Q262.5 189.6 258.6 196.3Q254.8 203.0 254.8 211.8Q254.8 220.4 258.6 227.1Q262.5 233.8 269.2 237.6Q275.9 241.4 284.8 241.4Q289.1 241.4 293.3 240.5Q297.4 239.7 301.4 237.5L301.4 210.3L320.9 210.3L320.9 247.8Q313.3 253.6 303.4 256.6Q293.5 259.6 283.6 259.6ZM337.7 258.0L337.7 165.6L379.7 165.6Q394.8 165.6 406.2 171.3Q417.7 177.1 424.2 187.4Q430.7 197.8 430.7 211.8Q430.7 225.8 424.2 236.2Q417.7 246.5 406.2 252.3Q394.8 258.0 379.7 258.0L337.7 258.0ZM359.1 240.4L378.6 240.4Q387.9 240.4 394.7 236.9Q401.5 233.4 405.2 227.0Q409.0 220.6 409.0 211.8Q409.0 203.0 405.2 196.6Q401.5 190.2 394.7 186.7Q387.9 183.2 378.6 183.2L359.1 183.2L359.1 240.4ZM443.8 258.0L443.8 165.6L483.8 165.6Q496.0 165.6 505.1 169.6Q514.1 173.7 519.0 181.2Q523.9 188.7 523.9 199.1Q523.9 209.4 519.0 216.9Q514.1 224.5 505.1 228.5Q496.0 232.5 483.8 232.5L465.1 232.5L465.1 258.0L443.8 258.0ZM465.1 215.1L482.6 215.1Q492.3 215.1 497.3 210.9Q502.2 206.7 502.2 199.1Q502.2 191.5 497.3 187.2Q492.3 183.0 482.6 183.0L465.1 183.0L465.1 215.1ZM568.3 259.1Q556.9 259.1 548.1 254.4Q539.4 249.7 534.3 241.4Q529.2 233.2 529.2 222.5Q529.2 211.8 534.3 203.6Q539.4 195.3 548.1 190.6Q556.9 185.9 568.3 185.9Q579.5 185.9 588.3 190.6Q597.2 195.3 602.2 203.6Q607.2 211.8 607.2 222.5Q607.2 233.2 602.2 241.4Q597.2 249.7 588.3 254.4Q579.5 259.1 568.3 259.1ZM568.3 242.2Q575.9 242.2 581.1 236.9Q586.4 231.6 586.4 222.5Q586.4 213.3 581.1 208.0Q575.9 202.8 568.3 202.8Q560.5 202.8 555.3 208.0Q550.1 213.3 550.1 222.5Q550.1 231.6 555.3 236.9Q560.5 242.2 568.3 242.2ZM619.4 258.0L619.4 165.6L658.9 165.6Q678.1 165.6 688.8 174.6Q699.5 183.6 699.5 199.1Q699.5 209.4 694.6 216.9Q689.6 224.3 680.6 228.3L701.2 258.0L678.3 258.0L660.4 232.3Q659.9 232.3 659.4 232.3L640.8 232.3L640.8 258.0L619.4 258.0ZM640.8 215.2L658.2 215.2Q668.0 215.2 672.9 210.9Q677.9 206.7 677.9 199.1Q677.9 191.5 672.9 187.2Q668.0 183.0 658.2 183.0L640.8 183.0L640.8 215.2ZM741.7 259.1Q729.1 259.1 722.1 252.7Q715.1 246.3 715.1 233.6L715.1 202.8L704.2 202.8L704.2 187.0L715.1 187.0L715.1 171.3L735.7 171.3L735.7 187.0L753.4 187.0L753.4 202.8L735.7 202.8L735.7 233.3Q735.7 237.8 738.0 240.2Q740.3 242.7 744.6 242.7Q749.4 242.7 752.9 240.0L758.4 254.6Q755.3 256.8 750.8 257.9Q746.4 259.1 741.7 259.1ZM808.2 258.0L808.2 249.3Q802.3 259.1 786.6 259.1Q774.0 259.1 767.0 252.9Q760.0 246.8 760.0 237.5Q760.0 228.2 767.2 222.2Q774.3 216.3 790.5 216.3L806.9 216.3L806.9 216.3Q806.9 209.7 802.9 206.0Q798.9 202.3 790.5 202.3Q784.9 202.3 779.4 204.1Q773.9 205.9 770.1 208.9L762.7 194.5Q768.5 190.4 776.7 188.2Q784.9 185.9 793.3 185.9Q809.5 185.9 818.5 193.6Q827.5 201.4 827.5 217.5L827.5 258.0L808.2 258.0ZM806.9 235.6L806.9 228.3L792.8 228.3Q785.5 228.3 782.8 230.7Q780.1 233.1 780.1 236.6Q780.1 240.6 783.2 242.9Q786.3 245.2 791.7 245.2Q796.9 245.2 801.0 242.8Q805.1 240.3 806.9 235.6ZM843.1 258.0L843.1 160.1L863.7 160.1L863.7 258.0L843.1 258.0Z"/>
 </svg></a>
       <div class="appbar-actions">
-        <span class="user" id="user">ana.ionescu@example.ro</span>
+        <span class="role">Operator</span>
+        <span class="user" id="user" title="ana.ionescu@example.ro">ana.ionescu@example.ro</span>
+        <button type="button" class="btn btn-on-brand btn-compact menu-toggle" aria-expanded="false" aria-controls="appnav">Meniu</button>
         <button type="button" class="btn btn-on-brand btn-compact theme-toggle" data-theme-toggle aria-label="Treceți la tema întunecată">
         <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span class="label">Tema întunecată</span>
       </button>
-        <form method="post" action="#" onsubmit="return false">
+        <form class="logout" method="post" action="#" onsubmit="return false">
           <button class="btn btn-on-brand btn-compact" type="submit">Ieșiți din cont</button>
         </form>
       </div>
     </div>
   </header>
+  <nav class="appnav" id="appnav" aria-label="Navigare principală">
+    <ul>
+      <li data-roles="operator responsible admin"><a href="DS-010.html">Cereri</a></li>
+      <li data-roles="operator responsible admin"><a href="#">Jurnal de audit</a></li>
+      <li data-roles="operator responsible admin"><a href="#">Statistici</a></li>
+      <li data-roles="responsible admin"><a href="#">Raport de conformitate</a></li>
+      <li data-roles="admin"><a href="#">Sisteme</a></li>
+      <li data-roles="admin"><a href="#">Utilizatori</a></li>
+      <li class="nav-logout"><form method="post" action="#" onsubmit="return false"><button class="btn btn-ghost" type="submit">Ieșiți din cont</button></form></li>
+    </ul>
+  </nav>
+  <div class="provisional">
+    <div class="banner banner-warning" role="note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2 1.3 17.6h17.4L10 2.2Z" fill="currentColor"/><rect x="9" y="7.5" width="2" height="5" fill="var(--color-surface)"/><rect x="9" y="13.8" width="2" height="2" fill="var(--color-surface)"/></svg>
+      <p><strong>PROVIZORIU – până la interviu.</strong> Navigarea pe roluri este provizorie: cine vede ce pagină se stabilește la interviu (Q-019). După autentificare, personalul ajunge pe lista cererilor (Q-016).</p>
+    </div>
+  </div>
   <main class="page">
     <h1>GDPoRtal</h1>
     <p>Sunteți autentificat ca <span id="user-inline">ana.ionescu@example.ro</span>.</p>

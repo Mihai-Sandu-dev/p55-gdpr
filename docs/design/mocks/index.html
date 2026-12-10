@@ -82,11 +82,15 @@
   var MOCKS = [
     { id: "DS-001", name: "Autentificare", file: "DS-001.html", desc: "Login pentru personal, cu logo complet.",
       states: ["default", "error", "expired", "logout", "focus", "lift", "bar-focus"] },
-    { id: "DS-002", name: "Antet", file: "DS-002.html", desc: "Bara de sus pentru personal, pe pagina de start.",
+    { id: "DS-002", name: "Antet", file: "DS-002.html", desc: "Bara de sus pentru personal; navigarea pe roluri e provizorie (?role=operator|responsible|admin).",
       states: ["default", "long", "focus", "lift"] },
     { id: "DS-004", name: "Formular public de cerere", file: "DS-004.html", desc: "Cerere fără cont (M-01, D-015).",
       states: ["empty", "rect", "error", "error-rect", "toolong", "long", "loading", "server"] },
     { id: "DS-005", name: "Confirmarea cererii", file: "DS-005.html", desc: "Numărul cererii, același răspuns pentru oricine (TW-06).",
+      states: ["default", "long"] },
+    { id: "DS-010", name: "Registrul cererilor", file: "DS-010.html", desc: "PROVIZORIU. Lista cererilor cu insigna de termen (M-06, M-08); pagina de start a personalului (Q-016).",
+      states: ["default", "empty", "noresults"] },
+    { id: "DS-011", name: "Dosarul cererii", file: "DS-011.html", desc: "PROVIZORIU. Solicitant, identitate, date din sisteme (un sistem nu a răspuns, T-02), termen, cronologie.",
       states: ["default", "long"] }
   ];
   function theme() { return document.documentElement.dataset.theme || ""; }

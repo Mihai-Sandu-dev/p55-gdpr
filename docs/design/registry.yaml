@@ -14,11 +14,11 @@ designs:
   - id: DS-002
     name: AppHeader
     kind: component
-    status: approved
+    status: draft
     source: none yet (step 2)
     mock: docs/design/mocks/DS-002.html
     screens: docs/design/screens/DS-002.*.png
-    notes: header logo (DS-003), the signed-in email (truncated, full in a tooltip; hidden below 768 px), theme toggle (icon-only below 768 px), "Ieși din cont". The toggle rises on hover and focus (D-013). Roles and navigation come with step 2. Confirmed by the user in chat on 2026-12-10.
+    notes: 'header logo (DS-003), the signed-in email (truncated, full in a tooltip; hidden below 768 px), theme toggle (icon-only below 768 px), "Ieși din cont". The toggle rises on hover and focus (D-013). Confirmed by the user in chat on 2026-12-10. Back to draft on 2026-12-10: role navigation added (band under the bar; below 768 px a "Meniu" list that also holds "Ieșiți din cont"), PROVISIONAL until the interview; who sees which page: Q-019.'
   - id: DS-003
     name: Logo
     kind: component
@@ -68,15 +68,19 @@ designs:
   - id: DS-010
     name: RequestRegister
     kind: screen
-    status: listed
+    status: draft
+    mock: docs/design/mocks/DS-010.html
+    screens: docs/design/screens/DS-010.*.png
     requirements: M-06, M-08
-    notes: 'Staff list of requests: type, status, received, deadline (alerts at 20 / 25 / 29 days; channel: Q-012).'
+    notes: 'Staff list of requests: type, status, received, deadline (alerts at 20 / 25 / 29 days; channel: Q-012). Staff land here after login (Q-016, provisional). Deadline badge with text and icon: warning from day 20, danger from day 25, "ultima zi" on day 29, overdue, extended, closed. Mock drawn 2026-12-10, PROVISIONAL until the interview, low fidelity (main state + empty, no results); light/dark; 360/1440.'
   - id: DS-011
     name: RequestDetail
     kind: screen
-    status: listed
+    status: draft
+    mock: docs/design/mocks/DS-011.html
+    screens: docs/design/screens/DS-011.*.png
     requirements: M-02, M-03, M-06, M-07, T-02
-    notes: 'Staff case file of one request: identity verification steps and decision, results per system (including systems that did not answer), deadline and extension, actions, audit timeline; export of the case file.'
+    notes: 'Staff case file of one request: identity verification steps and decision, results per system (including systems that did not answer), deadline and extension, actions, audit timeline; export of the case file. Mock drawn 2026-12-10, PROVISIONAL until the interview, low fidelity (default with one system that did not answer, long message); identity method is a variant (Q-015); deadline rule while identity is unverified: Q-018; actions per role: Q-019.'
   - id: DS-012
     name: ErasurePlan
     kind: screen
@@ -119,3 +123,55 @@ designs:
     status: listed
     requirements: M-09
     notes: 'Admin: users and their roles (operator, responsible, admin).'
+  - id: DS-019
+    name: NotFound
+    kind: screen
+    status: listed
+    notes: 'Page 404, public and staff (user, 2026-12-10).'
+  - id: DS-020
+    name: Forbidden
+    kind: screen
+    status: listed
+    requirements: M-09
+    notes: 'Page 403: a staff member opens a page their role does not allow (user, 2026-12-10).'
+  - id: DS-021
+    name: ServerError
+    kind: screen
+    status: listed
+    notes: 'Page 500: says what happened and what to do next, no stack trace (user, 2026-12-10).'
+  - id: DS-022
+    name: LinkInvalid
+    kind: screen
+    status: listed
+    requirements: M-04, TW-06
+    notes: 'A requester link (status, package) that is expired or does not exist; the same text for both, so it reveals nothing (TW-06) (user, 2026-12-10).'
+  - id: DS-023
+    name: EmailRequestReceived
+    kind: email
+    status: listed
+    requirements: M-01, TW-06
+    notes: 'To the requester: the request number and the private link (D-015). Listed only, no mock (user, 2026-12-10).'
+  - id: DS-024
+    name: EmailVerificationCode
+    kind: email
+    status: listed
+    requirements: M-02
+    notes: 'To the requester: the identity check, depending on the method (Q-015). Listed only, no mock (user, 2026-12-10).'
+  - id: DS-025
+    name: EmailDeadlineExtended
+    kind: email
+    status: listed
+    requirements: M-06
+    notes: 'To the requester: the extension and its reason. Listed only, no mock (user, 2026-12-10).'
+  - id: DS-026
+    name: EmailPackageReady
+    kind: email
+    status: listed
+    requirements: M-04
+    notes: 'To the requester: the secure, expiring link to the package. Listed only, no mock (user, 2026-12-10).'
+  - id: DS-027
+    name: EmailErasureProof
+    kind: email
+    status: listed
+    requirements: M-05
+    notes: 'To the requester: the erasure proof, or a link to DS-009; whether it exists: Q-013. Listed only, no mock (user, 2026-12-10).'
