@@ -24,7 +24,7 @@ designs:
     kind: component
     status: approved
     source: docs/design/logo/ (build_logo.py)
-    notes: shield from imageFiles/gdportal365-logo.svg; text drawn as shapes from Montserrat 700/500 (D-013); four variants (DESIGN.md → Logo); role="img", accessible name "GDPoRtal". Confirmed by the user in chat on 2026-12-10.
+    notes: shield from imageFiles/gdportal365-logo.svg; text drawn as shapes from Montserrat 700/500 (D-013); four variants (DESIGN.md → Logo); role="img", accessible name "GDPoRtal". Confirmed by the user in chat on 2026-12-10. The mocks use "GDPoRtal 365" variants (gdportal365-*.svg), the app keeps "GDPoRtal" (D-016).
   - id: DS-004
     name: RequestForm
     kind: screen

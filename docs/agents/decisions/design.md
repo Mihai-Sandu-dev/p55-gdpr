@@ -30,3 +30,15 @@
 - **Evidence:** user, chat 2026-12-10; `docs/design/DESIGN.md`, `docs/design/tokens-preview.html`; WCAG contrast computed for every text, border and focus pair
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-10
+
+## D-016 · The mocks show the logo as "GDPoRtal 365"; the app keeps "GDPoRtal"
+- **Status:** approved
+- **Date:** 2026-12-10
+- **Rule:** in `docs/design/mocks/` the logo reads "GDPoRtal 365" everywhere it appears (header, full logo, stacked logo), with the accessible name "GDPoRtal 365". The files are `docs/design/logo/gdportal365-{logo,logo-stacked,header}.svg`, made by `build_logo.py --name "GDPoRtal 365" --file-prefix gdportal365`; in the stacked variant the longer name is drawn smaller, to the width of "GDPoRtal", so the slogan stays ≥ 12 px on a phone. The app (`src/`) keeps "GDPoRtal" (D-012, D-013): a screen built from a mock takes its logo from `docs/design/logo/gdportal-*.svg`, never from the mock. Page titles and text in the mocks stay "GDPoRtal".
+- **Why:** the user's request, 2026-12-10 ("doar în mock, nu pe site-ul principal"; "365").
+- **Rejected:** "GDPoRtal 360"; changing the app's name or logo (D-012 stays).
+- **Related:** D-012, D-013
+- **Evidence:** user, chat 2026-12-10
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
+

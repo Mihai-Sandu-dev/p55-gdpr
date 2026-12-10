@@ -257,6 +257,12 @@ The product name is **GDPoRtal**, without "365" (D-012). The logo (DS-003) is an
 | `logo/gdportal-header.svg` | small shield and name | app header (DS-002), 32 px high |
 | `logo/gdportal-mark.svg` | shield only | favicon (SVG) |
 
+**Mocks only (D-016):** `docs/design/mocks/` show "GDPoRtal 365" from
+`logo/gdportal365-{logo,logo-stacked,header}.svg` (same sizes; in the stacked one the
+name is drawn smaller, so the slogan keeps its size). The app keeps the files above:
+never copy the logo from a mock. Regenerate with the command below plus
+`--name "GDPoRtal 365" --file-prefix gdportal365`.
+
 - **Color.** The text is `currentColor`: `color-text` on a page (navy in light,
   light in dark), `color-on-brand` on the header. The shield keeps its own colors
   from the source logo in both themes.

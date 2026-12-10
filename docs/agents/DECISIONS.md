@@ -18,6 +18,7 @@
 - D-002 · Screenshots with Playwright, light and dark
 - D-012 · The product is named "GDPoRtal"
 - D-013 · Design tokens: the values in docs/design/DESIGN.md → Tokens
+- D-016 · The mocks show the logo as "GDPoRtal 365"; the app keeps "GDPoRtal"
 
 ### [Hosting](decisions/hosting.md)
 - D-007 · Hosting: Render free web service (Docker) and Neon Postgres
