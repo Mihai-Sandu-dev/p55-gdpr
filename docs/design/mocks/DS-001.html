@@ -6,7 +6,7 @@
 <title>Autentificare · GDPoRtal</title>
 <!--
   Mock DS-001 · Login (status: approved 2026-12-10). Tokens: ../tokens.css (D-013); components: components.css.
-  States: ?state=default | error | expired | logout | lift; theme: ?theme=light | dark (else the device).
+  States: ?state=default | error | expired | logout | focus | lift | bar-focus; theme: ?theme=light | dark (else the device).
   Texts are those of src/main/resources/templates/login.html in the formal tone ("dumneavoastră", D-015);
   login.html itself changes when the screen is built.
 -->
@@ -127,6 +127,7 @@
   var state = new URLSearchParams(location.search).get("state");
   document.querySelectorAll("[data-state]").forEach(function (el) { el.hidden = el.dataset.state !== state; });
   if (state === "focus") document.getElementById("username").classList.add("is-focus");
+  if (state === "bar-focus") document.querySelector(".theme-toggle").classList.add("is-focus");
   if (state === "lift") { document.querySelector(".card").classList.add("is-lifted"); document.querySelector(".theme-toggle").classList.add("is-lifted"); }
 </script>
 </body>

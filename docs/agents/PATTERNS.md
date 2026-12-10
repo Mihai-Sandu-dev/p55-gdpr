@@ -9,6 +9,7 @@
 - PATTERN-001 · Required secrets are validated at startup and named in the error · candidate
 - PATTERN-002 · Scripts take secrets from the caller's environment and pass them on stdin · candidate
 - PATTERN-003 · Generated design assets keep their generator in the repo, standard library only · candidate
+- PATTERN-004 · Every mock is reachable from the gallery, with each of its states · candidate
 
 ---
 
@@ -26,3 +27,9 @@
 - **Status:** candidate
 - **How:** an asset made by a program (e.g. text drawn as SVG shapes from a font) is committed together with the script that made it, next to it. The script uses only the Python standard library, so it runs with the system `python3` and adds no dependency; its inputs (fonts, source files) are named with their exact source and version in the script's docstring and in `docs/design/DESIGN.md`, and their licenses are committed. Third-party inputs that are not needed at runtime are not committed. The script refuses inputs it cannot handle (a missing glyph, a script in a source SVG) instead of writing a wrong asset.
 - **Example:** `docs/design/logo/build_logo.py` → `docs/design/logo/*.svg`; `docs/design/logo/OFL-Montserrat.txt`; DESIGN.md → Logo
+
+## PATTERN-004 · Every mock is reachable from the gallery, with each of its states
+- **Status:** candidate
+- **How:** each mock is its own file `docs/design/mocks/<DS-id>.html` (the registry points to it). Its states are switched with `?state=…` and its theme with `?theme=light|dark`, listed in a comment at the top of the mock. `docs/design/mocks/index.html` links to every mock and every state, and passes on the theme chosen there. A new mock or a new state is added to the gallery's `MOCKS` list in the same change.
+- **Example:** `docs/design/mocks/index.html`; `DS-001.html` … `DS-005.html`; DESIGN.md → Source (user, 2026-12-10)
+

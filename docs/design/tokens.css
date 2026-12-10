@@ -130,6 +130,8 @@
   --duration-fast: 120ms; --duration-base: 200ms;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-lift: 3px; /* how far a raised element moves up (D-013) */
+  /* The glow of a raised top-bar button, the same light blue in both themes (D-013). */
+  --shadow-glow: 0 6px 20px color-mix(in srgb, var(--color-focus-on-brand) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-focus-on-brand) 70%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --duration-fast: 0ms; --duration-base: 0ms; --motion-lift: 0px; }

@@ -6,7 +6,8 @@
 <title>GDPoRtal</title>
 <!--
   Mock DS-002 · App header (status: approved 2026-12-10), on the current home page (home.html).
-  States: ?state=default | long (long email) | focus (focus ring on the toggle); theme: ?theme=light | dark.
+  States: ?state=default | long (long email) | focus (keyboard focus on the toggle) | lift (every bar button raised);
+  theme: ?theme=light | dark.
   Roles and navigation are not part of this mock (they come with the roles, step 2).
 -->
 <link rel="icon" href="../logo/gdportal-mark.svg" type="image/svg+xml">
@@ -79,6 +80,7 @@
   }
   user.title = user.textContent;
   if (state === "focus") document.querySelector(".appbar .theme-toggle").classList.add("is-focus");
+  if (state === "lift") document.querySelectorAll(".appbar .btn").forEach(function (b) { b.classList.add("is-lifted"); });
 </script>
 </body>
 </html>

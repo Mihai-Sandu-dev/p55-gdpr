@@ -42,10 +42,14 @@ p { margin: 0; }
 .theme-toggle { min-width: var(--size-control); padding: 0 var(--space-3);
   transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard),
     background-color var(--duration-fast) var(--easing-standard); }
-/* Lift (D-013): the theme toggle rises on hover and on keyboard focus. */
-@media (hover: hover) { .theme-toggle:hover { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); } }
-.theme-toggle:focus-visible, .theme-toggle.is-lifted { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); }
-.appbar .theme-toggle { box-shadow: none !important; } /* on the navy bar a shadow is not visible; it only rises */
+/* Bar lift (D-013): every button in a top bar (.topbar on public pages and login, .appbar on staff
+   pages) rises on hover and on keyboard focus, with a light-blue glow (shadow-glow), on every page. */
+.topbar .btn, .appbar .btn { transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard); }
+@media (hover: hover) { .topbar .btn:hover, .appbar .btn:hover { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-glow); } }
+.topbar .btn:focus-visible, .appbar .btn:focus-visible, .topbar .btn.is-lifted, .appbar .btn.is-lifted {
+  transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-glow); }
+.topbar .btn.is-focus, .appbar .btn.is-focus { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-glow); }
 .theme-toggle .icon-moon, [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 .theme-toggle .icon-sun, [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
@@ -135,3 +139,7 @@ fieldset[aria-invalid="true"] .option { border-color: var(--color-danger); }
   animation: spin calc(var(--duration-base) * 4) linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; border-right-color: currentColor; opacity: 0.6; } }
+
+/* Keyboard focus in a top bar: the focus ring sits 4 px off the button, so a band of the bar's
+   background separates it from the glow (D-013; Lab 1: focus always visible). Last, so it wins. */
+.topbar .btn:focus-visible, .topbar .btn.is-focus, .appbar .btn:focus-visible, .appbar .btn.is-focus { outline-offset: 4px; }
