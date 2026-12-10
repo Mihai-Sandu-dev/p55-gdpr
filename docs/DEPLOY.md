@@ -97,7 +97,7 @@ rulează la fiecare push și PR:
 ### Excepții la audit
 O vulnerabilitate HIGH/CRITICAL acceptată (fără fix încă, cod neatins) merge în
 `.trivyignore.yaml`, cu `statement` (motivul) și `expired_at` (data după care CI pică
-din nou), **și** cu o explicație în `docs/agents/DECISIONS.md` (D-010). Fără ambele, nu
+din nou), **și** cu o explicație în `docs/agents/decisions/delivery.md` (D-010). Fără ambele, nu
 se acceptă.
 
 ## Smoke test pe live
