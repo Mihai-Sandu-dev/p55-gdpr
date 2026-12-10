@@ -9,8 +9,8 @@ services:
     branch: main
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
-    # Switch to checksPass as soon as CI (.github/workflows/ci.yml) exists.
-    autoDeployTrigger: commit
+    # Deploy main only when the GitHub checks pass (CI: .github/workflows/ci.yml, D-010).
+    autoDeployTrigger: checksPass
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod

@@ -8,7 +8,7 @@ Fiecare merge pe `main` face deploy automat (D-003). Nimic nu se publică fără
   Testele nu rulează în build-ul Docker, pentru că au nevoie de Docker (Testcontainers).
   Rulează local și în CI.
 - `render.yaml` (Blueprint) descrie serviciul: `plan: free`, `region: frankfurt`,
-  `healthCheckPath: /health`, deploy automat la fiecare commit pe `main`.
+  `healthCheckPath: /health`, deploy automat la fiecare commit pe `main` cu CI verde.
 - HTTPS-ul îl termină Render. Aplicația citește `X-Forwarded-*`, iar cookie-ul de
   sesiune e `Secure`, `HttpOnly`, `SameSite=Lax`.
 - Migrările (Flyway, `src/main/resources/db/migration/`) rulează la pornirea aplicației,
@@ -82,10 +82,35 @@ Ca să resetezi adminul:
 > variabile `sync: false`, apoi ștergi serviciul vechi, ca să nu consume orele gratuite.
 
 ## Deploy automat
-Fiecare commit pe `main` (adică fiecare merge de PR) pornește un deploy nou
-(`autoDeployTrigger: commit`). **Imediat ce există CI** (`.github/workflows/ci.yml`),
-`render.yaml` trece pe `autoDeployTrigger: checksPass`: deploy-ul pornește doar dacă
-testele trec.
+Fiecare commit pe `main` (adică fiecare merge de PR) pornește un deploy nou **doar dacă
+CI-ul e verde** (`autoDeployTrigger: checksPass`, D-010). CI-ul (`.github/workflows/ci.yml`)
+rulează la fiecare push și PR:
+1. `./mvnw -B verify`: testele pe Postgres real (Testcontainers);
+2. `python3 docs/agents/tools/ledger-lint.py`;
+3. auditul dependențelor Maven cu Trivy: un raport cu toate severitățile, apoi pică la
+   orice vulnerabilitate **HIGH** sau **CRITICAL**.
+
+> `checksPass` se aplică doar dacă serviciul e Blueprint și Render a sincronizat
+> `render.yaml`. Dacă serviciul a fost creat manual: Settings → Build & Deploy →
+> Auto-Deploy → **After CI Checks Pass**.
+
+### Excepții la audit
+O vulnerabilitate HIGH/CRITICAL acceptată (fără fix încă, cod neatins) merge în
+`.trivyignore.yaml`, cu `statement` (motivul) și `expired_at` (data după care CI pică
+din nou), **și** cu o explicație în `docs/agents/DECISIONS.md` (D-010). Fără ambele, nu
+se acceptă.
+
+## Smoke test pe live
+După fiecare deploy, din shell-ul tău (credențialele vin doar din mediu, niciodată din repo):
+```bash
+read -rs -p 'ADMIN_PASSWORD: ' ADMIN_PASSWORD; echo; export ADMIN_PASSWORD
+export ADMIN_EMAIL=<emailul adminului>
+scripts/smoke.sh https://gdportal.onrender.com
+```
+Scrie `PASS`/`FAIL` pe câte o linie: `/health` 200, `/health/liveness` 200, `/login` 200,
+`/` fără login → redirect la `/login`, login-ul adminului → redirect la `/`. Iese cu 1
+dacă pică ceva. Parola ajunge la `curl` pe stdin, deci nu apare în `ps` și nici în output.
+Prima cerere poate aștepta până la 90 s dacă serviciul doarme.
 
 ## Keep-alive: Cloudflare Worker
 Serviciul gratuit adoarme după 15 minute fără trafic. Worker-ul din `ops/keepalive/`

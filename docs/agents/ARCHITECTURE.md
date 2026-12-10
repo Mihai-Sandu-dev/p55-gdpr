@@ -44,8 +44,9 @@ Browser → Render (HTTPS) → app (`X-Forwarded-*`) → Neon Postgres.
 
 ## Build, deploy, runtime
 Maven wrapper on Java 21 (D-006). `Dockerfile` builds the jar without tests (they need
-Docker) and runs it as a non-root user. Render deploys every commit on `main` (D-003,
-`render.yaml`); Flyway migrates at startup. Steps: `docs/DEPLOY.md`.
+Docker) and runs it as a non-root user. Render deploys a commit on `main` once CI passes
+(D-003, D-010, `render.yaml`: `checksPass`); CI is `.github/workflows/ci.yml`. Flyway migrates
+at startup. Live check: `scripts/smoke.sh <url>`. Steps: `docs/DEPLOY.md`.
 
 ## Boundaries
 Personal data: security first (D-005). Secrets live only in environment variables.
