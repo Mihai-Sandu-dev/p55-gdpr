@@ -10,7 +10,7 @@ designs:
     source: src/main/resources/templates/login.html
     mock: docs/design/mocks/DS-001.html
     screens: docs/design/screens/DS-001.*.png
-    notes: unstyled form built before the mock (user's call, 2026-12-09); labels, keyboard, visible error. Mock drawn 2026-12-10 with the D-013 tokens and the full logo (DS-003); states default, error, expired, logout; light/dark; 360/1440. Lift on the card (D-013). Confirmed by the user in chat on 2026-12-10 (no design board yet, Q-010).
+    notes: unstyled form built before the mock (user's call, 2026-12-09); labels, keyboard, visible error. Mock drawn 2026-12-10 with the D-013 tokens and the full logo (DS-003); states default, error, expired, logout; light/dark; 360/1440. Lift on the card (D-013). Confirmed by the user in chat on 2026-12-10 (no design board yet, Q-010). Texts moved to the formal tone on 2026-12-10 (D-015).
   - id: DS-002
     name: AppHeader
     kind: component
@@ -28,19 +28,19 @@ designs:
   - id: DS-004
     name: RequestForm
     kind: screen
-    status: draft
+    status: approved
     mock: docs/design/mocks/DS-004.html
     screens: docs/design/screens/DS-004.*.png
     requirements: M-01, TW-06
-    notes: 'Public request form, no account: request type (access, rectification, erasure, portability, objection), identifiers (email, phone, client number), free text. Public page: full logo (DS-003), card lift (D-013). Mock drawn 2026-12-10 (D-015); states: empty, rect, error, error-rect, toolong, long, loading, server; light/dark; 360/1440. Waits for confirmation.'
+    notes: 'Public request form, no account: request type (access, rectification, erasure, portability, objection), identifiers (email, phone, client number), free text. Public page: full logo (DS-003), card lift (D-013). Mock drawn 2026-12-10 (D-015); states: empty, rect, error, error-rect, toolong, long, loading, server; light/dark; 360/1440. Confirmed by the user in chat on 2026-12-10.'
   - id: DS-005
     name: RequestConfirmation
     kind: screen
-    status: draft
+    status: approved
     mock: docs/design/mocks/DS-005.html
     screens: docs/design/screens/DS-005.*.png
     requirements: M-01, TW-06
-    notes: 'After submitting: the request number. Identical whether or not the person is in the records (TW-06). Mock drawn 2026-12-10 (D-015); states: default, long; light/dark; 360/1440. Waits for confirmation.'
+    notes: 'After submitting: the request number. Identical whether or not the person is in the records (TW-06). Mock drawn 2026-12-10 (D-015); states: default, long; light/dark; 360/1440. Confirmed by the user in chat on 2026-12-10.'
   - id: DS-006
     name: RequesterIdentityCheck
     kind: screen
