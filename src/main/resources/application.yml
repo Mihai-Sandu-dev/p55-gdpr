@@ -2,7 +2,7 @@
 # none has a default, so a missing one stops the app at startup.
 spring:
   application:
-    name: p55-gdpr
+    name: gdportal
 
 server:
   port: ${PORT:8080}

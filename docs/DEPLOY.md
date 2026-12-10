@@ -67,10 +67,17 @@ e gol**, adică la prima pornire. Variabilele rămân obligatorii la fiecare por
    Render citește `render.yaml` și îți cere valorile celor 5 variabile cu `sync: false`.
 2. Pune valorile de mai sus și pornește deploy-ul.
 3. Verifică:
-   - `https://<serviciu>.onrender.com/health` răspunde `200` cu `"status":"UP"`
+   - `https://gdportal.onrender.com/health` răspunde `200` cu `"status":"UP"`
      (aplicația și baza de date merg).
-   - `https://<serviciu>.onrender.com/login` afișează formularul. Te loghezi cu adminul.
-4. Notează URL-ul serviciului. Îți trebuie pentru Worker-ul de keep-alive.
+   - `https://gdportal.onrender.com/login` afișează formularul. Te loghezi cu adminul.
+4. Verifică URL-ul serviciului în Render. Serviciul `gdportal` (din `render.yaml`) primește
+   `https://gdportal.onrender.com` dacă numele e liber; altfel Render adaugă un sufix, iar
+   atunci schimbi `HEALTH_URL` în `ops/keepalive/wrangler.toml`.
+
+> **Serviciul vechi `p55-gdpr`.** Subdomeniul `onrender.com` se stabilește la crearea
+> serviciului și nu se schimbă la redenumire. Dacă există deja un serviciu `p55-gdpr`,
+> Blueprint-ul cu noul nume creează un serviciu nou `gdportal`: îi pui din nou cele 5
+> variabile `sync: false`, apoi ștergi serviciul vechi, ca să nu consume orele gratuite.
 
 ## Deploy automat
 Fiecare commit pe `main` (adică fiecare merge de PR) pornește un deploy nou
@@ -99,7 +106,9 @@ cd ops/keepalive
 npx wrangler login
 npx wrangler deploy
 ```
-Verifică în dashboard-ul Cloudflare (Workers → p55-keepalive → Logs) că rulările cron reușesc.
+Verifică în dashboard-ul Cloudflare (Workers → gdportal-keepalive → Logs) că rulările cron reușesc.
+Dacă mai există Worker-ul vechi `p55-keepalive`, șterge-l din dashboard: ar pinga în continuare
+URL-ul vechi.
 
 ## Local
 ```bash

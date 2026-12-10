@@ -1,4 +1,4 @@
-# CONTEXT — p55-gdpr vocabulary
+# CONTEXT — gdportal vocabulary
 
 <!-- graffino-agentic:begin v1 -->
 > The approved terms for this project. Use each term exactly as defined, in the part

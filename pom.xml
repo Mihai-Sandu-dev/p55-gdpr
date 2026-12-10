@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>ro.p55</groupId>
-	<artifactId>gdpr</artifactId>
+	<artifactId>gdportal</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>gdpr</name>
+	<name>gdportal</name>
 	<description/>
 	<url/>
 	<licenses>
