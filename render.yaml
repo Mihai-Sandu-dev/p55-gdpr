@@ -2,7 +2,7 @@
 # their values are typed in the Render dashboard, never in this file.
 services:
   - type: web
-    name: p55-gdpr
+    name: gdportal
     runtime: docker
     plan: free
     region: frankfurt

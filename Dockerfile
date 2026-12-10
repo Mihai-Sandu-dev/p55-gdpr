@@ -11,7 +11,7 @@ RUN ./mvnw -B -q package -DskipTests
 FROM eclipse-temurin:21-jre
 RUN useradd --system --uid 10001 app
 WORKDIR /app
-COPY --from=build /src/target/gdpr-*.jar app.jar
+COPY --from=build /src/target/gdportal-*.jar app.jar
 USER app
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

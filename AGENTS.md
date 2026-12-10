@@ -1,4 +1,4 @@
-# AGENTS.md — p55-gdpr
+# AGENTS.md — gdportal
 
 <!-- graffino-agentic:begin v1 -->
 ## How we work here

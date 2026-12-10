@@ -1,4 +1,4 @@
-# Architecture — p55-gdpr
+# Architecture — gdportal
 
 <!-- graffino-agentic:begin v1 -->
 > How this repo is built, generated from the code at backfill and kept current by

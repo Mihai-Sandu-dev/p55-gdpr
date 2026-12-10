@@ -1,4 +1,4 @@
-# Decisions — p55-gdpr
+# Decisions — gdportal
 
 <!-- graffino-agentic:begin v1 -->
 > Constraints the code must obey. Status: `approved` (obey) · `proposed` (do not

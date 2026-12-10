@@ -1,4 +1,4 @@
-# Rejected — p55-gdpr
+# Rejected — gdportal
 
 <!-- graffino-agentic:begin v1 -->
 > Proposals and backfill findings the user rejected, with the reason. **Do not

@@ -1,4 +1,4 @@
-# Patterns superseded — p55-gdpr
+# Patterns superseded — gdportal
 
 <!-- graffino-agentic:begin v1 -->
 > Patterns that no longer apply. **Never obeyed**; read only to explain old code or a
