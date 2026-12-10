@@ -133,6 +133,14 @@ cd ops/keepalive
 npx wrangler login
 npx wrangler deploy
 ```
+Din Windows, dacă repo-ul e în WSL, deploy-ul se face din PowerShell, cu calea UNC spre config:
+```powershell
+npx wrangler login
+npx wrangler deploy --config "<cale UNC>\wrangler.toml"
+# <cale UNC> = folderul ops\keepalive din WSL, de forma \\wsl.localhost\<distro>\<cale-repo>\ops\keepalive
+```
+Worker-ul n-are adresă publică: `workers_dev = false` în `wrangler.toml` oprește adresa
+`*.workers.dev` la deploy. Worker-ul n-are nici handler `fetch`, deci rulează doar din cron.
 Verifică în dashboard-ul Cloudflare (Workers → gdportal-keepalive → Logs) că rulările cron reușesc.
 Dacă mai există Worker-ul vechi `p55-keepalive`, șterge-l din dashboard: ar pinga în continuare
 URL-ul vechi.

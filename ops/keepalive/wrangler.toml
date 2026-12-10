@@ -2,6 +2,8 @@
 name = "gdportal-keepalive"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+# Cron only: no public workers.dev address (a deploy turns it off).
+workers_dev = false
 
 [triggers]
 crons = ["*/10 * * * *"]
