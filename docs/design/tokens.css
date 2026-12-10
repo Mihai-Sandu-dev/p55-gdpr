@@ -1,0 +1,132 @@
+/*
+ * GDPoRtal design tokens (D-013). Source: docs/design/DESIGN.md → Tokens; when they
+ * disagree, DESIGN.md is right. Used by tokens-preview.html and mocks/*.html; the app
+ * gets its own copy in src/main/resources/static/css/ (step 2).
+ * Fonts: IBM Plex Sans, self-hosted (fonts/, OFL 1.1). Themes: the device setting,
+ * overridden by data-theme="light" | "dark" on <html> (the toggle).
+ */
+/* ---------- Fonts (self-hosted, Latin + Latin Extended for ă â î ș ț) ---------- */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+/* ---------- Tokens: light ---------- */
+:root, [data-theme="light"] {
+  --color-bg: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EBEFF5;
+  --color-border: #D3DBE5;
+  --color-border-strong: #7A8699;
+  --color-text: #0B1F3A;
+  --color-text-muted: #4A5A70;
+  --color-brand: #0A2558;
+  --color-on-brand: #FFFFFF;
+  --color-accent: #0F5BB5;
+  --color-accent-hover: #0B4A96;
+  --color-accent-active: #083C7A;
+  --color-on-accent: #FFFFFF;
+  --color-accent-subtle: #E6F0FB;
+  --color-accent-subtle-text: #0B4A96;
+  --color-focus: #0A84D8;
+  --color-focus-on-brand: #8FD0FF;
+  --color-danger: #B42318;
+  --color-danger-subtle: #FDECEA;
+  --color-warning: #8A4B00;
+  --color-warning-subtle: #FFF3DC;
+  --color-success: #1E7A3C;
+  --color-success-subtle: #E7F5EC;
+  --color-on-danger: #FFFFFF;
+  --shadow-overlay: 0 8px 24px rgb(11 31 58 / 0.16);
+  color-scheme: light;
+}
+/* ---------- Tokens: dark (own values, not inverted) ---------- */
+[data-theme="dark"] {
+  --color-bg: #0B1424;
+  --color-surface: #111D31;
+  --color-surface-subtle: #1A2840;
+  --color-border: #2A3A55;
+  --color-border-strong: #6B7D99;
+  --color-text: #E6EDF7;
+  --color-text-muted: #A3B2C7;
+  --color-brand: #0E1C35;
+  --color-on-brand: #E6EDF7;
+  --color-accent: #6CB4F5;
+  --color-accent-hover: #8EC6F8;
+  --color-accent-active: #B0D8FA;
+  --color-on-accent: #06142A;
+  --color-accent-subtle: #132C4D;
+  --color-accent-subtle-text: #8EC6F8;
+  --color-focus: #8FD0FF;
+  --color-focus-on-brand: #8FD0FF;
+  --color-danger: #FF8A80;
+  --color-danger-subtle: #3A1716;
+  --color-warning: #F5B95A;
+  --color-warning-subtle: #3A2A10;
+  --color-success: #5FD38D;
+  --color-success-subtle: #10301F;
+  --color-on-danger: #06142A;
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+/* Dark from the device setting, when no theme was chosen (D-013) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #0B1424;
+    --color-surface: #111D31;
+    --color-surface-subtle: #1A2840;
+    --color-border: #2A3A55;
+    --color-border-strong: #6B7D99;
+    --color-text: #E6EDF7;
+    --color-text-muted: #A3B2C7;
+    --color-brand: #0E1C35;
+    --color-on-brand: #E6EDF7;
+    --color-accent: #6CB4F5;
+    --color-accent-hover: #8EC6F8;
+    --color-accent-active: #B0D8FA;
+    --color-on-accent: #06142A;
+    --color-accent-subtle: #132C4D;
+    --color-accent-subtle-text: #8EC6F8;
+    --color-focus: #8FD0FF;
+    --color-focus-on-brand: #8FD0FF;
+    --color-danger: #FF8A80;
+    --color-danger-subtle: #3A1716;
+    --color-warning: #F5B95A;
+    --color-warning-subtle: #3A2A10;
+    --color-success: #5FD38D;
+    --color-success-subtle: #10301F;
+    --color-on-danger: #06142A;
+    --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Theme-independent tokens ---------- */
+:root {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --size-control: 44px; --size-control-compact: 36px; --size-icon: 20px;
+  --size-content-max: 1200px; --size-reading-max: 680px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-full: 9999px;
+  --duration-fast: 120ms; --duration-base: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; }
+}

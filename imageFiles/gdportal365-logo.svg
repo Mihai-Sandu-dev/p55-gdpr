@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="title desc">
+  <title id="title">GDPoRtal 365</title>
+  <desc id="desc">Logo pentru GDPoRtal 365, cu scut, lacăt și sloganul Conformitate. Siguranță. În fiecare zi.</desc>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#087FC4"/>
+      <stop offset="1" stop-color="#09234F"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0788D1"/>
+      <stop offset="1" stop-color="#12B9EA"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0789D3"/>
+      <stop offset="1" stop-color="#13B5E8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shield mark -->
+  <path d="M190 32 C250 67 310 83 360 94 L360 218 C360 315 295 386 190 430 C85 386 20 315 20 218 L20 94 C70 83 130 67 190 32Z" fill="url(#shield)"/>
+  <path d="M190 65 C245 94 292 106 329 115 L329 218 C329 294 280 354 190 394 C100 354 51 294 51 218 L51 115 C88 106 135 94 190 65Z" fill="none" stroke="#2B9BD5" stroke-opacity=".35" stroke-width="3"/>
+  <!-- Lock -->
+  <path d="M130 198 V165 C130 131 157 104 190 104 C223 104 250 131 250 165 V198" fill="none" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round"/>
+  <rect x="111" y="185" width="158" height="125" rx="24" fill="#FFFFFF"/>
+  <circle cx="190" cy="235" r="17" fill="#0B3768"/>
+  <path d="M183 247 H197 L202 278 H178Z" fill="#0B3768"/>
+  <!-- Orbit sweep -->
+  <path d="M14 284 C80 330 198 331 311 266 C350 244 377 215 391 185" fill="none" stroke="url(#orbit)" stroke-width="19" stroke-linecap="round"/>
+  <path d="M28 306 C108 348 228 332 323 269" fill="none" stroke="#FFFFFF" stroke-opacity=".92" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wordmark -->
+  <text x="430" y="258" font-family="Inter, Montserrat, Arial, sans-serif" font-size="132" font-weight="750" letter-spacing="-5" fill="#102D59">GDPoRtal</text>
+  <text x="1115" y="258" font-family="Inter, Montserrat, Arial, sans-serif" font-size="132" font-weight="750" letter-spacing="-5" fill="url(#cyan)">365</text>
+  <text x="438" y="326" font-family="Inter, Montserrat, Arial, sans-serif" font-size="31" font-weight="500" letter-spacing="7" fill="#18365F">CONFORMITATE. SIGURANȚĂ. ÎN FIECARE ZI.</text>
+</svg>

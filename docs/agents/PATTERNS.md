@@ -8,6 +8,7 @@
 ## Index
 - PATTERN-001 · Required secrets are validated at startup and named in the error · candidate
 - PATTERN-002 · Scripts take secrets from the caller's environment and pass them on stdin · candidate
+- PATTERN-003 · Generated design assets keep their generator in the repo, standard library only · candidate
 
 ---
 
@@ -20,3 +21,8 @@
 - **Status:** candidate
 - **How:** an ops script reads a secret only from an environment variable the caller sets (never a file in the repo, never an argument). A missing one is a named failure (`ADMIN_PASSWORD is not set`), never its value. The secret reaches the child process on stdin (`printf '%s' "$X" | curl --data-urlencode 'password@-'`), so it is not in argv (`ps`); no `set -x`. Temporary state (cookies) lives in a `mktemp -d` directory with mode 700, removed by a `trap … EXIT`.
 - **Example:** `scripts/smoke.sh` (admin login); docs `docs/DEPLOY.md` → "Smoke test pe live" (`read -rs` to set the variable without echo or shell history)
+
+## PATTERN-003 · Generated design assets keep their generator in the repo, standard library only
+- **Status:** candidate
+- **How:** an asset made by a program (e.g. text drawn as SVG shapes from a font) is committed together with the script that made it, next to it. The script uses only the Python standard library, so it runs with the system `python3` and adds no dependency; its inputs (fonts, source files) are named with their exact source and version in the script's docstring and in `docs/design/DESIGN.md`, and their licenses are committed. Third-party inputs that are not needed at runtime are not committed. The script refuses inputs it cannot handle (a missing glyph, a script in a source SVG) instead of writing a wrong asset.
+- **Example:** `docs/design/logo/build_logo.py` → `docs/design/logo/*.svg`; `docs/design/logo/OFL-Montserrat.txt`; DESIGN.md → Logo

@@ -7,4 +7,20 @@ designs:
     kind: screen
     status: draft
     source: src/main/resources/templates/login.html
-    notes: unstyled form built before the mock (user's call, 2026-12-09); labels, keyboard, visible error. Mock on 2026-12-12; tokens wait for Q-006.
+    mock: docs/design/mocks/DS-001.html
+    screens: docs/design/screens/DS-001.*.png
+    notes: unstyled form built before the mock (user's call, 2026-12-09); labels, keyboard, visible error. Mock drawn 2026-12-10 with the D-013 tokens and the full logo (DS-003); states default, error, expired, logout; light/dark; 360/1440. Waits for confirmation.
+  - id: DS-002
+    name: AppHeader
+    kind: component
+    status: draft
+    source: none yet (step 2)
+    mock: docs/design/mocks/DS-002.html
+    screens: docs/design/screens/DS-002.*.png
+    notes: header logo (DS-003), the signed-in email (truncated, full in a tooltip; hidden below 768 px), theme toggle (icon-only below 768 px), "Ieși din cont". Roles and navigation come with step 2.
+  - id: DS-003
+    name: Logo
+    kind: component
+    status: draft
+    source: docs/design/logo/ (build_logo.py)
+    notes: shield from imageFiles/gdportal365-logo.svg; text drawn as shapes from Montserrat 700/500 (D-013); four variants (DESIGN.md → Logo); role="img", accessible name "GDPoRtal".

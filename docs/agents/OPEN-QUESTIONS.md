@@ -14,9 +14,12 @@
 - Q-003 · What are the install, build, run, test and lint commands? · _answered_
 - Q-004 · How do we screenshot this app, light and dark? · _answered_
 - Q-005 · Where is the remote, which branches do we use, and how is the app released? · _answered_
-- Q-006 · What are the design tokens, supported sizes and themes, and is there a design board?
+- Q-006 · What are the design tokens, supported sizes and themes, and is there a design board? · _answered_
 - Q-007 · Does the app process personal data, and which rules apply to it? · _answered_
 - Q-008 · Where do identity documents and export packages persist: Cloudflare R2 or bytea in Neon?
+- Q-009 · Which transparent or SVG logo files does the app use? · _answered_
+- Q-010 · Is there a design board, and where?
+- Q-011 · Which Playwright command takes the screenshots on this machine?
 
 ---
 
@@ -56,10 +59,14 @@
 - **Recorded as:** D-003, D-004
 
 ## Q-006 · What are the design tokens, supported sizes and themes, and is there a design board?
-- **Status:** open
+- **Status:** answered 2026-12-10
 - **Blocks:** `docs/design/DESIGN.md` tokens, every screen mock
 - **Who answers:** the project owner, at the style interview
-- **Confirmed:** 2026-12-09
+- **Interview (user, chat 2026-12-10):** the organization is fictional; the user made a logo and a favicon (`imageFiles/`). Colors that fit the logo and inspire trust and seriousness; accent: a blue that fits the logo. Tone: institutional and calm, but still a tool. Font: self-hosted IBM Plex Sans. References: GOV.UK, ANAF / ghiseul.ro, Linear / GitHub. Themes: follow the system, with a toggle. Sizes: 360 px to 1440 px+; requesters must be able to use it on mobile and desktop.
+- **Answer:** the tokens in `docs/design/DESIGN.md` → Tokens, approved by the user on 2026-12-10 after viewing the preview. The design board is not settled here: Q-010.
+- **Note (user, 2026-12-10):** the colors may be adjusted to the organization's brand after the interview.
+- **Preview:** `docs/design/tokens-preview.html` (light and dark side by side); the user approves the tokens after viewing it.
+- **Recorded as:** D-013
 
 ## Q-007 · Does the app process personal data, and which rules apply to it?
 - **Status:** answered 2026-12-09
@@ -76,3 +83,26 @@
 - **Who answers:** the project owner, on 2026-12-15
 - **Context:** retention is short: the identity document is deleted after verification, a package when its link expires. Compare R2 with bytea in Neon on that basis.
 - **Found so far (2026-12-09):** the R2 docs say an R2 subscription is needed ("Complete the checkout flow to add an R2 subscription to your account"; https://developers.cloudflare.com/r2/get-started/). They do not say whether a card is required for the free tier; check the checkout screen in the Cloudflare dashboard. R2 free tier: 10 GB-month storage, 1M Class A and 10M Class B operations a month, free egress (https://developers.cloudflare.com/r2/pricing/).
+
+## Q-009 · Which transparent or SVG logo files does the app use?
+- **Status:** answered 2026-12-10
+- **Blocks:** the logo in the header and the favicon of every screen
+- **Who answers:** the project owner
+- **Context:** `imageFiles/GDPoRtal_Logo.png` (967 × 264) and `GDPoRtal_Favicon.png` (233 × 223) are PNGs on a white background, so they do not sit on the navy header or the dark theme; an SVG or a transparent PNG with a light-on-dark variant would.
+- **Answered in part (user, 2026-12-10):** the product is named "GDPoRtal" (without "365"). There is no transparent or SVG logo yet; until there is, the header shows the name "GDPoRtal" as text in the app font. The logo files stay open here.
+- **Found (2026-12-10):** the user supplied `imageFiles/gdportal365-logo.svg` (transparent background, no script or external link). Rendered on the header and the dark theme: the shield reads on every background, but the wordmark is navy `#102D59` text and disappears on `color-brand` and in dark; it says "GDPoRtal 365" (D-012 says "GDPoRtal"); it is live `<text>` in Inter / Montserrat / Arial, so it renders differently per device and not in IBM Plex Sans (D-013).
+- **Answer (user, 2026-12-10):** the shield from the SVG, plus "GDPoRtal" and the slogan drawn as shapes from Montserrat 700 / 500 (OFL), no runtime font; header = shield + "GDPoRtal"; full logo on login and public pages; favicon = the shield; `role="img"`, accessible name "GDPoRtal".
+- **Recorded as:** D-013
+
+
+## Q-010 · Is there a design board, and where?
+- **Status:** open
+- **Blocks:** publishing mocks for confirmation (`docs/design/DESIGN.md` → Publishing to the board)
+- **Who answers:** the project owner
+- **Context:** split from Q-006 on 2026-12-10, when the tokens were approved.
+
+## Q-011 · Which Playwright command takes the screenshots on this machine?
+- **Status:** open
+- **Blocks:** the screenshot command in AGENTS.md section 2 (D-002)
+- **Who answers:** the project owner
+- **Context:** in WSL there is no Node (`npx` is the Windows one), no `pip` and no `python3-venv`; installing a tool runner (uv) was blocked by the permission check on 2026-12-10. Playwright's browsers are in `~/.cache/ms-playwright` (chromium_headless_shell-1248). The DS-001 / DS-002 screenshots of 2026-12-10 were taken with that browser directly: `chrome-headless-shell --no-sandbox --hide-scrollbars --allow-file-access-from-files --window-size=<w>,<h> --screenshot=<file> "file://…/mocks/<DS-id>.html?theme=<light|dark>&state=<state>"`. Options: install Node in WSL (then `npx playwright screenshot`), or `python3-venv` / `pip` (then the Python Playwright), or keep the headless shell as the command.

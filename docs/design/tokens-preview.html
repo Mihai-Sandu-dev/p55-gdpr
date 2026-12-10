@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previzualizare tokeni · GDPoRtal</title>
+<!--
+  Preview of the PROPOSED tokens in docs/design/DESIGN.md (Q-006), light and dark side by side.
+  Self-contained: fonts from ./fonts (IBM Plex Sans, OFL), no network request.
+  Values here must match DESIGN.md → Tokens; when they disagree, DESIGN.md is right.
+-->
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 24px; background: #8A94A3; }
+.intro { padding: var(--space-4) var(--space-5); background: #FFFFFF; color: #0B1F3A; border-bottom: 1px solid #D3DBE5; }
+.intro p { margin: 0; max-width: 900px; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+@media (max-width: 1023px) { .themes { grid-template-columns: 1fr; } }
+
+.theme { background: var(--color-bg); color: var(--color-text); min-width: 0; }
+.appbar { background: var(--color-brand); color: var(--color-on-brand); display: flex; align-items: center;
+  justify-content: space-between; gap: var(--space-4); padding: 0 var(--space-5); min-height: 56px; }
+.wordmark { font-weight: 600; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; color: var(--color-on-brand); text-decoration: none; border-radius: var(--radius-sm); }
+.appbar a:focus-visible { outline: 2px solid var(--color-focus-on-brand); outline-offset: 2px; }
+.appbar .theme-name { font-size: 14px; line-height: 20px; opacity: 0.85; }
+.content { padding: var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+@media (max-width: 767px) { .content { padding: var(--space-4); } }
+
+section > h2 { margin: 0 0 var(--space-3); }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); }
+@media (max-width: 767px) { .card { padding: var(--space-4); } }
+
+/* Type scale */
+.t-display { font-size: 32px; line-height: 40px; font-weight: 600; margin: 0; }
+@media (max-width: 767px) { .t-display { font-size: 28px; line-height: 36px; } }
+.t-h1 { font-size: 26px; line-height: 32px; font-weight: 600; margin: 0; }
+.t-h2, section > h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.t-h3 { font-size: 17px; line-height: 24px; font-weight: 600; margin: 0; }
+.t-body { font-size: 16px; line-height: 24px; font-weight: 400; margin: 0; }
+.t-body-strong { font-size: 16px; line-height: 24px; font-weight: 500; margin: 0; }
+.t-small { font-size: 14px; line-height: 20px; font-weight: 400; margin: 0; }
+.t-small-strong { font-size: 14px; line-height: 20px; font-weight: 500; margin: 0; }
+.t-caption { font-size: 12px; line-height: 16px; font-weight: 500; margin: 0; }
+.t-mono { font-family: var(--font-mono); font-size: 14px; line-height: 20px; margin: 0; }
+.muted { color: var(--color-text-muted); }
+.type-list { display: grid; gap: var(--space-3); }
+.type-row { display: grid; grid-template-columns: 140px minmax(0, 1fr); overflow-wrap: anywhere; gap: var(--space-3); align-items: baseline; }
+@media (max-width: 767px) { .type-row { grid-template-columns: 1fr; gap: var(--space-1); } }
+.type-row code { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--color-text-muted); }
+
+/* Swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); gap: var(--space-3); }
+.swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+.swatch .chip { height: 56px; display: flex; align-items: center; padding: 0 var(--space-3); font-weight: 500; }
+.swatch .meta { padding: var(--space-2) var(--space-3); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.swatch .meta code { font-family: var(--font-mono); }
+.swatch .ratio { color: var(--color-text-muted); }
+
+/* Buttons */
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.btn { font: inherit; font-weight: 500; min-height: var(--size-control); padding: 0 var(--space-4); border-radius: var(--radius-sm);
+  border: 1px solid transparent; cursor: pointer; display: inline-flex; white-space: nowrap; align-items: center; gap: var(--space-2);
+  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard); }
+@media (min-width: 1024px) { .btn.compact { min-height: var(--size-control-compact); } }
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--color-accent-hover); }
+.btn-primary:active, .btn-primary.is-active { background: var(--color-accent-active); }
+.btn-secondary { background: var(--color-surface); color: var(--color-accent); border-color: var(--color-border-strong); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: var(--color-surface-subtle); }
+.btn-danger { background: var(--color-danger); color: var(--color-on-danger); }
+.btn-link { background: none; color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; padding: 0 var(--space-1); }
+.btn-link:hover, .btn-link.is-hover { color: var(--color-accent-hover); }
+.btn:disabled { background: var(--color-surface-subtle); color: var(--color-text-muted); border-color: var(--color-border); cursor: not-allowed; }
+.state-label { display: block; font-size: 12px; line-height: 16px; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.btn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: var(--space-4); }
+
+/* Forms */
+.form { display: grid; gap: var(--space-5); max-width: var(--size-reading-max); }
+.field { display: grid; gap: var(--space-1); }
+.field label { font-weight: 500; }
+.hint { font-size: 14px; line-height: 20px; color: var(--color-text-muted); margin: 0; }
+.input { font: inherit; color: var(--color-text); background: var(--color-surface); min-height: var(--size-control);
+  padding: 0 var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); width: 100%;
+  transition: border-color var(--duration-fast) var(--easing-standard); }
+.input::placeholder { color: var(--color-text-muted); }
+.input:focus-visible, .input.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.input[aria-invalid="true"] { border-color: var(--color-danger); border-width: 2px; padding: 0 calc(var(--space-3) - 1px); }
+.input:disabled { background: var(--color-surface-subtle); color: var(--color-text-muted); border-color: var(--color-border); cursor: not-allowed; }
+.field-error { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--color-danger); font-size: 14px; line-height: 20px; font-weight: 500; margin: 0; }
+.check { display: flex; gap: var(--space-3); align-items: flex-start; }
+.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--color-accent); flex: none; }
+.check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* Banners and badges */
+.banner { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border-left: 4px solid; }
+.banner p { margin: 0; }
+.banner strong { display: block; }
+.banner svg, .badge svg, .field-error svg { flex: none; }
+.banner-error { background: var(--color-danger-subtle); border-color: var(--color-danger); }
+.banner-error svg { color: var(--color-danger); }
+.banner-warning { background: var(--color-warning-subtle); border-color: var(--color-warning); }
+.banner-warning svg { color: var(--color-warning); }
+.banner-success { background: var(--color-success-subtle); border-color: var(--color-success); }
+.banner-success svg { color: var(--color-success); }
+.banner-info { background: var(--color-accent-subtle); border-color: var(--color-accent); }
+.banner-info svg { color: var(--color-accent-subtle-text); }
+.stack { display: grid; gap: var(--space-3); }
+.badge { display: inline-flex; align-items: center; gap: var(--space-1); font-size: 14px; line-height: 20px; font-weight: 500;
+  padding: 2px var(--space-2); border-radius: var(--radius-full); white-space: nowrap; }
+.badge-danger { background: var(--color-danger-subtle); color: var(--color-danger); }
+.badge-warning { background: var(--color-warning-subtle); color: var(--color-warning); }
+.badge-success { background: var(--color-success-subtle); color: var(--color-success); }
+.badge-info { background: var(--color-accent-subtle); color: var(--color-accent-subtle-text); }
+
+/* Table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+th { background: var(--color-surface-subtle); font-weight: 500; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--color-surface-subtle); }
+tbody tr.is-selected { background: var(--color-accent-subtle); }
+td a { color: var(--color-accent); text-underline-offset: 3px; white-space: nowrap; }
+td a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+
+/* Spacing and radius */
+.spacing { display: grid; gap: var(--space-2); }
+.space-row { display: grid; grid-template-columns: 90px 50px 1fr; gap: var(--space-3); align-items: center; font-size: 14px; line-height: 20px; }
+.space-row .bar { height: 12px; background: var(--color-accent); border-radius: 2px; }
+.radii .box { width: 96px; height: 64px; border: 2px solid var(--color-border-strong); background: var(--color-surface-subtle);
+  display: grid; place-items: center; font-size: 12px; line-height: 16px; }
+.overlay-demo { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-overlay); padding: var(--space-4); max-width: 320px; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <p><strong>Previzualizare tokeni GDPoRtal (aprobați, D-013).</strong> Stânga: light, dreapta: dark (unul sub altul sub 1024 px).
+  Apasă <kbd>Tab</kbd> ca să vezi inelul de focus real; stările hover, apăsat și focus sunt și desenate static mai jos.
+  Raportul de contrast de pe fiecare culoare e calculat în pagină, cu formula WCAG. Valorile vin din <code>docs/design/DESIGN.md</code>.</p>
+</div>
+
+<div class="themes">
+  <div class="theme" data-theme="light"></div>
+  <div class="theme" data-theme="dark"></div>
+</div>
+
+<template id="panel">
+  <header class="appbar">
+    <a class="wordmark" href="#">GDPoRtal</a>
+    <span class="theme-name"></span>
+  </header>
+  <div class="content">
+
+    <section>
+      <h2>Text</h2>
+      <div class="card type-list">
+        <div class="type-row"><code>font-display</code><p class="t-display">Solicită datele tale</p></div>
+        <div class="type-row"><code>font-h1</code><p class="t-h1">Cereri de acces în lucru</p></div>
+        <div class="type-row"><code>font-h2</code><p class="t-h2" style="margin:0">Verificarea identității</p></div>
+        <div class="type-row"><code>font-h3</code><p class="t-h3">Sisteme interogate</p></div>
+        <div class="type-row"><code>font-body</code><p class="t-body">Ai dreptul să afli ce date personale deține organizația despre tine. Răspundem în cel mult 30 de zile.</p></div>
+        <div class="type-row"><code>font-body-strong</code><p class="t-body-strong">Adresă de email</p></div>
+        <div class="type-row"><code>font-small</code><p class="t-small">Trimisă pe 2 dec. 2026, 14:05 · operator: Ana Ionescu</p></div>
+        <div class="type-row"><code>font-small-strong</code><p class="t-small-strong">Termen</p></div>
+        <div class="type-row"><code>font-caption</code><p class="t-caption muted">Actualizat acum 3 minute</p></div>
+        <div class="type-row"><code>font-mono</code><p class="t-mono">REQ-2026-000142 · sha256:9f2c…e41a</p></div>
+        <div class="type-row"><code>text-muted</code><p class="t-body muted">Text secundar: explicații, metadate, indicii.</p></div>
+        <div class="type-row"><code>diacritice</code><p class="t-body">ĂÂÎȘȚ ăâîșț — „Șterge cererea” · 0123456789</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Culori</h2>
+      <div class="swatches" data-swatches></div>
+    </section>
+
+    <section>
+      <h2>Butoane</h2>
+      <div class="card stack">
+        <div class="btn-grid">
+          <div><span class="state-label">Principal</span><button class="btn btn-primary">Trimite cererea</button></div>
+          <div><span class="state-label">Principal · hover</span><button class="btn btn-primary is-hover" tabindex="-1">Trimite cererea</button></div>
+          <div><span class="state-label">Principal · apăsat</span><button class="btn btn-primary is-active" tabindex="-1">Trimite cererea</button></div>
+          <div><span class="state-label">Principal · focus</span><button class="btn btn-primary is-focus" tabindex="-1">Trimite cererea</button></div>
+          <div><span class="state-label">Principal · dezactivat</span><button class="btn btn-primary" disabled>Trimite cererea</button></div>
+          <div><span class="state-label">Secundar</span><button class="btn btn-secondary">Salvează ciorna</button></div>
+          <div><span class="state-label">Secundar · hover</span><button class="btn btn-secondary is-hover" tabindex="-1">Salvează ciorna</button></div>
+          <div><span class="state-label">Distructiv</span><button class="btn btn-danger">Șterge datele</button></div>
+          <div><span class="state-label">Link</span><button class="btn btn-link">Vezi istoricul</button></div>
+          <div><span class="state-label">Compact (≥ 1024 px, personal)</span><button class="btn btn-primary compact">Aprobă</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formular</h2>
+      <form class="card form" onsubmit="return false">
+        <div class="field">
+          <label data-for="name">Nume complet</label>
+          <input class="input" data-id="name" type="text" autocomplete="name" placeholder="ex. Maria Popescu">
+        </div>
+        <div class="field">
+          <label data-for="email-focus">Adresă de email (focus)</label>
+          <input class="input is-focus" data-id="email-focus" type="email" value="maria.popescu@example.com">
+        </div>
+        <div class="field">
+          <label data-for="email-err">Adresă de email (eroare)</label>
+          <p class="hint" data-id="email-err-hint">Îți trimitem aici linkul cererii.</p>
+          <p class="field-error" data-id="email-err-msg">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><rect x="9" y="5" width="2" height="7" fill="var(--color-surface)"/><rect x="9" y="13.5" width="2" height="2" fill="var(--color-surface)"/></svg>
+            Adresa nu are formatul corect. Scrie-o ca nume@exemplu.ro.
+          </p>
+          <input class="input" data-id="email-err" type="email" value="maria.popescu@" aria-invalid="true">
+        </div>
+        <div class="field">
+          <label data-for="ref">Număr cerere (dezactivat)</label>
+          <input class="input" data-id="ref" type="text" value="REQ-2026-000142" disabled>
+        </div>
+        <label class="check"><input type="checkbox" checked> <span>Confirm că datele sunt ale mele.</span></label>
+        <div class="row"><button class="btn btn-primary" type="submit">Trimite cererea</button><button class="btn btn-link" type="button">Renunță</button></div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Stări</h2>
+      <div class="stack">
+        <div class="banner banner-error" role="presentation">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><rect x="9" y="5" width="2" height="7" fill="var(--color-danger-subtle)"/><rect x="9" y="13.5" width="2" height="2" fill="var(--color-danger-subtle)"/></svg>
+          <p><strong>Cererea nu a fost trimisă</strong>Verifică adresa de email și încearcă din nou.</p>
+        </div>
+        <div class="banner banner-warning" role="presentation">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 19 18H1Z" fill="currentColor"/><rect x="9" y="7" width="2" height="6" fill="var(--color-warning-subtle)"/><rect x="9" y="14.5" width="2" height="2" fill="var(--color-warning-subtle)"/></svg>
+          <p><strong>Termenul expiră în 3 zile</strong>Finalizează pachetul sau cere prelungirea.</p>
+        </div>
+        <div class="banner banner-success" role="presentation">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m5.5 10.5 3 3 6-6.5" fill="none" stroke="var(--color-success-subtle)" stroke-width="2"/></svg>
+          <p><strong>Identitate verificată</strong>Poți începe colectarea datelor.</p>
+        </div>
+        <div class="banner banner-info" role="presentation">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><rect x="9" y="8.5" width="2" height="6.5" fill="var(--color-accent-subtle)"/><rect x="9" y="5" width="2" height="2" fill="var(--color-accent-subtle)"/></svg>
+          <p><strong>Cererea e în lucru</strong>Primești un email când pachetul e gata.</p>
+        </div>
+        <div class="row">
+          <span class="badge badge-danger"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/></svg>Depășit</span>
+          <span class="badge badge-warning"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 19 18H1Z" fill="currentColor"/></svg>Termen apropiat</span>
+          <span class="badge badge-success"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10.5 4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Rezolvat</span>
+          <span class="badge badge-info"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" fill="currentColor"/></svg>În lucru</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tabel (personal)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Cerere</th><th scope="col">Tip</th><th scope="col">Termen</th><th scope="col">Stare</th></tr></thead>
+          <tbody>
+            <tr><td><a class="t-mono" href="#">REQ-2026-000139</a></td><td>Ștergere</td><td>28 nov. 2026</td><td><span class="badge badge-danger">Depășit</span></td></tr>
+            <tr class="is-selected"><td><a class="t-mono" href="#">REQ-2026-000141</a></td><td>Acces</td><td>13 dec. 2026</td><td><span class="badge badge-warning">Termen apropiat</span></td></tr>
+            <tr><td><a class="t-mono" href="#">REQ-2026-000142</a></td><td>Portabilitate</td><td>1 ian. 2027</td><td><span class="badge badge-info">În lucru</span></td></tr>
+            <tr><td><a class="t-mono" href="#">REQ-2026-000120</a></td><td>Rectificare</td><td>20 nov. 2026</td><td><span class="badge badge-success">Rezolvat</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="t-caption muted" style="margin-top:var(--space-2)">Rândul al doilea: selectat (accent-subtle). Hover pe un rând: surface-subtle.</p>
+    </section>
+
+    <section>
+      <h2>Spațiere, colțuri, umbră</h2>
+      <div class="card stack">
+        <div class="spacing" data-spacing></div>
+        <div class="row radii">
+          <div class="box" style="border-radius:var(--radius-sm)">radius-sm 4</div>
+          <div class="box" style="border-radius:var(--radius-md)">radius-md 8</div>
+          <div class="box" style="border-radius:var(--radius-full)">radius-full</div>
+        </div>
+        <div class="overlay-demo"><p class="t-small-strong">shadow-overlay</p><p class="t-small muted">Doar pentru meniuri și dialoguri; restul suprafețelor au doar bordură.</p></div>
+      </div>
+    </section>
+
+  </div>
+</template>
+
+<script>
+// Colors to show, each with the background its contrast is measured against.
+const SWATCHES = [
+  ["color-bg", null], ["color-surface", null], ["color-surface-subtle", null], ["color-border", null],
+  ["color-border-strong", "color-surface"], ["color-text", "color-surface"], ["color-text-muted", "color-surface"],
+  ["color-brand", null, "color-on-brand"], ["color-accent", "color-surface", "color-on-accent"],
+  ["color-accent-hover", null, "color-on-accent"], ["color-accent-active", null, "color-on-accent"],
+  ["color-accent-subtle", null, "color-accent-subtle-text"], ["color-focus", "color-surface"],
+  ["color-danger", "color-surface"], ["color-danger-subtle", null, "color-danger"],
+  ["color-warning", "color-surface"], ["color-warning-subtle", null, "color-warning"],
+  ["color-success", "color-surface"], ["color-success-subtle", null, "color-success"],
+];
+const SPACES = [1, 2, 3, 4, 5, 6, 7, 8];
+
+function lum(rgb) {
+  const c = rgb.match(/\d+/g).slice(0, 3).map(v => v / 255)
+    .map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function ratio(a, b) {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return ((x + 0.05) / (y + 0.05)).toFixed(2);
+}
+function resolve(el, token) {
+  const probe = document.createElement("span");
+  probe.style.color = `var(--${token})`;
+  el.appendChild(probe);
+  const v = getComputedStyle(probe).color;
+  probe.remove();
+  return v;
+}
+function hex(el, token) { return getComputedStyle(el).getPropertyValue(`--${token}`).trim(); }
+
+const tpl = document.getElementById("panel");
+document.querySelectorAll(".theme").forEach(panel => {
+  const theme = panel.dataset.theme;
+  panel.appendChild(tpl.content.cloneNode(true));
+  panel.querySelector(".theme-name").textContent = theme === "light" ? "Light" : "Dark";
+  // Unique ids per panel so labels and aria links stay valid with two copies.
+  panel.querySelectorAll("[data-id]").forEach(el => { el.id = `${theme}-${el.dataset.id}`; });
+  panel.querySelectorAll("[data-for]").forEach(el => { el.htmlFor = `${theme}-${el.dataset.for}`; });
+  const err = panel.querySelector(`#${theme}-email-err`);
+  err.setAttribute("aria-describedby", `${theme}-email-err-hint ${theme}-email-err-msg`);
+
+  const box = panel.querySelector("[data-swatches]");
+  SWATCHES.forEach(([token, against, onToken]) => {
+    const s = document.createElement("div");
+    s.className = "swatch";
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.style.background = `var(--${token})`;
+    let ratioText = "";
+    if (onToken) {
+      chip.style.color = `var(--${onToken})`;
+      chip.textContent = "Aa";
+    }
+    s.appendChild(chip);
+    box.appendChild(s);
+    const bg = resolve(panel, token);
+    if (onToken) ratioText = `text ${onToken.replace("color-", "")}: ${ratio(resolve(panel, onToken), bg)}:1`;
+    else if (against) ratioText = `pe ${against.replace("color-", "")}: ${ratio(bg, resolve(panel, against))}:1`;
+    else ratioText = "decorativ / fundal";
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.innerHTML = `<code>${token}</code><br><code>${hex(panel, token)}</code><br><span class="ratio">${ratioText}</span>`;
+    s.appendChild(meta);
+  });
+
+  const sp = panel.querySelector("[data-spacing]");
+  SPACES.forEach(n => {
+    const v = hex(panel, `space-${n}`);
+    sp.insertAdjacentHTML("beforeend",
+      `<div class="space-row"><code>space-${n}</code><span>${v}</span><span class="bar" style="width:var(--space-${n})"></span></div>`);
+  });
+});
+</script>
+</body>
+</html>
