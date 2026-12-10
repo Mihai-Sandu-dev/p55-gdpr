@@ -219,7 +219,7 @@ used for UI text.
 | `duration-base` | 200 ms | open and close of menus, dialogs |
 | `easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | every transition |
 | `motion-lift` | 3 px | how far a raised element moves up |
-| `shadow-glow` | `0 6px 20px color-mix(in srgb, var(--color-focus-on-brand) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-focus-on-brand) 70%, transparent)`, both themes | lift: top-bar buttons (light-blue glow) |
+| `shadow-bar` | light: `0 6px 16px rgb(0 0 0 / 0.28), 0 2px 4px rgb(0 0 0 / 0.18)`; dark: `0 6px 20px color-mix(in srgb, var(--color-focus-on-brand) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-focus-on-brand) 70%, transparent)` | lift: top-bar buttons (light: a plain dark shadow; dark: a light-blue glow) |
 
 With `prefers-reduced-motion: reduce`, every duration is 0 ms and `motion-lift` is 0 px.
 
@@ -227,9 +227,9 @@ With `prefers-reduced-motion: reduce`, every duration is 0 ms and `motion-lift` 
 with `shadow-raised`, on hover (pointer devices only, `@media (hover: hover)`) and
 while focus is inside (`:focus-within`), in `duration-base`. Every button in a top
 bar, on every page (`.topbar` on login and public pages, `.appbar` on staff pages),
-rises by `motion-lift` with `shadow-glow` on hover (pointer devices only) and on
+rises by `motion-lift` with `shadow-bar` on hover (pointer devices only) and on
 `:focus-visible`, in `duration-fast`. In a top bar the focus ring sits 4 px off the
-button, so a band of the bar's background keeps it apart from the glow. Every other
+button, so a band of the bar's background keeps it apart from the shadow. Every other
 surface stays flat (`shadow-none`).
 
 ### Breakpoints / window sizes
