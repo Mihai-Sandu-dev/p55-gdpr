@@ -19,6 +19,8 @@
 - D-011 · After /build: push, PR to main, wait for CI, merge only on the user's "merge"
 - D-012 · The product is named "GDPoRtal"
 - D-013 · Design tokens: the values in docs/design/DESIGN.md → Tokens
+- D-014 · Retention rules are data only, with no screen to edit them
+- D-015 · The public request form: one type, email required, validated on the server, rate-limited, unguessable links
 
 ---
 
@@ -139,5 +141,25 @@ None.
 - **Why:** the style interview of 2026-12-10 (logo colors, institutional and calm but a tool; references GOV.UK, ANAF / ghiseul.ro, Linear / GitHub); approved by the user after viewing `docs/design/tokens-preview.html`. The colors may be adjusted later to the organization's brand. The logo rule: the user's request to recreate the logo text as close to the original as possible; Montserrat was the closest of ten fonts compared (2026-12-10); approved the same day. Lift: the user's request (2026-12-10), with a brighter, accent-blue shadow in dark; approved the same day.
 - **Rejected:** system fonts, self-hosted Inter (the user chose IBM Plex Sans); Google Fonts CDN (sends visitors' IPs to a third party, D-005). For the logo: the original SVG's live `<text>` (renders per device, not in the app font, invisible on the navy header and in dark); Montserrat as a runtime web font (~80 KB more per visitor, only for the logo).
 - **Evidence:** user, chat 2026-12-10; `docs/design/DESIGN.md`, `docs/design/tokens-preview.html`; WCAG contrast computed for every text, border and focus pair
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
+
+## D-014 · Retention rules are data only, with no screen to edit them
+- **Status:** approved
+- **Date:** 2026-12-10
+- **Rule:** the retention rules and legal exceptions (TW-07) are data loaded by a seed or a Flyway migration from the interview. There is no screen to edit them. Revisit if the interview asks for one.
+- **Why:** the user's answer to Q-014; the brief asks only that they be "modelled as data".
+- **Rejected:** a RetentionRules admin screen (not asked for by the brief).
+- **Evidence:** user, chat 2026-12-10; `docs/brief.md` (TW-07)
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-10
+
+## D-015 · The public request form: one type, email required, validated on the server, rate-limited, unguessable links
+- **Status:** approved
+- **Date:** 2026-12-10
+- **Rule:** a public request (M-01) has exactly one type: access, rectification, erasure, portability or objection; for two types the requester sends two requests (the confirmation offers "Trimite și o cerere de alt tip", prefilled on the server, never through the URL). Email is required (provisional until Q-015); phone and client number are optional. The free text is optional, at most 2000 characters, and required for rectification. Every rule is checked on the server too, answering 4xx with a clear message. The free text is always rendered escaped (an XSS test at build). The response never depends on whether the person is in the records (TW-06). Submissions are rate-limited, with the counters kept in the app's database and no external service. The request number is for display only; the requester's link uses a random token, never the number, so other people's requests cannot be guessed (TW-05, TW-06). Public pages address the reader as "dumneavoastră".
+- **Why:** the user's answers, 2026-12-10; the brief says "tip" in the singular and each type has its own deadline and flow; Lab 2 asks for server-side validation and rate limiting without an external service.
+- **Rejected:** several types per request; validation in the browser only; an external rate-limit or captcha service (D-005); links built from the request number.
+- **Evidence:** user, chat 2026-12-10; `docs/brief.md`, `docs/REQUIREMENTS.md` (M-01, TW-05, TW-06)
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-10

@@ -28,15 +28,19 @@ designs:
   - id: DS-004
     name: RequestForm
     kind: screen
-    status: listed
+    status: draft
+    mock: docs/design/mocks/DS-004.html
+    screens: docs/design/screens/DS-004.*.png
     requirements: M-01, TW-06
-    notes: 'Public request form, no account: request type (access, rectification, erasure, portability, objection), identifiers (email, phone, client number), free text. Public page: full logo (DS-003), card lift (D-013).'
+    notes: 'Public request form, no account: request type (access, rectification, erasure, portability, objection), identifiers (email, phone, client number), free text. Public page: full logo (DS-003), card lift (D-013). Mock drawn 2026-12-10 (D-015); states: empty, rect, error, error-rect, toolong, long, loading, server; light/dark; 360/1440. Waits for confirmation.'
   - id: DS-005
     name: RequestConfirmation
     kind: screen
-    status: listed
+    status: draft
+    mock: docs/design/mocks/DS-005.html
+    screens: docs/design/screens/DS-005.*.png
     requirements: M-01, TW-06
-    notes: 'After submitting: the request number. Identical whether or not the person is in the records (TW-06).'
+    notes: 'After submitting: the request number. Identical whether or not the person is in the records (TW-06). Mock drawn 2026-12-10 (D-015); states: default, long; light/dark; 360/1440. Waits for confirmation.'
   - id: DS-006
     name: RequesterIdentityCheck
     kind: screen
