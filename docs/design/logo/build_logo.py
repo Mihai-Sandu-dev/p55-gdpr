@@ -14,6 +14,13 @@ Writes gdportal-logo.svg (shield, name, slogan on one line), gdportal-logo-stack
 (slogan on two lines, for narrow screens), gdportal-header.svg (shield and name) and
 gdportal-mark.svg (shield only: favicon). Text is filled with currentColor, so the page
 sets its color (color-text on a page, color-on-brand on the header).
+
+The mocks' logo (D-016) is "GDPoRtal 365", written next to the app's files and used
+only in docs/design/mocks/:
+
+    python3 docs/design/logo/build_logo.py ... --name "GDPoRtal 365" --file-prefix gdportal365
+
+(no mark: the shield is the same).
 """
 import argparse
 import re
@@ -354,11 +361,11 @@ def shield(source, prefix):
     return "\n  ".join(lines)
 
 
-def svg(view_box, content):
+def svg(view_box, content, name=NAME):
     x, y, w, h = view_box
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:.0f} {y:.0f} {w:.0f} {h:.0f}" '
-            f'width="{w:.0f}" height="{h:.0f}" role="img" aria-label="{NAME}">\n'
-            f"  <title>{NAME}</title>\n  {content}\n</svg>\n")
+            f'width="{w:.0f}" height="{h:.0f}" role="img" aria-label="{name}">\n'
+            f"  <title>{name}</title>\n  {content}\n</svg>\n")
 
 
 def main():
@@ -367,16 +374,28 @@ def main():
     parser.add_argument("--medium", required=True, help="Montserrat-Medium.ttf (the slogan)")
     parser.add_argument("--source", required=True, help="the source SVG with the shield")
     parser.add_argument("--out", required=True, help="output directory")
+    parser.add_argument("--name", default=NAME, help=f"the name drawn in the logo (default {NAME!r})")
+    parser.add_argument("--file-prefix", default="gdportal", help="output file prefix (default gdportal)")
     args = parser.parse_args()
+    if any(c in args.name for c in "<>&\""):
+        raise ValueError("the name may not contain < > & or a double quote")
     bold, medium, out = Font(args.bold), Font(args.medium), Path(args.out)
 
-    name_d, name_end = text_path(bold, NAME, NAME_X, NAME_BASELINE, NAME_SIZE, NAME_TRACKING)
+    name_d, name_end = text_path(bold, args.name, NAME_X, NAME_BASELINE, NAME_SIZE, NAME_TRACKING)
     slogan_d, slogan_end = text_path(medium, SLOGAN, SLOGAN_X, SLOGAN_BASELINE, SLOGAN_SIZE, SLOGAN_TRACKING)
     stacked_slogan_x = HEADER_NAME_X + SLOGAN_X - NAME_X
     stacked = [text_path(medium, line, stacked_slogan_x, SLOGAN_BASELINE + STACKED_LINE_GAP * i, STACKED_SLOGAN_SIZE,
                          STACKED_SLOGAN_TRACKING) for i, line in enumerate(SLOGAN_LINES)]
     name = f'<path fill="currentColor" d="{name_d}"/>'
-    header_name_d, header_end = text_path(bold, NAME, HEADER_NAME_X, NAME_BASELINE, NAME_SIZE, NAME_TRACKING)
+    header_name_d, header_end = text_path(bold, args.name, HEADER_NAME_X, NAME_BASELINE, NAME_SIZE, NAME_TRACKING)
+    # Stacked: a name longer than the default would widen the logo and shrink the slogan
+    # below 12 px on a phone; such a name is drawn smaller, to the default name's width.
+    stacked_name_d, stacked_end = header_name_d, header_end
+    lines_end = max(end for _, end in stacked)
+    widest = max(lines_end, text_path(bold, NAME, HEADER_NAME_X, NAME_BASELINE, NAME_SIZE, NAME_TRACKING)[1])
+    if header_end > widest:
+        size = NAME_SIZE * (widest - HEADER_NAME_X) / (header_end - HEADER_NAME_X)
+        stacked_name_d, stacked_end = text_path(bold, args.name, HEADER_NAME_X, NAME_BASELINE, size, NAME_TRACKING * size / NAME_SIZE)
     cap_mid = NAME_BASELINE - bold.cap_height() * NAME_SIZE / bold.units_per_em / 2
     header_dy = cap_mid - SHIELD_CENTER_Y * HEADER_SHIELD_SCALE
     header_top = SHIELD_BOX[1] * HEADER_SHIELD_SCALE + header_dy
@@ -389,20 +408,23 @@ def main():
     margin = 12
 
     files = {
-        "gdportal-logo.svg": ((sx, sy, max(name_end, slogan_end) + margin - sx, sh),
+        "logo.svg": ((sx, sy, max(name_end, slogan_end) + margin - sx, sh),
                               f'{shield(args.source, "logo")}\n  {name}\n  <path fill="currentColor" d="{slogan_d}"/>'),
-        "gdportal-logo-stacked.svg": ((0, stacked_top, max(header_end, *(end for _, end in stacked)) + margin, header_height),
+        "logo-stacked.svg": ((0, stacked_top, max(stacked_end, lines_end) + margin, header_height),
                                       f'<g transform="translate(0 {stacked_dy:.1f}) scale({HEADER_SHIELD_SCALE})">\n  '
-                                      f'{shield(args.source, "stacked")}\n  </g>\n  <path fill="currentColor" d="{header_name_d}"/>\n  '
+                                      f'{shield(args.source, "stacked")}\n  </g>\n  <path fill="currentColor" d="{stacked_name_d}"/>\n  '
                                       + "\n  ".join(f'<path fill="currentColor" d="{d}"/>' for d, _ in stacked)),
-        "gdportal-header.svg": ((0, header_top, header_end + margin, header_height),
+        "header.svg": ((0, header_top, header_end + margin, header_height),
                                 f'<g transform="translate(0 {header_dy:.1f}) scale({HEADER_SHIELD_SCALE})">\n  '
                                 f'{shield(args.source, "header")}\n  </g>\n  <path fill="currentColor" d="{header_name_d}"/>'),
-        "gdportal-mark.svg": ((sx - (sh - sw) / 2, sy, sh, sh), shield(args.source, "mark")),
+        "mark.svg": ((sx - (sh - sw) / 2, sy, sh, sh), shield(args.source, "mark")),
     }
-    for file, (view_box, content) in files.items():
-        (out / file).write_text(svg(view_box, content), encoding="utf-8")
-        print(f"wrote {out / file}")
+    if args.name != NAME:
+        del files["mark.svg"]  # the shield alone does not change with the name
+    for suffix, (view_box, content) in files.items():
+        file = out / f"{args.file_prefix}-{suffix}"
+        file.write_text(svg(view_box, content, args.name), encoding="utf-8")
+        print(f"wrote {file}")
 
 
 if __name__ == "__main__":

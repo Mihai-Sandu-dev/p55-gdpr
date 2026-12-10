@@ -10,6 +10,7 @@
 - PATTERN-002 · Scripts take secrets from the caller's environment and pass them on stdin · candidate
 - PATTERN-003 · Generated design assets keep their generator in the repo, standard library only · candidate
 - PATTERN-004 · Every mock is reachable from the gallery, with each of its states · candidate
+- PATTERN-005 · A mock drawn before its open questions are answered carries a visible PROVISIONAL banner naming them · candidate
 
 ---
 
@@ -30,6 +31,11 @@
 
 ## PATTERN-004 · Every mock is reachable from the gallery, with each of its states
 - **Status:** candidate
+- **Confirmed:** 2026-12-10
 - **How:** each mock is its own file `docs/design/mocks/<DS-id>.html` (the registry points to it). Its states are switched with `?state=…` and its theme with `?theme=light|dark`, listed in a comment at the top of the mock. `docs/design/mocks/index.html` links to every mock and every state, and passes on the theme chosen there. A new mock or a new state is added to the gallery's `MOCKS` list in the same change.
 - **Example:** `docs/design/mocks/index.html`; `DS-001.html` … `DS-005.html`; DESIGN.md → Source (user, 2026-12-10)
 
+## PATTERN-005 · A mock drawn before its open questions are answered carries a visible PROVISIONAL banner naming them
+- **Status:** candidate
+- **How:** a screen drawn ahead of the interview gets, under the header, a warning banner "PROVIZORIU – până la interviu." that names every open question it depends on (Q-…). A choice that depends on an open question is drawn as a labelled variant ("variantă (Q-…)"), never as settled. Low fidelity: the main state, plus empty / error where they are obvious. The registry notes say PROVISIONAL; the banner goes when the questions are answered and the full states are drawn. Staff mocks share their header, navigation and role switch (`?role=`) through `mocks/staff.js` and `components.css`.
+- **Example:** `docs/design/mocks/DS-010.html`, `DS-011.html`, `DS-002.html`; `components.css` → Staff shell (user, 2026-12-10)

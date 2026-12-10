@@ -56,3 +56,7 @@ Deciziile de mai jos marcate [propus] devin D- doar după PROPOSAL aprobat.
 - [ ] 7 ian · Prompt „Act as the AI evaluator”
 - [ ] 8–9 ian · Reparații + video 3–5 min
 - [ ] Dum 10 ian, 23:59 · Livrare în Classroom (repo + URL live)
+
+## Idei (nu acum, notate pe 10 dec)
+- Pagină publică de informare: cum prelucrează portalul datele solicitanților (art. 13 GDPR).
+- Pagina „Contul meu” pentru personal (de exemplu, schimbarea parolei).

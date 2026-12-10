@@ -24,6 +24,10 @@
 - Q-013 · Does the requester get the erasure proof as a page, an email, or both?
 - Q-014 · Do the retention rules need a screen, or are they data loaded from the interview? · _answered_
 - Q-015 · Which identifiers does the organization keep, and which identity verification method does the portal use?
+- Q-016 · Where do staff land after login: the request register (DS-010) or a separate home page?
+- Q-017 · What happens to a request when identity cannot be verified or the request is unfounded?
+- Q-018 · Which deadline rule applies while the requester's identity is not verified?
+- Q-019 · Which pages and actions does each staff role (operator, responsible, admin) have?
 
 ---
 
@@ -101,12 +105,14 @@
 
 ## Q-010 · Is there a design board, and where?
 - **Status:** open
+- **Confirmed:** 2026-12-10
 - **Blocks:** publishing mocks for confirmation (`docs/design/DESIGN.md` → Publishing to the board)
 - **Who answers:** the project owner
 - **Context:** split from Q-006 on 2026-12-10, when the tokens were approved.
 
 ## Q-011 · Which Playwright command takes the screenshots on this machine?
 - **Status:** open
+- **Confirmed:** 2026-12-10
 - **Blocks:** the screenshot command in AGENTS.md section 2 (D-002)
 - **Who answers:** the project owner
 - **Context:** in WSL there is no Node (`npx` is the Windows one), no `pip` and no `python3-venv`; installing a tool runner (uv) was blocked by the permission check on 2026-12-10. Playwright's browsers are in `~/.cache/ms-playwright` (chromium_headless_shell-1248). The DS-001 / DS-002 screenshots of 2026-12-10 were taken with that browser directly: `chrome-headless-shell --no-sandbox --hide-scrollbars --allow-file-access-from-files --window-size=<w>,<h> --screenshot=<file> "file://…/mocks/<DS-id>.html?theme=<light|dark>&state=<state>"`. Options: install Node in WSL (then `npx playwright screenshot`), or `python3-venv` / `pip` (then the Python Playwright), or keep the headless shell as the command.
@@ -136,3 +142,27 @@
 - **Blocks:** DS-006 RequesterIdentityCheck; M-02; whether email stays the only required identifier on the public form (D-015)
 - **Who answers:** the project owner, at the interview (the method is one of the brief's variables)
 - **Context:** email is required on the public form provisionally (D-015). The method (confirmation through the email / phone on record, verification questions, a document) depends on what the organization keeps. Asked together with Q-012 (alert channel) and Q-013 (erasure proof) at the interview.
+
+## Q-016 · Where do staff land after login: the request register (DS-010) or a separate home page?
+- **Status:** open
+- **Blocks:** the redirect after login; whether a staff home / dashboard screen is listed
+- **Who answers:** the project owner, at the interview
+- **Context:** the brief asks for a register and statistics (M-08), not a dashboard. Provisionally (user, 2026-12-10) staff land on DS-010 RequestRegister, and the responsible finds what awaits approval through its status filter.
+
+## Q-017 · What happens to a request when identity cannot be verified or the request is unfounded?
+- **Status:** open
+- **Blocks:** a refusal status and screen, the requester's notice, its deadline; DS-010 / DS-011 states
+- **Who answers:** the project owner, at the interview
+- **Context:** the brief describes verification (M-02) but not the outcome when it fails, nor requests that are manifestly unfounded or excessive. No refusal page is drawn until this is answered (user, 2026-12-10).
+
+## Q-018 · Which deadline rule applies while the requester's identity is not verified?
+- **Status:** open
+- **Blocks:** the deadline computation (M-06, T-06) and the deadline badge in DS-010 / DS-011
+- **Who answers:** the project owner, at the interview
+- **Context:** M-06 says "30 de zile calendaristice de la primire (cu regulă pentru identitate neverificată)" without stating the rule (e.g. the clock starts only after verification, or keeps running). The stage-A mocks count from receipt.
+
+## Q-019 · Which pages and actions does each staff role (operator, responsible, admin) have?
+- **Status:** open
+- **Blocks:** the role navigation in DS-002, the actions in DS-011, DS-020 Forbidden
+- **Who answers:** the project owner, at the interview
+- **Context:** M-09 names the roles and gives approval to the responsible, nothing more. The stage-A mocks show, provisionally: operator → requests, audit log, statistics; responsible → also the compliance report; admin → also systems and users.
