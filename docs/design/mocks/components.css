@@ -1,0 +1,90 @@
+/*
+ * Shared components for the mocks (DS-001 Login, DS-002 App header, DS-003 Logo).
+ * Tokens only (../tokens.css, D-013). Step 2 copies these into the app's CSS.
+ */
+* { box-sizing: border-box; }
+html { background: var(--color-bg); color: var(--color-text); }
+body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; min-height: 100vh; }
+h1 { font-size: 26px; line-height: 32px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Logo (DS-003) ---------- */
+.logo { display: block; color: var(--color-text); }
+.logo svg { display: block; width: 100%; height: auto; }
+.logo-full { width: 560px; max-width: 100%; }
+.logo-stacked { display: none; width: min(100%, 420px); }
+@media (max-width: 767px) {
+  .logo-full { display: none; }
+  .logo-stacked { display: block; }
+}
+
+/* ---------- Buttons ---------- */
+.btn { font: inherit; font-weight: 500; min-height: var(--size-control); padding: 0 var(--space-4);
+  border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard); }
+@media (min-width: 1024px) { .btn-compact { min-height: var(--size-control-compact); } }
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-primary:hover { background: var(--color-accent-hover); }
+.btn-primary:active { background: var(--color-accent-active); }
+.btn-secondary { background: var(--color-surface); color: var(--color-accent); border-color: var(--color-border-strong); }
+.btn-secondary:hover { background: var(--color-surface-subtle); }
+.btn-ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.btn-ghost:hover { background: var(--color-surface-subtle); }
+.btn-block { width: 100%; }
+.btn svg { width: var(--size-icon); height: var(--size-icon); flex: none; }
+
+/* Theme toggle: icon-only below 768 px (with an accessible name), icon + text above. */
+.theme-toggle .label { display: none; }
+@media (min-width: 768px) { .theme-toggle .label { display: inline; } }
+.theme-toggle { min-width: var(--size-control); padding: 0 var(--space-3);
+  transition: transform var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard); }
+/* Lift (D-013): the theme toggle rises on hover and on keyboard focus. */
+@media (hover: hover) { .theme-toggle:hover { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); } }
+.theme-toggle:focus-visible, .theme-toggle.is-lifted { transform: translateY(calc(-1 * var(--motion-lift))); box-shadow: var(--shadow-raised); }
+.appbar .theme-toggle { box-shadow: none !important; } /* on the navy bar a shadow is not visible; it only rises */
+.theme-toggle .icon-moon, [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+.theme-toggle .icon-sun, [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ---------- Forms ---------- */
+.field { display: grid; gap: var(--space-1); }
+.field label { font-weight: 500; }
+.input { font: inherit; color: var(--color-text); background: var(--color-surface); min-height: var(--size-control);
+  padding: 0 var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); width: 100%;
+  transition: border-color var(--duration-fast) var(--easing-standard); }
+.input:focus-visible, .input.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- Banners ---------- */
+.banner { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
+  border-left: 4px solid; color: var(--color-text); }
+.banner svg { flex: none; width: var(--size-icon); height: var(--size-icon); margin-top: 2px; }
+.banner-error { background: var(--color-danger-subtle); border-color: var(--color-danger); }
+.banner-error svg { color: var(--color-danger); }
+.banner-warning { background: var(--color-warning-subtle); border-color: var(--color-warning); }
+.banner-warning svg { color: var(--color-warning); }
+.banner-success { background: var(--color-success-subtle); border-color: var(--color-success); }
+.banner-success svg { color: var(--color-success); }
+
+/* ---------- App header (DS-002) ---------- */
+.appbar { background: var(--color-brand); color: var(--color-on-brand); }
+.appbar-inner { max-width: var(--size-content-max); margin: 0 auto; min-height: 56px; padding: var(--space-2) var(--space-5);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+@media (max-width: 767px) { .appbar-inner { padding: var(--space-2) var(--space-4); gap: var(--space-2); } }
+.appbar .brand { display: block; color: var(--color-on-brand); border-radius: var(--radius-sm); flex: none; }
+.appbar .brand svg { display: block; height: 32px; width: auto; }
+.appbar a:focus-visible, .appbar .btn:focus-visible, .appbar .is-focus { outline: 2px solid var(--color-focus-on-brand); outline-offset: 2px; }
+.appbar-actions { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.appbar .user { font-size: 14px; line-height: 20px; min-width: 0; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 767px) { .appbar .user { display: none; } }
+.appbar .btn-on-brand { background: transparent; color: var(--color-on-brand); border-color: var(--color-on-brand); }
+.appbar .btn-on-brand:hover { background: color-mix(in srgb, var(--color-on-brand) 12%, transparent); }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
