@@ -92,6 +92,7 @@ Stack: Spring Boot 4 + Thymeleaf + PostgreSQL (Flyway); Render (Docker) + Neon P
 ./mvnw -B test                                     # test
 ./mvnw -B verify                                   # full check
 docker compose up -d db && ./mvnw spring-boot:run  # run locally (needs the DB_* and ADMIN_* env vars: docs/DEPLOY.md)
+scripts/smoke.sh <url>                             # smoke test a live app (ADMIN_EMAIL, ADMIN_PASSWORD from your shell)
 # screenshot:  Playwright, light and dark (D-002); command comes with the first UI code
 ```
 
@@ -100,6 +101,8 @@ docker compose up -d db && ./mvnw spring-boot:run  # run locally (needs the DB_*
 - `src/main/resources/` — `application.yml`, `templates/` (Thymeleaf), `db/migration/` (Flyway).
 - `src/test/java/ro/p55/gdpr/` — tests; integration tests use Testcontainers (D-006).
 - `Dockerfile`, `render.yaml` — production image and Render Blueprint; `docker-compose.yml` — local DB only.
+- `.github/workflows/ci.yml` — CI: verify, ledger lint, Trivy audit (D-010); `.trivyignore.yaml` — accepted vulnerabilities.
+- `scripts/smoke.sh` — smoke test against a live URL.
 - `ops/keepalive/` — Cloudflare Worker cron that keeps the Render service awake.
 - `docs/DEPLOY.md` — deploy steps and the environment variable names.
 - `docs/agents/` — the knowledge ledger (decisions, patterns, contracts, questions, architecture).
@@ -111,8 +114,9 @@ docker compose up -d db && ./mvnw spring-boot:run  # run locally (needs the DB_*
 - Never commit to `main`; use a branch and a PR (D-004).
 
 ## 5. Release
-Remote: public GitHub repo `Mihai-Sandu-dev/p55-gdpr` (D-003). A merge to `main` deploys automatically.
-Nothing is pushed, tagged, merged or deployed without the user's go.
+Remote: public GitHub repo `Mihai-Sandu-dev/p55-gdpr` (D-003). A merge to `main` deploys automatically once CI passes (D-010).
+After /build: push, PR with base `main`, wait for CI, report; merge only after the user writes "merge" (D-011).
+Nothing else is pushed, tagged, merged or deployed without the user's go.
 
 ## 6. Definition of done
 - The test command passes: `./mvnw -B test` (D-006).

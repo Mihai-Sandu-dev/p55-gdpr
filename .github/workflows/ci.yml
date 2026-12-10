@@ -1,0 +1,56 @@
+# CI (D-010): tests against real Postgres, ledger lint, dependency audit.
+# Render deploys main only when this passes (render.yaml: autoDeployTrigger: checksPass).
+# Actions are pinned to a commit SHA (version in the comment); Trivy is a pinned binary
+# checked against a pinned SHA-256, never trivy-action or setup-trivy (D-010).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  TRIVY_VERSION: 0.76.2
+  TRIVY_SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build and test (Testcontainers Postgres)
+        run: ./mvnw -B verify
+
+      - name: Ledger lint
+        run: python3 docs/agents/tools/ledger-lint.py
+
+      - name: Install Trivy (pinned, checksum verified)
+        run: |
+          set -euo pipefail
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/${archive}"
+          echo "${TRIVY_SHA256}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/trivy"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/trivy" trivy
+          echo "$RUNNER_TEMP/trivy" >> "$GITHUB_PATH"
+
+      - name: Dependency audit report (all severities)
+        run: trivy fs --scanners vuln --no-progress --ignorefile .trivyignore.yaml --exit-code 0 pom.xml
+
+      - name: Dependency audit gate (fails on HIGH or CRITICAL)
+        run: >-
+          trivy fs --scanners vuln --no-progress --skip-db-update
+          --ignorefile .trivyignore.yaml --severity HIGH,CRITICAL --exit-code 1 pom.xml
