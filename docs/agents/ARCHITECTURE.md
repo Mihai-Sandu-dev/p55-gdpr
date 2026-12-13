@@ -6,8 +6,10 @@
 <!-- graffino-agentic:end -->
 
 ## Overview
-Spring Boot 4 web app (Thymeleaf views) on PostgreSQL. Today: the deploy skeleton:
-form login, a `users` table, `/health`. Hosted on Render, database on Neon (D-007).
+Spring Boot 4 web app (Thymeleaf views) on PostgreSQL. Today: the deploy skeleton
+(form login, `/health`) and the database schema for requests, systems, retention rules
+and the audit log (no Java code uses the new tables yet). Hosted on Render, database on
+Neon (D-007).
 
 ## Parts
 | Part | Path | Responsibility | Talks to |
@@ -27,8 +29,98 @@ Browser → Render (HTTPS) → app (`X-Forwarded-*`) → Neon Postgres.
 ## State and storage
 | What | Where | Owner | Notes |
 |---|---|---|---|
-| Users (email, bcrypt hash, role) | `users` table, migration `V1__users.sql` | Security | revisited in the schema plan |
+| Staff users (email, bcrypt hash, role, enabled) | `users`, `V1__users.sql`, `V2__users_roles.sql` | Security | roles OPERATOR / RESPONSIBLE / ADMIN; the requester has no account (D-017) |
+| Connected systems, retention rules | `connected_systems`, `retention_rules`, `V3__systems_and_retention.sql` | — | empty until the interview (D-014) |
+| Requests and their work | `requests`, `request_identifiers`, `identity_verification_steps`, `connector_results`, `V4__requests.sql` | — | personal data (D-005); kept how long: Q-020 |
+| Audit log | `audit_log`, `V5__audit_log.sql` | the database (triggers) | append-only, hash-chained (D-018) |
 | Files that must persist | not decided | — | never the container disk (Render disk is ephemeral); D-008 proposed, Q-008 |
+
+## Database schema
+Flyway migrations in `src/main/resources/db/migration/`, applied at startup. Every foreign
+key is `ON DELETE RESTRICT`. Fixed lists are CHECK constraints; values that wait for the
+interview are left open or carry a `-- Q-` comment (PATTERN-006, candidate).
+
+```mermaid
+erDiagram
+    users ||--o{ requests : "assigned_to"
+    users ||--o{ identity_verification_steps : "performed_by"
+    users ||--o{ audit_log : "actor_user_id"
+    requests ||--|{ request_identifiers : "has"
+    requests ||--o{ identity_verification_steps : "verified by"
+    requests ||--o{ connector_results : "answered by"
+    requests ||--o{ audit_log : "logged in"
+    connected_systems ||--o{ connector_results : "gives"
+    connected_systems ||--o{ retention_rules : "has"
+
+    users {
+        bigint id PK
+        varchar email UK
+        varchar password_hash
+        varchar role "OPERATOR | RESPONSIBLE | ADMIN"
+        boolean enabled
+    }
+    requests {
+        bigint id PK
+        varchar public_number UK "display only"
+        bytea access_token_hash UK "sha256 of the link token"
+        varchar type "ACCESS | RECTIFICATION | ERASURE | PORTABILITY | OBJECTION"
+        varchar status "NEW .. COMPLETED (Q-017)"
+        timestamptz received_at
+        date deadline_on "set by the server (Q-018)"
+        date extended_deadline_on "needs extension_reason"
+        bigint assigned_to FK
+    }
+    request_identifiers {
+        bigint request_id FK
+        varchar kind "EMAIL | PHONE | CLIENT_NUMBER (Q-015)"
+        varchar value
+    }
+    identity_verification_steps {
+        bigint request_id FK
+        varchar method "open (Q-015)"
+        varchar outcome "PENDING | PASSED | FAILED"
+        bigint performed_by FK
+    }
+    connected_systems {
+        bigint id PK
+        varchar code UK
+        varchar connector_kind "OWN_DB | CSV_EXPORT | API | MAILER"
+    }
+    retention_rules {
+        bigint system_id FK
+        varchar data_category
+        varchar action "ERASE | ANONYMIZE | RETAIN"
+        int retain_years
+        text legal_basis
+    }
+    connector_results {
+        bigint request_id FK
+        bigint system_id FK
+        varchar operation "FIND | EXPORT | ERASE"
+        varchar outcome "OK | NO_DATA | FAILED"
+        jsonb summary "counts only"
+    }
+    audit_log {
+        bigint id PK "contiguous, set by trigger"
+        bigint request_id FK
+        varchar actor_kind "STAFF | REQUESTER | SYSTEM"
+        bigint actor_user_id FK
+        varchar action
+        jsonb details "ids, no names or emails"
+        bytea prev_hash
+        bytea hash UK
+    }
+```
+
+**Audit log (D-018).** A `BEFORE INSERT` trigger takes an advisory lock, sets `id`,
+`occurred_at`, `prev_hash` and `hash = sha256(prev_hash || canonical row)`; UPDATE, DELETE and
+TRUNCATE raise "audit_log is append-only". To check the chain, recompute each hash in `id`
+order (as `SchemaTest.everyAuditEntryChainsToThePreviousOne` does). The table owner can still
+disable the triggers: Q-021.
+
+**Waiting for the interview:** documents and packages (Q-008), alerts (Q-012), the erasure
+proof (Q-013), the verification method and more identifiers (Q-015), a refusal status (Q-017),
+the deadline rule (Q-018), role permissions (Q-019), how long requests are kept (Q-020).
 
 ## Configuration
 | Name | Where set | Used by | Notes |

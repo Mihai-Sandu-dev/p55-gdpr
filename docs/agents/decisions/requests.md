@@ -21,3 +21,13 @@
 - **Evidence:** user, chat 2026-12-10; `docs/brief.md`, `docs/REQUIREMENTS.md` (M-01, TW-05, TW-06)
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-10
+
+## D-017 · The requester has no account: staff roles are OPERATOR, RESPONSIBLE, ADMIN; the requester is a link
+- **Status:** approved
+- **Date:** 2026-12-13
+- **Rule:** `users` holds staff only, with `role` limited by a CHECK to `OPERATOR`, `RESPONSIBLE`, `ADMIN`. The fourth role of M-09, the requester ("solicitant (link)"), has no account and no `users` row: it reaches its request through a random link token, of which only the SHA-256 is stored (`requests.access_token_hash`, D-015). What each staff role may do is Q-019.
+- **Why:** the brief names the requester's role as "solicitant (link)" and the public form works without an account (M-01); the user confirmed it at the schema plan.
+- **Rejected:** a `REQUESTER` row in `users` (an account nobody asked for; more personal data to protect, D-005).
+- **Evidence:** user, chat 2026-12-13 (schema plan); `docs/brief.md` (M-09); `V2__users_roles.sql`, `V4__requests.sql`; test `SchemaTest`
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-13

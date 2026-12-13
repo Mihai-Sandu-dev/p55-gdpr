@@ -11,6 +11,7 @@
 - PATTERN-003 · Generated design assets keep their generator in the repo, standard library only · candidate
 - PATTERN-004 · Every mock is reachable from the gallery, with each of its states · candidate
 - PATTERN-005 · A mock drawn before its open questions are answered carries a visible PROVISIONAL banner naming them · candidate
+- PATTERN-006 · A database value that depends on an open question is left open or named with a `-- Q-` comment, never seeded · candidate
 
 ---
 
@@ -39,3 +40,8 @@
 - **Status:** candidate
 - **How:** a screen drawn ahead of the interview gets, under the header, a warning banner "PROVIZORIU – până la interviu." that names every open question it depends on (Q-…). A choice that depends on an open question is drawn as a labelled variant ("variantă (Q-…)"), never as settled. Low fidelity: the main state, plus empty / error where they are obvious. The registry notes say PROVISIONAL; the banner goes when the questions are answered and the full states are drawn. Staff mocks share their header, navigation and role switch (`?role=`) through `mocks/staff.js` and `components.css`.
 - **Example:** `docs/design/mocks/DS-010.html`, `DS-011.html`, `DS-002.html`; `components.css` → Staff shell (user, 2026-12-10)
+
+## PATTERN-006 · A database value that depends on an open question is left open or named with a `-- Q-` comment, never seeded
+- **Status:** candidate
+- **How:** a fixed list the brief names becomes a `CHECK (col in (…))`; a list the interview will settle is either a plain column with no CHECK (when nothing is known) or a CHECK with the values known so far and a `-- Q-xxx` comment above it. A value the server computes under an open rule (a deadline) has no DB default. Data that comes from the interview (systems, retention rules, D-014) is never seeded with invented rows; it arrives later as its own migration. A new value is one small migration.
+- **Example:** `src/main/resources/db/migration/V4__requests.sql` (`status` → Q-017, `method` without a CHECK → Q-015, `deadline_on` → Q-018); `V3__systems_and_retention.sql` (empty tables, D-014)

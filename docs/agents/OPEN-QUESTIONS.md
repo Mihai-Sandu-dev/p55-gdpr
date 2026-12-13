@@ -28,6 +28,8 @@
 - Q-017 · What happens to a request when identity cannot be verified or the request is unfounded?
 - Q-018 · Which deadline rule applies while the requester's identity is not verified?
 - Q-019 · Which pages and actions does each staff role (operator, responsible, admin) have?
+- Q-020 · How long are closed requests, their identifiers and their audit log kept?
+- Q-021 · Should the app connect to Neon with a role that cannot alter tables or disable triggers?
 
 ---
 
@@ -119,13 +121,13 @@
 
 ## Q-012 · Where do the deadline alerts at 20 / 25 / 29 days appear: in the app, by email, or both?
 - **Status:** open
-- **Blocks:** the alert part of DS-010 RequestRegister and DS-011 RequestDetail; any alert screen or email
+- **Blocks:** an alerts table in the schema; the alert part of DS-010 RequestRegister and DS-011 RequestDetail; any alert screen or email
 - **Who answers:** the project owner
 - **Context:** M-06 asks for alerts at 20 / 25 / 29 days but does not say the channel. Listed on 2026-12-10 with the screen list; no alert screen is listed until this is answered.
 
 ## Q-013 · Does the requester get the erasure proof as a page, an email, or both?
 - **Status:** open
-- **Blocks:** DS-009 ErasureProof
+- **Blocks:** DS-009 ErasureProof; an erasure proof table in the schema
 - **Who answers:** the project owner
 - **Context:** M-05 says the proof is "sent to the requester" (what was erased, anonymized, kept and why).
 
@@ -139,7 +141,7 @@
 
 ## Q-015 · Which identifiers does the organization keep, and which identity verification method does the portal use?
 - **Status:** open
-- **Blocks:** DS-006 RequesterIdentityCheck; M-02; whether email stays the only required identifier on the public form (D-015)
+- **Blocks:** a CHECK on `identity_verification_steps.method` and more `request_identifiers.kind` values; DS-006 RequesterIdentityCheck; M-02; whether email stays the only required identifier on the public form (D-015)
 - **Who answers:** the project owner, at the interview (the method is one of the brief's variables)
 - **Context:** email is required on the public form provisionally (D-015). The method (confirmation through the email / phone on record, verification questions, a document) depends on what the organization keeps. Asked together with Q-012 (alert channel) and Q-013 (erasure proof) at the interview.
 
@@ -151,13 +153,13 @@
 
 ## Q-017 · What happens to a request when identity cannot be verified or the request is unfounded?
 - **Status:** open
-- **Blocks:** a refusal status and screen, the requester's notice, its deadline; DS-010 / DS-011 states
+- **Blocks:** a refusal value in the `requests.status` CHECK; a refusal status and screen, the requester's notice, its deadline; DS-010 / DS-011 states
 - **Who answers:** the project owner, at the interview
 - **Context:** the brief describes verification (M-02) but not the outcome when it fails, nor requests that are manifestly unfounded or excessive. No refusal page is drawn until this is answered (user, 2026-12-10).
 
 ## Q-018 · Which deadline rule applies while the requester's identity is not verified?
 - **Status:** open
-- **Blocks:** the deadline computation (M-06, T-06) and the deadline badge in DS-010 / DS-011
+- **Blocks:** how the server fills `requests.deadline_on`; the deadline computation (M-06, T-06) and the deadline badge in DS-010 / DS-011
 - **Who answers:** the project owner, at the interview
 - **Context:** M-06 says "30 de zile calendaristice de la primire (cu regulă pentru identitate neverificată)" without stating the rule (e.g. the clock starts only after verification, or keeps running). The stage-A mocks count from receipt.
 
@@ -166,3 +168,15 @@
 - **Blocks:** the role navigation in DS-002, the actions in DS-011, DS-020 Forbidden
 - **Who answers:** the project owner, at the interview
 - **Context:** M-09 names the roles and gives approval to the responsible, nothing more. The stage-A mocks show, provisionally: operator → requests, audit log, statistics; responsible → also the compliance report; admin → also systems and users.
+
+## Q-020 · How long are closed requests, their identifiers and their audit log kept?
+- **Status:** open
+- **Blocks:** any deletion or anonymization of `requests`, `request_identifiers` and the steps of a closed request; what the append-only `audit_log` may reference
+- **Who answers:** the project owner, at the interview
+- **Context:** raised by the schema plan (2026-12-13). The audit log is append-only (D-018) and every table that points to a request is `ON DELETE RESTRICT`, so today nothing about a request can be removed. The request record itself is personal data; how long it must be kept as proof of compliance is not in the brief.
+
+## Q-021 · Should the app connect to Neon with a role that cannot alter tables or disable triggers?
+- **Status:** open
+- **Blocks:** a full guarantee for the append-only audit log (D-018); a change to the DB_* variables and `docs/DEPLOY.md`
+- **Who answers:** the project owner (to discuss the week of 2026-12-14)
+- **Context:** raised by the schema plan (2026-12-13). The app's Neon user owns the tables, so it could run `ALTER TABLE audit_log DISABLE TRIGGER`. An option: Flyway runs as the owner and the app as a role with only SELECT / INSERT (and UPDATE where needed); Render's free plan has no pre-deploy step, so the two would need two connections.
