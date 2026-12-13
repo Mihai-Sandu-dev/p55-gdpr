@@ -127,6 +127,7 @@
 
 ## Q-013 · Does the requester get the erasure proof as a page, an email, or both?
 - **Status:** open
+- **Confirmed:** 2026-12-13
 - **Blocks:** DS-009 ErasureProof; an erasure proof table in the schema
 - **Who answers:** the project owner
 - **Context:** M-05 says the proof is "sent to the requester" (what was erased, anonymized, kept and why).
@@ -141,6 +142,7 @@
 
 ## Q-015 · Which identifiers does the organization keep, and which identity verification method does the portal use?
 - **Status:** open
+- **Confirmed:** 2026-12-13
 - **Blocks:** a CHECK on `identity_verification_steps.method` and more `request_identifiers.kind` values; DS-006 RequesterIdentityCheck; M-02; whether email stays the only required identifier on the public form (D-015)
 - **Who answers:** the project owner, at the interview (the method is one of the brief's variables)
 - **Context:** email is required on the public form provisionally (D-015). The method (confirmation through the email / phone on record, verification questions, a document) depends on what the organization keeps. Asked together with Q-012 (alert channel) and Q-013 (erasure proof) at the interview.
@@ -171,6 +173,7 @@
 
 ## Q-020 · How long are closed requests, their identifiers and their audit log kept?
 - **Status:** open
+- **Confirmed:** 2026-12-13
 - **Blocks:** any deletion or anonymization of `requests`, `request_identifiers` and the steps of a closed request; what the append-only `audit_log` may reference
 - **Who answers:** the project owner, at the interview
 - **Context:** raised by the schema plan (2026-12-13). The audit log is append-only (D-018) and every table that points to a request is `ON DELETE RESTRICT`, so today nothing about a request can be removed. The request record itself is personal data; how long it must be kept as proof of compliance is not in the brief.

@@ -10,7 +10,7 @@
 - **Rejected:** none recorded.
 - **Evidence:** user, chat 2026-12-09; `docs/brief.md`
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-10
+- **Confirmed:** 2026-12-13
 
 ## D-009 · The first admin comes from ADMIN_EMAIL + ADMIN_PASSWORD, hashed by the app
 - **Status:** approved

@@ -43,5 +43,6 @@
 
 ## PATTERN-006 · A database value that depends on an open question is left open or named with a `-- Q-` comment, never seeded
 - **Status:** candidate
+- **Confirmed:** 2026-12-13
 - **How:** a fixed list the brief names becomes a `CHECK (col in (…))`; a list the interview will settle is either a plain column with no CHECK (when nothing is known) or a CHECK with the values known so far and a `-- Q-xxx` comment above it. A value the server computes under an open rule (a deadline) has no DB default. Data that comes from the interview (systems, retention rules, D-014) is never seeded with invented rows; it arrives later as its own migration. A new value is one small migration.
 - **Example:** `src/main/resources/db/migration/V4__requests.sql` (`status` → Q-017, `method` without a CHECK → Q-015, `deadline_on` → Q-018); `V3__systems_and_retention.sql` (empty tables, D-014)

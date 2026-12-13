@@ -19,7 +19,7 @@
 - **Rejected:** none recorded.
 - **Evidence:** user, chat 2026-12-09; initial commit cdf27ae was the only direct commit
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-10
+- **Confirmed:** 2026-12-13
 
 ## D-006 · Build and test with the Maven wrapper (Java 21)
 - **Status:** approved
@@ -29,7 +29,7 @@
 - **Rejected:** Gradle (works too; no reason today to prefer it); an H2 in-memory database for tests (differs from PostgreSQL).
 - **Evidence:** proposal for Q-003, approved by the user in chat 2026-12-09 (no code yet)
 - **Source:** user · confidence medium
-- **Confirmed:** 2026-12-10
+- **Confirmed:** 2026-12-13
 
 ## D-010 · CI gates the deploy: verify, ledger lint, Trivy audit on HIGH/CRITICAL
 - **Status:** approved

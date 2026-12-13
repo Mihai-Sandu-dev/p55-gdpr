@@ -10,7 +10,7 @@
 - **Rejected:** a RetentionRules admin screen (not asked for by the brief).
 - **Evidence:** user, chat 2026-12-10; `docs/brief.md` (TW-07)
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-10
+- **Confirmed:** 2026-12-13
 
 ## D-015 · The public request form: one type, email required, validated on the server, rate-limited, unguessable links
 - **Status:** approved
