@@ -10,7 +10,7 @@
 - **Rejected:** AWS Lightsail and Azure for Students (accounts could not be activated); Render `preDeployCommand` for migrations (paid plans only).
 - **Evidence:** user, chat 2026-12-09 (deploy skeleton plan)
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-09
+- **Confirmed:** 2026-12-13
 
 ## D-008 · Persistent files go to object storage, never to the container disk
 - **Status:** proposed

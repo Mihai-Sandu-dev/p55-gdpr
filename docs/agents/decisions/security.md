@@ -21,3 +21,13 @@
 - **Evidence:** user, chat 2026-12-09; `RequiredSecrets.Admin`, `AdminBootstrap`; tests `RequiredSecretsTest`, `AdminBootstrapTest`, `AdminPasswordNotLoggedTest`, `SecretValuesNotLoggedTest`
 - **Source:** user · confidence high
 - **Confirmed:** 2026-12-09
+
+## D-018 · The audit log is append-only and hash-chained in the database, not in the app
+- **Status:** approved
+- **Date:** 2026-12-13
+- **Rule:** `audit_log` (M-07) is protected by PostgreSQL triggers: a `BEFORE INSERT` trigger takes an advisory lock, sets a contiguous `id`, `occurred_at = now()`, `prev_hash` (the previous entry's hash; 32 zero bytes for the first) and `hash = sha256(prev_hash || canonical row)`, overriding any value the app sends; `BEFORE UPDATE OR DELETE` and `BEFORE TRUNCATE` triggers raise "audit_log is append-only". The canonical row is `id|request_id|occurred_at (UTC, microseconds)|actor_kind|actor_user_id|action|details`, with an empty string for a null (`V5__audit_log.sql`). `details` holds ids and facts, never names or emails. Foreign keys to the log are `ON DELETE RESTRICT`.
+- **Why:** a hash computed in Java is bypassed by any plain INSERT, and two parallel transactions would fork the chain; PostgreSQL's built-in `sha256()` needs no extension. Confirmed by the user at the schema plan.
+- **Rejected:** the hash computed by the app; an identity `id` (ids taken before the lock could chain out of order).
+- **Evidence:** user, chat 2026-12-13 (schema plan); `V5__audit_log.sql`; tests `SchemaTest.theAuditLogRefusesUpdateDeleteAndTruncate`, `SchemaTest.everyAuditEntryChainsToThePreviousOne`. Limit: the table owner can still disable triggers (Q-021).
+- **Source:** user · confidence high
+- **Confirmed:** 2026-12-13

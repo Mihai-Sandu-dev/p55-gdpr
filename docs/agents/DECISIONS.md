@@ -27,8 +27,10 @@
 ### [Requests](decisions/requests.md)
 - D-014 · Retention rules are data only, with no screen to edit them
 - D-015 · The public request form: one type, email required, validated on the server, rate-limited, unguessable links
+- D-017 · The requester has no account: staff roles are OPERATOR, RESPONSIBLE, ADMIN; the requester is a link
 
 ### [Security](decisions/security.md)
 - D-005 · Personal data: security is priority 1
 - D-009 · The first admin comes from ADMIN_EMAIL + ADMIN_PASSWORD, hashed by the app
+- D-018 · The audit log is append-only and hash-chained in the database, not in the app
 
