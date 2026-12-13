@@ -12,6 +12,7 @@
 - PATTERN-004 · Every mock is reachable from the gallery, with each of its states · candidate
 - PATTERN-005 · A mock drawn before its open questions are answered carries a visible PROVISIONAL banner naming them · candidate
 - PATTERN-006 · A database value that depends on an open question is left open or named with a `-- Q-` comment, never seeded · candidate
+- PATTERN-007 · Values invented before the interview live only in test fixtures, marked TEST DATA in their own `source` · candidate
 
 ---
 
@@ -46,3 +47,8 @@
 - **Confirmed:** 2026-12-13
 - **How:** a fixed list the brief names becomes a `CHECK (col in (…))`; a list the interview will settle is either a plain column with no CHECK (when nothing is known) or a CHECK with the values known so far and a `-- Q-xxx` comment above it. A value the server computes under an open rule (a deadline) has no DB default. Data that comes from the interview (systems, retention rules, D-014) is never seeded with invented rows; it arrives later as its own migration. A new value is one small migration.
 - **Example:** `src/main/resources/db/migration/V4__requests.sql` (`status` → Q-017, `method` without a CHECK → Q-015, `deadline_on` → Q-018); `V3__systems_and_retention.sql` (empty tables, D-014)
+
+## PATTERN-007 · Values invented before the interview live only in test fixtures, marked TEST DATA in their own `source`
+- **Status:** candidate
+- **How:** logic that runs on interview data (retention rules, D-014) is tested on invented values kept in a test fixture class, never in a migration or in `src/main`. The class header says "TEST DATA, invented until the interview" with the Q- entries that will replace it; every row carries it in its own data too (`source`, and `legalBasis` starting with "TEST DATA"), so a copied row stays marked. A value that the brief itself names (invoices 10 years, TW-01) says so and that it still needs the interview. A test asserts the marking.
+- **Example:** `src/test/java/ro/p55/gdpr/erasure/ErasureFixtures.java`; test `ErasurePlannerTest.fixtureRulesAreMarkedAsTestData`

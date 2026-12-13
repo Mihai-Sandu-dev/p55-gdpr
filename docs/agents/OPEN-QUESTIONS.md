@@ -30,6 +30,8 @@
 - Q-019 · Which pages and actions does each staff role (operator, responsible, admin) have?
 - Q-020 · How long are closed requests, their identifiers and their audit log kept?
 - Q-021 · Should the app connect to Neon with a role that cannot alter tables or disable triggers?
+- Q-022 · From which date does a retention period count, and is its last day still kept?
+- Q-023 · How do you recognize a running contract ("contract în derulare") in the data?
 
 ---
 
@@ -183,3 +185,15 @@
 - **Blocks:** a full guarantee for the append-only audit log (D-018); a change to the DB_* variables and `docs/DEPLOY.md`
 - **Who answers:** the project owner (to discuss the week of 2026-12-14)
 - **Context:** raised by the schema plan (2026-12-13). The app's Neon user owns the tables, so it could run `ALTER TABLE audit_log DISABLE TRIGGER`. An option: Flyway runs as the owner and the app as a role with only SELECT / INSERT (and UPDATE where needed); Render's free plan has no pre-deploy step, so the two would need two connections.
+
+## Q-022 · From which date does a retention period count, and is its last day still kept?
+- **Status:** open
+- **Blocks:** the "kept until" date in `ErasurePlanner` (RETAIN with `retain_years`); the boundary tests `ErasurePlannerTest.retentionBoundary*`; the real `retention_rules` values (D-014)
+- **Who answers:** the project owner, at the interview
+- **Context:** raised by the erasure planner plan (2026-12-13). The anchor could be the record's date (invoice issue date), the end of the financial year, or the end of the contract. Provisionally (user, 2026-12-13): counted from the record's `recordedOn`, and the last day is still KEEP; DELETE starts the day after. The 10 years for invoices comes from the brief's twist (TW-01) and is in the fixtures as test data until confirmed.
+
+## Q-023 · How do you recognize a running contract ("contract în derulare") in the data?
+- **Status:** open
+- **Blocks:** evaluating a RETAIN rule's `condition`; today such a record is always KEEP with the condition named for the responsible
+- **Who answers:** the project owner, at the interview ("cum recunoașteți un contract în derulare în date?")
+- **Context:** raised by the erasure planner plan (2026-12-13). A pure function cannot evaluate a free-text condition. Candidate after the interview (user, 2026-12-13): the connector reports whether the condition holds, and the record goes as expired when it does not.
