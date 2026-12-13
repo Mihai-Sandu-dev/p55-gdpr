@@ -20,6 +20,7 @@ Neon (D-007).
 | Security | `src/main/java/ro/p55/gdpr/security/SecurityConfig.java` | form login (`/login`), bcrypt, users from the `users` table; `/health/**` public | `users` |
 | Admin bootstrap | `src/main/java/ro/p55/gdpr/security/AdminBootstrap.java` | creates the first admin from ADMIN_EMAIL + ADMIN_PASSWORD (bcrypt, login encoder) when `users` is empty | `users` |
 | Web | `src/main/java/ro/p55/gdpr/web/HomeController.java`, `templates/` | login page, home page | — |
+| Erasure planner | `src/main/java/ro/p55/gdpr/erasure/` | pure function: retention rules + records found for one requester → per system DELETE / ANONYMIZE / KEEP with reason; shared records are anonymized only for the requester; no DB, no I/O yet | — |
 | Health | Actuator, `application.yml` | `/health` (with DB), `/health/liveness` (no DB); nothing else exposed | PostgreSQL |
 | Keep-alive | `ops/keepalive/` | Cloudflare Worker cron, every 10 min, GET `/health/liveness` | the Render service |
 

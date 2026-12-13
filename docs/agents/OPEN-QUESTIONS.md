@@ -30,6 +30,8 @@
 - Q-019 · Which pages and actions does each staff role (operator, responsible, admin) have?
 - Q-020 · How long are closed requests, their identifiers and their audit log kept?
 - Q-021 · Should the app connect to Neon with a role that cannot alter tables or disable triggers?
+- Q-022 · From which date does a retention period count, and is its last day still kept?
+- Q-023 · How do you recognize a running contract ("contract în derulare") in the data?
 
 ---
 
@@ -127,6 +129,7 @@
 
 ## Q-013 · Does the requester get the erasure proof as a page, an email, or both?
 - **Status:** open
+- **Confirmed:** 2026-12-13
 - **Blocks:** DS-009 ErasureProof; an erasure proof table in the schema
 - **Who answers:** the project owner
 - **Context:** M-05 says the proof is "sent to the requester" (what was erased, anonymized, kept and why).
@@ -141,6 +144,7 @@
 
 ## Q-015 · Which identifiers does the organization keep, and which identity verification method does the portal use?
 - **Status:** open
+- **Confirmed:** 2026-12-13
 - **Blocks:** a CHECK on `identity_verification_steps.method` and more `request_identifiers.kind` values; DS-006 RequesterIdentityCheck; M-02; whether email stays the only required identifier on the public form (D-015)
 - **Who answers:** the project owner, at the interview (the method is one of the brief's variables)
 - **Context:** email is required on the public form provisionally (D-015). The method (confirmation through the email / phone on record, verification questions, a document) depends on what the organization keeps. Asked together with Q-012 (alert channel) and Q-013 (erasure proof) at the interview.
@@ -171,6 +175,7 @@
 
 ## Q-020 · How long are closed requests, their identifiers and their audit log kept?
 - **Status:** open
+- **Confirmed:** 2026-12-13
 - **Blocks:** any deletion or anonymization of `requests`, `request_identifiers` and the steps of a closed request; what the append-only `audit_log` may reference
 - **Who answers:** the project owner, at the interview
 - **Context:** raised by the schema plan (2026-12-13). The audit log is append-only (D-018) and every table that points to a request is `ON DELETE RESTRICT`, so today nothing about a request can be removed. The request record itself is personal data; how long it must be kept as proof of compliance is not in the brief.
@@ -180,3 +185,15 @@
 - **Blocks:** a full guarantee for the append-only audit log (D-018); a change to the DB_* variables and `docs/DEPLOY.md`
 - **Who answers:** the project owner (to discuss the week of 2026-12-14)
 - **Context:** raised by the schema plan (2026-12-13). The app's Neon user owns the tables, so it could run `ALTER TABLE audit_log DISABLE TRIGGER`. An option: Flyway runs as the owner and the app as a role with only SELECT / INSERT (and UPDATE where needed); Render's free plan has no pre-deploy step, so the two would need two connections.
+
+## Q-022 · From which date does a retention period count, and is its last day still kept?
+- **Status:** open
+- **Blocks:** the "kept until" date in `ErasurePlanner` (RETAIN with `retain_years`); the boundary tests `ErasurePlannerTest.retentionBoundary*`; the real `retention_rules` values (D-014)
+- **Who answers:** the project owner, at the interview
+- **Context:** raised by the erasure planner plan (2026-12-13). The anchor could be the record's date (invoice issue date), the end of the financial year, or the end of the contract. Provisionally (user, 2026-12-13): counted from the record's `recordedOn`, and the last day is still KEEP; DELETE starts the day after. The 10 years for invoices comes from the brief's twist (TW-01) and is in the fixtures as test data until confirmed.
+
+## Q-023 · How do you recognize a running contract ("contract în derulare") in the data?
+- **Status:** open
+- **Blocks:** evaluating a RETAIN rule's `condition`; today such a record is always KEEP with the condition named for the responsible
+- **Who answers:** the project owner, at the interview ("cum recunoașteți un contract în derulare în date?")
+- **Context:** raised by the erasure planner plan (2026-12-13). A pure function cannot evaluate a free-text condition. Candidate after the interview (user, 2026-12-13): the connector reports whether the condition holds, and the record goes as expired when it does not.
