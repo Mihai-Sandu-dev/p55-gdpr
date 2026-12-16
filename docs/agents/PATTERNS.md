@@ -13,6 +13,7 @@
 - PATTERN-005 · A mock drawn before its open questions are answered carries a visible PROVISIONAL banner naming them · candidate
 - PATTERN-006 · A database value that depends on an open question is left open or named with a `-- Q-` comment, never seeded · candidate
 - PATTERN-007 · Values invented before the interview live only in test fixtures, marked TEST DATA in their own `source` · candidate
+- PATTERN-008 · Authorization is tested by a role × route matrix written in the test, never read from the config · candidate
 
 ---
 
@@ -55,3 +56,8 @@
 - **Status:** candidate
 - **How:** logic that runs on interview data (retention rules, D-014) is tested on invented values kept in a test fixture class, never in a migration or in `src/main`. The class header says "TEST DATA, invented until the interview" with the Q- entries that will replace it; every row carries it in its own data too (`source`, and `legalBasis` starting with "TEST DATA"), so a copied row stays marked. A value that the brief itself names (invoices 10 years, TW-01) says so and that it still needs the interview. A test asserts the marking.
 - **Example:** `src/test/java/ro/p55/gdpr/erasure/ErasureFixtures.java`; test `ErasurePlannerTest.fixtureRulesAreMarkedAsTestData`
+
+## PATTERN-008 · Authorization is tested by a role × route matrix written in the test, never read from the config
+- **Status:** candidate
+- **How:** one parameterized test lists every route (method + path) with the set of roles allowed, written out in the test itself so it checks `SecurityConfig` instead of repeating it. Every route runs as anonymous and as each role, with `Accept: text/html` and `application/json`: allowed → neither 401/403 nor a redirect (404 is fine for an area with no controller yet); anonymous → redirect to `/login` for HTML, 401 otherwise; any other role → 403. A route not listed in the config is in the matrix with no role allowed. A new page or role is one new row.
+- **Example:** `src/test/java/ro/p55/gdpr/RoleMatrixTest.java` (D-019)
