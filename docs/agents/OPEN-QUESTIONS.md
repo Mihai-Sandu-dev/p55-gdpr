@@ -32,6 +32,7 @@
 - Q-021 · Should the app connect to Neon with a role that cannot alter tables or disable triggers?
 - Q-022 · From which date does a retention period count, and is its last day still kept?
 - Q-023 · How do you recognize a running contract ("contract în derulare") in the data?
+- Q-024 · Does every request on live carry a True-Client-IP that the client cannot forge?
 
 ---
 
@@ -109,14 +110,14 @@
 
 ## Q-010 · Is there a design board, and where?
 - **Status:** open
-- **Confirmed:** 2026-12-10
+- **Confirmed:** 2026-12-16
 - **Blocks:** publishing mocks for confirmation (`docs/design/DESIGN.md` → Publishing to the board)
 - **Who answers:** the project owner
 - **Context:** split from Q-006 on 2026-12-10, when the tokens were approved.
 
 ## Q-011 · Which Playwright command takes the screenshots on this machine?
 - **Status:** open
-- **Confirmed:** 2026-12-10
+- **Confirmed:** 2026-12-16
 - **Blocks:** the screenshot command in AGENTS.md section 2 (D-002)
 - **Who answers:** the project owner
 - **Context:** in WSL there is no Node (`npx` is the Windows one), no `pip` and no `python3-venv`; installing a tool runner (uv) was blocked by the permission check on 2026-12-10. Playwright's browsers are in `~/.cache/ms-playwright` (chromium_headless_shell-1248). The DS-001 / DS-002 screenshots of 2026-12-10 were taken with that browser directly: `chrome-headless-shell --no-sandbox --hide-scrollbars --allow-file-access-from-files --window-size=<w>,<h> --screenshot=<file> "file://…/mocks/<DS-id>.html?theme=<light|dark>&state=<state>"`. Options: install Node in WSL (then `npx playwright screenshot`), or `python3-venv` / `pip` (then the Python Playwright), or keep the headless shell as the command.
@@ -154,6 +155,7 @@
 - **Blocks:** the redirect after login; whether a staff home / dashboard screen is listed
 - **Who answers:** the project owner, at the interview
 - **Context:** the brief asks for a register and statistics (M-08), not a dashboard. Provisionally (user, 2026-12-10) staff land on DS-010 RequestRegister, and the responsible finds what awaits approval through its status filter.
+- **Confirmed:** 2026-12-16
 
 ## Q-017 · What happens to a request when identity cannot be verified or the request is unfounded?
 - **Status:** open
@@ -172,6 +174,7 @@
 - **Blocks:** the role navigation in DS-002, the actions in DS-011, DS-020 Forbidden
 - **Who answers:** the project owner, at the interview
 - **Context:** M-09 names the roles and gives approval to the responsible, nothing more. The stage-A mocks show, provisionally: operator → requests, audit log, statistics; responsible → also the compliance report; admin → also systems and users.
+- **Confirmed:** 2026-12-16
 
 ## Q-020 · How long are closed requests, their identifiers and their audit log kept?
 - **Status:** open
@@ -185,6 +188,7 @@
 - **Blocks:** a full guarantee for the append-only audit log (D-018); a change to the DB_* variables and `docs/DEPLOY.md`
 - **Who answers:** the project owner (to discuss the week of 2026-12-14)
 - **Context:** raised by the schema plan (2026-12-13). The app's Neon user owns the tables, so it could run `ALTER TABLE audit_log DISABLE TRIGGER`. An option: Flyway runs as the owner and the app as a role with only SELECT / INSERT (and UPDATE where needed); Render's free plan has no pre-deploy step, so the two would need two connections.
+- **Confirmed:** 2026-12-16
 
 ## Q-022 · From which date does a retention period count, and is its last day still kept?
 - **Status:** open
@@ -197,3 +201,9 @@
 - **Blocks:** evaluating a RETAIN rule's `condition`; today such a record is always KEEP with the condition named for the responsible
 - **Who answers:** the project owner, at the interview ("cum recunoașteți un contract în derulare în date?")
 - **Context:** raised by the erasure planner plan (2026-12-13). A pure function cannot evaluate a free-text condition. Candidate after the interview (user, 2026-12-13): the connector reports whether the condition holds, and the record goes as expired when it does not.
+
+## Q-024 · Does every request on live carry a True-Client-IP that the client cannot forge?
+- **Status:** open
+- **Blocks:** the per-address login limits on live (D-020); without the header, production applies only the email limit
+- **Who answers:** a manual check on live after the deploy of the roles and security PR
+- **Context:** raised in the build of D-020 (2026-12-16). Render appends to the `X-Forwarded-For` the client sent, so its first value is forgeable; community posts (not Render's docs) say Render sits behind Cloudflare and sets `True-Client-IP`. Check (user, 2026-12-16): six failed logins for one email, each with a different forged `X-Forwarded-For` (and a forged `True-Client-IP`), must end on `/login?locked`; and the log must not show the "Login without a True-Client-IP header" warning for normal logins.

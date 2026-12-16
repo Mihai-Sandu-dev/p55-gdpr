@@ -39,7 +39,7 @@
 - **Rejected:** osv-scanner (no severity filter, false green on `pom.xml`); OWASP dependency-check (needs an NVD API key as a GitHub secret, slow); failing on every severity (the user chose HIGH/CRITICAL).
 - **Evidence:** user, chat 2026-12-10; `.github/workflows/ci.yml`, `.trivyignore.yaml`, `render.yaml`; local runs 2026-12-10: repo `pom.xml` passes, log4j-core 2.14.1 fails (2 CRITICAL, 1 HIGH), MEDIUM-only passes, an expired ignore fails again
 - **Source:** user · confidence high
-- **Confirmed:** 2026-12-13
+- **Confirmed:** 2026-12-16
 
 ### Accepted vulnerabilities (`.trivyignore.yaml`)
 None.

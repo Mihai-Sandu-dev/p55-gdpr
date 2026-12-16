@@ -45,8 +45,8 @@ Neon îți dă un connection string de forma `postgresql://user:parola@host/baza
 Alege pentru proiectul Neon o regiune din UE, aproape de Frankfurt (regiunea serviciului Render).
 
 ### Parola de admin (ADMIN_PASSWORD)
-Rate limit-ul la login vine abia pe 12 dec, așa că parola de admin trebuie să fie
-**lungă și generată aleator**, nu aleasă de mână:
+Login-ul are rate limit (D-020: 5 eșecuri pe email + IP, 20 pe IP, blocare 15 minute),
+dar parola de admin trebuie să fie tot **lungă și generată aleator**, nu aleasă de mână:
 ```bash
 openssl rand -base64 32   # 44 de caractere; o pui în managerul de parole și în ADMIN_PASSWORD
 ```

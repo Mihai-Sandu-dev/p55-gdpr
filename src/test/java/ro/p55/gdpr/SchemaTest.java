@@ -3,18 +3,26 @@ package ro.p55.gdpr;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.flywaydb.core.Flyway;
+import org.flywaydb.core.api.MigrationState;
+import org.flywaydb.core.api.MigrationVersion;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -35,9 +43,22 @@ class SchemaTest {
 	Flyway flyway;
 
 	@Test
-	void allMigrationsAreApplied() {
+	void allMigrationsAreApplied() throws IOException {
+		// Was a fixed version ("5"); changed once, with the user's OK (2026-12-16), so a new
+		// migration does not need a test edit: the newest file in db/migration must be applied.
 		assertThat(flyway.info().pending()).isEmpty();
-		assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("5");
+		assertThat(flyway.info().all()).noneMatch(migration -> migration.getState() == MigrationState.FAILED);
+		assertThat(flyway.info().current().getVersion()).isEqualTo(newestMigrationFile());
+	}
+
+	private static MigrationVersion newestMigrationFile() throws IOException {
+		Pattern name = Pattern.compile("V([0-9._]+)__.+\\.sql");
+		return Arrays.stream(new PathMatchingResourcePatternResolver().getResources("classpath:db/migration/V*__*.sql"))
+			.map(resource -> name.matcher(resource.getFilename()))
+			.filter(Matcher::matches)
+			.map(matcher -> MigrationVersion.fromVersion(matcher.group(1)))
+			.max(Comparator.naturalOrder())
+			.orElseThrow();
 	}
 
 	@Test

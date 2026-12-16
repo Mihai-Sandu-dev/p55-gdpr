@@ -17,7 +17,8 @@ Neon (D-007).
 | Required secrets | `src/main/java/ro/p55/gdpr/config/RequiredSecrets.java` | binds and checks DB_* and ADMIN_*; a missing or invalid one stops startup, named without its value | environment |
 | Production check | `src/main/java/ro/p55/gdpr/config/ProductionProfileCheck.java` | on Render (`RENDER=true`) refuses to start without the `prod` profile | environment |
 | DataSource | `src/main/java/ro/p55/gdpr/config/DataSourceConfig.java` | Hikari pool built from the validated DB_* values | PostgreSQL |
-| Security | `src/main/java/ro/p55/gdpr/security/SecurityConfig.java` | form login (`/login`), bcrypt, users from the `users` table; `/health/**` public | `users` |
+| Security | `src/main/java/ro/p55/gdpr/security/SecurityConfig.java` | form login (`/login`), bcrypt, users from the `users` table; roles per path, deny by default (D-019); 302 to login for browsers, 401 otherwise; security headers, CORS closed (D-021) | `users` |
+| Login rate limit | `src/main/java/ro/p55/gdpr/security/LoginRateLimit.java`, `ClientAddress.java` | failures per email + address and per address, hashed, locked 15 min (D-020); the address is True-Client-IP (Q-024) | `rate_limits` |
 | Admin bootstrap | `src/main/java/ro/p55/gdpr/security/AdminBootstrap.java` | creates the first admin from ADMIN_EMAIL + ADMIN_PASSWORD (bcrypt, login encoder) when `users` is empty | `users` |
 | Web | `src/main/java/ro/p55/gdpr/web/HomeController.java`, `templates/` | login page, home page | — |
 | Erasure planner | `src/main/java/ro/p55/gdpr/erasure/` | pure function: retention rules + records found for one requester → per system DELETE / ANONYMIZE / KEEP with reason; shared records are anonymized only for the requester; no DB, no I/O yet | — |
@@ -30,6 +31,7 @@ Browser → Render (HTTPS) → app (`X-Forwarded-*`) → Neon Postgres.
 ## State and storage
 | What | Where | Owner | Notes |
 |---|---|---|---|
+| Login failure counters (SHA-256 keys only) | `rate_limits`, `V6__rate_limits.sql` | Login rate limit | rows deleted once their window and lock are over (D-020) |
 | Staff users (email, bcrypt hash, role, enabled) | `users`, `V1__users.sql`, `V2__users_roles.sql` | Security | roles OPERATOR / RESPONSIBLE / ADMIN; the requester has no account (D-017) |
 | Connected systems, retention rules | `connected_systems`, `retention_rules`, `V3__systems_and_retention.sql` | — | empty until the interview (D-014) |
 | Requests and their work | `requests`, `request_identifiers`, `identity_verification_steps`, `connector_results`, `V4__requests.sql` | — | personal data (D-005); kept how long: Q-020 |
