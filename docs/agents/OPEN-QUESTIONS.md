@@ -32,6 +32,7 @@
 - Q-021 · Should the app connect to Neon with a role that cannot alter tables or disable triggers?
 - Q-022 · From which date does a retention period count, and is its last day still kept?
 - Q-023 · How do you recognize a running contract ("contract în derulare") in the data?
+- Q-024 · Does every request on live carry a True-Client-IP that the client cannot forge?
 
 ---
 
@@ -200,3 +201,9 @@
 - **Blocks:** evaluating a RETAIN rule's `condition`; today such a record is always KEEP with the condition named for the responsible
 - **Who answers:** the project owner, at the interview ("cum recunoașteți un contract în derulare în date?")
 - **Context:** raised by the erasure planner plan (2026-12-13). A pure function cannot evaluate a free-text condition. Candidate after the interview (user, 2026-12-13): the connector reports whether the condition holds, and the record goes as expired when it does not.
+
+## Q-024 · Does every request on live carry a True-Client-IP that the client cannot forge?
+- **Status:** open
+- **Blocks:** the per-address login limits on live (D-020); without the header, production applies only the email limit
+- **Who answers:** a manual check on live after the deploy of the roles and security PR
+- **Context:** raised in the build of D-020 (2026-12-16). Render appends to the `X-Forwarded-For` the client sent, so its first value is forgeable; community posts (not Render's docs) say Render sits behind Cloudflare and sets `True-Client-IP`. Check (user, 2026-12-16): six failed logins for one email, each with a different forged `X-Forwarded-For` (and a forged `True-Client-IP`), must end on `/login?locked`; and the log must not show the "Login without a True-Client-IP header" warning for normal logins.

@@ -44,10 +44,10 @@
 ## D-020 · The login rate limit is kept in the app's database, per email + IP and per IP
 - **Status:** approved
 - **Date:** 2026-12-16
-- **Rule:** failed logins are counted in the app's database (no external service). Key 1: SHA-256 of the normalized email + IP; 5 failures in 15 minutes lock it for 15 minutes. Key 2: SHA-256 of the IP; 20 failures in 15 minutes lock it for 15 minutes. An email is never locked across all IPs (so nobody can lock a colleague out). While locked, even the correct password is refused. The response is the same whether or not the account exists. The table never stores an email or an IP in clear.
+- **Rule:** failed logins are counted in the app's database (no external service). Key 1: SHA-256 of the normalized email + IP; 5 failures in 15 minutes lock it for 15 minutes. Key 2: SHA-256 of the IP; 20 failures in 15 minutes lock it for 15 minutes. An email is never locked across all IPs (so nobody can lock a colleague out). While locked, even the correct password is refused. The response is the same whether or not the account exists. The table never stores an email or an IP in clear. The address is `True-Client-IP` (set at Render's edge), never the first `X-Forwarded-For` value (Render appends to the client's header, so that value is forgeable). Without `True-Client-IP`: outside production, the connection's own address; in production, a warning in the log (without the address) and only the email limit, with a fixed fallback key in place of the address (Q-024).
 - **Why:** the user's answers at the roles and security plan; Lab 2; D-005, TW-06 (no account enumeration).
-- **Rejected:** a global lock per email (locks a colleague out); an external rate-limit service (D-015).
-- **Evidence:** user, chat 2026-12-16; `LoginRateLimit.java`, `V6__rate_limits.sql`; test `LoginRateLimitTest`
+- **Rejected:** a global lock per email (locks a colleague out); an external rate-limit service (D-015); the address Spring resolves from `X-Forwarded-For` (user, 2026-12-16, during the build).
+- **Evidence:** user, chat 2026-12-16; `LoginRateLimit.java`, `ClientAddress.java`, `V6__rate_limits.sql`; tests `LoginRateLimitTest`, `ClientAddressTest`
 - **Source:** user · confidence high
 
 ## D-021 · Security headers on every response, and CORS closed
