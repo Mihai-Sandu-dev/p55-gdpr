@@ -20,7 +20,7 @@ Totul pornește ca `TODO` (2026-12-09).
 | M-06 | Termene: 30 de zile calendaristice de la primire (cu regulă pentru identitate neverificată), prelungire motivată cu notificarea solicitantului, alerte la 20 / 25 / 29 de zile, raport de conformitate | TODO | — | — | — |
 | M-07 | Jurnal de audit append-only pentru fiecare pas și export al dosarului cererii | TODO | — | — | — |
 | M-08 | Registru al cererilor și statistici (tipuri, durată medie, sisteme problematice) | TODO | — | — | — |
-| M-09 | Roluri: solicitant (link), operator, responsabil (aprobare), admin | PARTIAL | src/main/java/ro/p55/gdpr/security/SecurityConfig.java:52 | RoleMatrixTest.eachRoleGetsOnlyItsRoutes | rutele pe rol sunt provizorii (Q-019); conturile OPERATOR / RESPONSIBLE vin în PR B (D-022) |
+| M-09 | Roluri: solicitant (link), operator, responsabil (aprobare), admin | PARTIAL | src/main/java/ro/p55/gdpr/security/SecurityConfig.java:53 | RoleMatrixTest.eachRoleGetsOnlyItsRoutes | rutele pe rol sunt provizorii (Q-019); conturile OPERATOR / RESPONSIBLE vin în PR B (D-022) |
 
 ## Cerințe tehnice specifice
 
