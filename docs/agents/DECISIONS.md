@@ -33,4 +33,8 @@
 - D-005 · Personal data: security is priority 1
 - D-009 · The first admin comes from ADMIN_EMAIL + ADMIN_PASSWORD, hashed by the app
 - D-018 · The audit log is append-only and hash-chained in the database, not in the app
+- D-019 · Staff authorization is per path, with no role hierarchy and deny by default
+- D-020 · The login rate limit is kept in the app's database, per email + IP and per IP
+- D-021 · Security headers on every response, and CORS closed
+- D-022 · One test account per staff role comes from SEED_* variables; the admin types new passwords
 

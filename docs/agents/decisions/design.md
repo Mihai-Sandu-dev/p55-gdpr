@@ -10,6 +10,7 @@
 - **Rejected:** none recorded.
 - **Evidence:** user, chat 2026-12-09 (no code yet)
 - **Source:** user · confidence high
+- **Confirmed:** 2026-12-16
 
 ## D-012 · The product is named "GDPoRtal"
 - **Status:** approved
